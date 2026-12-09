@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：カルロス・ゴエスの構造パネルVARによる「r > g」への実証的反証――貯蓄率の内生的調整・収穫逓減と格差論争の全貌</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --indigo: #1e3a8a;
+      --indigo-light: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    /* Top Navigation (Condition 1: Portal TOP only) */
+    .nav-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      background: #ffffff;
+      border: 1px solid #5eead4;
+      border-radius: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff;
+      padding: 2.65rem 2rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.26) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(20, 184, 166, 0.35);
+      color: #ccfbf1;
+    }
+
+    .badge-indigo {
+      background: rgba(99, 102, 241, 0.35);
+      color: #e0e7ff;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      color: #f1f5f9;
+      font-weight: 400;
+      max-width: 850px;
+      line-height: 1.7;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2.15rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.45rem;
+      border-bottom: 2px solid #f0fdfa;
+      padding-bottom: 0.85rem;
+    }
+
+    .section-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.6rem 0 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+      color: #334155;
+      font-size: 0.99rem;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #f0fdfa;
+      padding: 1.2rem 1.45rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.4rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .callout-crimson {
+      border-left-color: var(--rose);
+      background: var(--rose-light);
+    }
+    .callout-crimson .callout-title {
+      color: #9f1239;
+    }
+
+    .callout-amber {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .callout-amber .callout-title {
+      color: var(--accent-dark);
+    }
+
+    .callout-indigo {
+      border-left-color: var(--indigo);
+      background: var(--indigo-light);
+    }
+    .callout-indigo .callout-title {
+      color: var(--indigo);
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .math-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      text-align: left;
+    }
+
+    th {
+      background: #115e59;
+      color: #ffffff;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: #1e293b;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .pill-neg {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pill-pos {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.4rem 0;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.65;
+    }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: #ffffff;
+      border: 2px solid #99f6e4;
+      border-radius: 14px;
+      padding: 1.85rem;
+      margin: 1.4rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #ccfbf1;
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      color: var(--primary-dark);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.65rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.93rem;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-teal { color: var(--primary); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+
+    .status-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      line-height: 1.62;
+    }
+
+    .status-teal {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    ul.doc-list {
+      padding-left: 1.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">計量経済学・構造パネルVAR実証</span>
+        <span class="badge badge-indigo">ピケティ「r > g」反証検証</span>
+      </div>
+      <h1>カルロス・ゴエスの構造パネルVARによる<br>「r &gt; g」への実証的反証</h1>
+      <p class="lead">IMFワーキングペーパー『Testing Piketty's Hypothesis on the Drivers of Income Inequality』の全貌――なぜ先進18〜19カ国の実証データでは「r − g 拡大」が格差拡大を引き起こさなかったのか。貯蓄率の内生的調整・収穫逓減と、研究の限界までを完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>研究の背景と目的――なぜピケティ仮説は計量経済学的に再検証されたのか</h2>
+      </div>
+
+      <p>フランスの経済学者トマ・ピケティは『21世紀の資本』（2013年）において、過去200年以上に及ぶ膨大な歴史的統計データを集約し、<strong>「資本収益率 $r$ が経済成長率 $g$ を上回る（$r > g$）ことで、国民所得に占める資本分配率が上昇し、世襲制資本主義と所得・資産格差が際限なく拡大する」</strong>という強烈な仮説を提示しました。</p>
+
+      <p>しかし、ピケティの著作は豊富な記述統計を提示した一方で、<strong>「$r - g$ のギャップ拡大が、実際に資本分配率や上位層への所得集中を動学的に引き起こすのか」という因果チェーンに対する厳密な計量経済学的検定を欠いていました</strong>。</p>
+
+      <div class="callout">
+        <div class="callout-title">🔬 カルロス・ゴエス（Carlos Góes）の挑戦</div>
+        <p style="margin-bottom: 0;">経済学者カルロス・ゴエスは、IMF（国際通貨基金）ワーキングペーパー（2016年、のち改訂版）『<em>Testing Piketty's Hypothesis on the Drivers of Income Inequality: Evidence from Panel VARs with Heterogeneous Dynamics</em>』において、先進18〜19カ国・30年以上にわたる長尺パネルデータに<strong>構造パネルVAR（Panel SVAR）モデル</strong>を適用し、ピケティ仮説の核心である動学的因果関係を直接テストしました。その結果は、<strong>ピケティの予測を支持する経験的証拠は見出せず、むしろ少なくとも75%の国で逆の動き（負の反応）を示す</strong>という衝撃的な反証でした。</p>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>計量経済手法と使用データ――Pedroni (2013) 構造パネルVARの設計</h2>
+      </div>
+
+      <p>従来の動的パネル分析（GMM等）では、分析対象のすべての国に共通の傾きパラメータ（同質的動態）を仮定するため、国ごとの制度・構造の違いによる<strong>勾配の集計バイアス</strong>（Pesaran &amp; Smith, 1995）が生じる弱点がありました。ゴエスはこの限界を突破するため、<strong>Pedroni (2013) の完全異質的構造パネルVAR（Fully Heterogeneous Panel SVAR）</strong>を採用し、各国ごとのインパルス応答関数（IRF）の分布（中央値・四分位範囲）を推計しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>分析仕様</th>
+              <th>データ・手法の詳細</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>対象サンプル</strong></td>
+              <td>先進18〜19カ国、30年以上（1980/81年〜2012年）の非均衡長尺パネルデータ</td>
+            </tr>
+            <tr>
+              <td><strong>不平等・分配指標</strong></td>
+              <td>・トップ1%所得シェア（World Top Incomes Database）<br>・国民所得における資本分配率（Penn World Tables）</td>
+            </tr>
+            <tr>
+              <td><strong>$r - g$ スプレッドの算出</strong></td>
+              <td>法人税率 $\tau_{i,t}$ を考慮した税後名目金利 $(1-\tau_{i,t})i_{i,t}$ からGDPデフレーター変化率 $d_{i,t}$ を控除して実質資本収益率 $r_{i,t} = (1-\tau_{i,t})i_{i,t} - d_{i,t}$ を定義し、実質GDP成長率 $g_{i,t}$ を差し引いて算出</td>
+            </tr>
+            <tr>
+              <td><strong>識別制約・ショック分解</strong></td>
+              <td>固定効果の制御（Demean処理）、Cholesky分解（$r - g$ を最先頭に配置）、共通（グローバル）ショックと国固有（イディオシンクラティック）ショックへの分解推計</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>推計された3つの構造パネルVARモデル</h3>
+      <div class="math-block">
+        $$\text{モデル1：}\ \mathbf{y}_{i,t} = \begin{bmatrix} (r - g)_{i,t} \\ \text{Top 1\% Share}_{i,t} \end{bmatrix}, \quad
+        \text{モデル2：}\ \mathbf{y}_{i,t} = \begin{bmatrix} (r - g)_{i,t} \\ \text{Capital Share}_{i,t} \end{bmatrix}, \quad
+        \text{モデル3：}\ \mathbf{y}_{i,t} = \begin{bmatrix} (r - g)_{i,t} \\ s_{i,t}\ (\text{貯蓄率}) \\ \text{Capital Share}_{i,t} \end{bmatrix}$$
+        <div class="math-caption">
+          モデル1・2で $r - g$ ショックに対する格差・資本分配率の直接反応を検証し、モデル3で「貯蓄率 $s$ の内生性」による相殺メカニズムを特定。
+        </div>
+      </div>
+
+      <div class="callout callout-indigo">
+        <div class="callout-title">🛡️ ピケティ側からの「国債利回りプロキシ批判」に対する頑健性検証</div>
+        <p style="margin-bottom: 0.5rem;">ピケティ（2016）は「国債利回りは富裕層の多様化された資本収益率の代理変数（プロキシ）として不適切だ」と批判しました。しかし実証データでは、米国AAA級社債利回りと10年物国債利回りの相関係数は <strong>$r = 0.93$</strong>（ハイイールドBB+級でも $r = 0.49$）と極めて強く連動しています。</p>
+        <p style="margin-bottom: 0;">さらに米FRB（Distribution Financial Accounts）のミクロデータ推計でも、上位1%資産保有層の純資産収益率 $\hat{R}^{1\%}_{q,t}$ と10年物国債利回り $R^{10yr}_{q,t}$ の間に $\hat{R}^{1\%}_{q,t} = 2.23 + 1.30 \, R^{10yr}_{q,t}$ の強い正の連動が確認されており、収益率の指標を複数パターンに変えても反証結果の頑健性は揺らぎませんでした。</p>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>主な実証結果――ピケティ理論予測 vs ゴエス構造パネルVAR</h2>
+      </div>
+
+      <p>ゴエスによる3モデルのインパルス応答分析は、ピケティの理論的因果チェーンと真っ向から対立する経験的結果を示しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>検証項目</th>
+              <th>ピケティ理論の予測</th>
+              <th>ゴエスの構造パネルVAR実証結果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>モデル1：<br>$r - g$ 拡大 → トップ1%所得シェア</strong></td>
+              <td><span class="pill-pos">一義的に上昇</span><br>資本家への富の集中が進行し格差が拡大。</td>
+              <td><span class="pill-neg">75%以上の国で負の反応</span><br>中長期的に統計的に有意な負の反応を示し、時間経過とともにゼロへ減衰収束。</td>
+            </tr>
+            <tr>
+              <td><strong>モデル2：<br>$r - g$ 拡大 → 資本分配率</strong></td>
+              <td><span class="pill-pos">持続的に上昇</span><br>$\alpha = r \cdot (K/Y)$ が上昇し労働分配率が低下。</td>
+              <td><span class="pill-neg">初期2年で75%以上の国で負の反応</span><br>また資本分配率ショックに対する $r - g$ の反応も負となり、資本の収穫逓減を直接裏付け。</td>
+            </tr>
+            <tr>
+              <td><strong>モデル3：<br>$r - g$ 拡大 → 貯蓄率 $s$ の挙動</strong></td>
+              <td><span class="pill-amber">外生的に一定と仮定</span><br>成長率 $g$ が下がっても一定の貯蓄率が維持される前提。</td>
+              <td><span class="pill-neg">75%以上の国で大幅な負の反応（20年間継続）</span><br>貯蓄率と成長率は強く正連動（$\rho = 0.40$）。$g$ 低下に伴う $s$ 低下が分配率上昇を完全相殺。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>国別の異質性（Heterogeneity）から見えた制度要因の兆候</h3>
+      <p>Pedroni手法で抽出された各国固有のインパルス応答と制度指標の相関分析からは、興味深い傾向も確認されています（ただしサンプル数が小さいため慎重な解釈が必要）。</p>
+      <ul class="doc-list">
+        <li><strong>世代間所得弾力性との相関（$\rho = 0.40$）</strong>：親の所得が子の所得を強く規定する（世代間移動性が低い）国ほど、$r - g$ ショックに対する初期の不平等拡大反応が大きい傾向。</li>
+        <li><strong>社会支出比率との相関（$\rho = 0.23$）</strong>：市場の不平等ショックに晒されやすい国ほど、将来のリスクに備える「無知のヴェール」的な自衛的保険（社会保障・公共サービス）を維持する制度的インセンティブが働く可能性を示唆。</li>
+      </ul>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>なぜ理論と実証が乖離するのか？――格差拡大を相殺する3つのメカニズム</h2>
+      </div>
+
+      <p>ピケティの「第1基本法則（$\alpha = r \cdot \beta$）」と「第2基本法則（$\beta = \frac{s}{g + \delta}$）」を組み合わせると、定常状態における資本分配率 $\alpha$ は次の式で決まります。</p>
+
+      <div class="math-block">
+        $$\alpha = \frac{r \cdot s(g)}{g + \delta}$$
+        <div class="math-caption">
+          ピケティは貯蓄率 $s$ と資本収益率 $r$ をほぼ一定とみなしたため、$g \downarrow$ なら分母が縮んで $\alpha \uparrow$ になると推論した。<br>
+          しかし現実の経済では、分子の $s(g)$ と $r(K)$ の両方に強力な「自律的相殺メカニズム」が働く。
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🔄 1. 貯蓄率の内生的調整</h4>
+          <p>現実の集計貯蓄率 $s$ は景気連動的（プロシクリカル、$\rho = 0.40$）です。成長率 $g$ が低下（$r - g$ 拡大）すると所得伸び鈍化や借入制約により分子の貯蓄率 $s$ も即座に低下し、分母低下による資本分配率押し上げ効果を相殺します（Krusell &amp; Smith, 2015）。</p>
+        </div>
+        <div class="info-card">
+          <h4>📉 2. 資本の限界生産力逓減</h4>
+          <p>資本ストック $K$ が蓄積されるにつれ、追加1単位の資本が生み出す限界産出（$\partial Y / \partial K$）は逓減します。高い利回りを出せる投資先が減少するため、資本収益率 $r$ 自体に自律的な押し下げ圧力が作用します（サマーズらの指摘）。</p>
+        </div>
+        <div class="info-card">
+          <h4>🧮 3. 真の条件は $s \times r > g$（岩井克人）</h4>
+          <p>資本家の資産増殖速度は $r$ 単体ではなく貯蓄率を掛けた $s \times r$ で決まります。現実の貯蓄率 $s = 10\sim20\%$ では $r = 5\%$ でも $s \times r = 0.5\sim1.0\%$ にとどまり、実質成長率 $g$（$1\sim2\%$）を下回るため自動集中条件が崩れます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：ピケティ理論 vs ゴエス実証・動学シミュレーター</h2>
+      </div>
+
+      <p>経済成長率の低下ショック（$r - g$ 拡大）が起きたとき、「貯蓄率一定・収穫逓減なし（ピケティ純粋理論）」と「貯蓄率の内生的調整＋収穫逓減あり（ゴエス／Krusell-Smith 実証モデル）」で、20年間の資本分配率 $\alpha$ のインパルス応答と岩井克人の条件（$s \times r$ vs $g$）がどのように分岐するかをリアルタイムで検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🎮 Panel SVAR インパルス応答＆内生相殺シミュレーター</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0;">プリセットを切り替えると、ピケティ理論とゴエス実証結果の劇的な分岐を一目で比較できます。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('goes', this)">🔬 ゴエス実証モデル（先進18カ国中央値）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('piketty', this)">📘 ピケティ純粋理論（外生貯蓄・逓減なし）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('rigid', this)">🇯🇵 高硬直性・低移動性モデル（制度防壁脆弱）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('iwai', this)">🧮 岩井克人 s×r 条件検証モード</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 実質成長率 $g$ の低下ショック（$r-g$ 拡大）</span>
+                <span class="control-val" id="shockVal">+1.0%pt</span>
+              </div>
+              <input type="range" id="shockInput" min="0.5" max="3.0" step="0.1" value="1.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 貯蓄率の内生感応度（$g\downarrow \Rightarrow s\downarrow$）</span>
+                <span class="control-val" id="saveSensVal">0.65（強連動）</span>
+              </div>
+              <input type="range" id="saveSensInput" min="0.00" max="1.00" step="0.05" value="0.65">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 資本の収穫逓減の強さ（$K\uparrow \Rightarrow r\downarrow$）</span>
+                <span class="control-val" id="dimRetVal">0.55（中〜強）</span>
+              </div>
+              <input type="range" id="dimRetInput" min="0.00" max="1.00" step="0.05" value="0.55">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 基準・実質資本収益率 $r$ (%)</span>
+                <span class="control-val" id="rVal">5.0%</span>
+              </div>
+              <input type="range" id="rInput" min="2.0" max="8.0" step="0.2" value="5.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 基準・貯蓄率 $s$ (%) ／ 成長率 $g$ = 1.5%</span>
+                <span class="control-val" id="sVal">18.0%</span>
+              </div>
+              <input type="range" id="sInput" min="8.0" max="35.0" step="1.0" value="18.0">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">r − g 正のショック後20年間の資本分配率インパルス応答（Δα：%pt）</div>
+              <svg id="irfChart" class="svg-chart" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div style="display:flex; justify-content:center; gap:1.25rem; font-size:0.78rem; margin-top:0.4rem; flex-wrap:wrap;">
+                <span style="color:#e11d48; font-weight:700;">--- 赤破線：ピケティ理論（外生貯蓄 $s$ 一定）</span>
+                <span style="color:#0f766e; font-weight:700;">━━ 緑実線：内生調整モデル（ゴエス実証）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">初期2年の応答 (Δα)</div>
+                <div class="metric-val text-teal" id="resInit">-0.42 pt</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">岩井条件 $s \times r$</div>
+                <div class="metric-val text-teal" id="resSR">0.90%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">集中条件 ($s \times r$ vs $g$)</div>
+                <div class="metric-val text-teal" id="resCond">不成立 (&lt; 1.5%)</div>
+              </div>
+            </div>
+
+            <div class="status-box status-teal" id="statusBox">
+              <strong>【ゴエス実証モデルと整合】</strong> 成長率低下ショックに伴い貯蓄率 $s$ の内生的低下と資本の収穫逓減が作動するため、資本分配率はピケティの予測に反して初期に負の反応を示し、長期的な格差自動拡大は相殺されます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>この研究の意義と限界――そして本書『現代貧困の解体新書』への決定的示唆</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>✅ 学術的・政策的意義</h4>
+          <p>「$r > g$ であれば自動的に格差が拡大し続ける」という決定論的宿命論に対し、標準的な動学マクロ経済学と先端計量経済学から厳密な反証を突きつけ、根拠に基づく政策形成（EBPM）の重要性を確立した点にあります。</p>
+        </div>
+        <div class="info-card">
+          <h4>⚠️ 議論の余地（研究の限界・再反論）</h4>
+          <p>経済学界からは、ゴエスの分析は主に<strong>「所得（フロー）の格差」や「資本分配率」の短期〜中期（20〜30年スパン）の動学</strong>に焦点を当てており、ピケティが本来重視した<strong>「100〜200年スパンの超長期的な資産（ストック）集中・相続（世襲制資本主義）」</strong>を完全には捉えきれていないという反論も存在します。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">💡 本書『現代貧困の解体新書』にとっての決定的意味</div>
+        <p style="margin-bottom: 0.6rem;">ゴエスの実証反証は、「現代社会に格差が存在しない」ことを意味するわけでは断じてありません（現にユーロ圏15カ国で上位10%が純資産の50.4%を占有し、日本のひとり親世帯相対的貧困率は44.5〜44.7%に達しています）。</p>
+        <p style="margin-bottom: 0;">むしろゴエスの反証は、本書にとって極めて強力な理論的追い風となります。なぜなら、<strong>「格差拡大が $r > g$ という数式の自動法則ではないからこそ、日本の労働分配率急落（63.0%）や実質賃金低迷の真犯人は『非正規雇用の拡大（36.5%）、労働協約適用率の崩壊（約15%）、下請け労務費の価格転嫁拒絶、そして過度な株主至上主義』という人為的な制度設計にある」</strong>ことが逆説的に証明されるからです。制度が作り出した貧困は、制度の再設計によって必ず解体できるのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・学術資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>Carlos Góes (2016 / 改訂版)：</strong>『Testing Piketty's Hypothesis on the Drivers of Income Inequality: Evidence from Panel VARs with Heterogeneous Dynamics』IMF Working Paper WP/16/160.
+          <span class="badge-no-link">IMFワーキングペーパー</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">先進18〜19カ国の構造パネルVAR（Pedroni手法）によるピケティ仮説の直接的実証検証。</span>
+        </li>
+        <li>
+          <strong>Peter Pedroni (2013)：</strong>『Structural Panel VARs』<em>Econometrics</em>, Vol. 1(2), pp. 180–206.
+          <span class="badge-no-link">計量経済学論文</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">国ごとの完全異質的動態を許容し、共通ショックと国固有ショックを識別する構造パネルVAR手法の原論文。</span>
+        </li>
+        <li>
+          <strong>Per Krusell &amp; Anthony A. Smith Jr. (2015)：</strong>『Is Piketty's "Second Law of Capitalism" Fundamental?』<em>Journal of Political Economy</em>, Vol. 123(4).
+          <span class="badge-no-link">査読学術論文</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">成長率低下に伴う貯蓄率の内生的低下が資本・所得比率の無限発散を防ぐ理論モデル。</span>
+        </li>
+        <li>
+          <strong>Thomas Piketty (2013)：</strong>『Le Capital au XXIe siècle』（邦訳『21世紀の資本』みすず書房）および Piketty (2016) 反論コメント.
+          <span class="badge-no-link">原典・論争資料</span>
+        </li>
+        <li>
+          <strong>Lawrence H. Summers (2014)：</strong>『The Inequality Puzzle』<em>Democracy Journal</em> ／ <strong>岩井克人</strong>：ピケティ『21世紀の資本』論考（$s \times r > g$ 条件の理論指摘）.
+          <span class="badge-no-link">学術論評</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive SVG Impulse Response & Iwai Condition Simulator -->
+  <script>
+    const presets = {
+      goes:    { shock: 1.0, saveSens: 0.65, dimRet: 0.55, r: 5.0, s: 18.0 },
+      piketty: { shock: 1.0, saveSens: 0.00, dimRet: 0.00, r: 5.0, s: 25.0 },
+      rigid:   { shock: 1.5, saveSens: 0.25, dimRet: 0.20, r: 5.6, s: 22.0 },
+      iwai:    { shock: 1.0, saveSens: 0.60, dimRet: 0.50, r: 5.0, s: 15.0 }
+    };
+
+    const shockInput    = document.getElementById('shockInput');
+    const saveSensInput = document.getElementById('saveSensInput');
+    const dimRetInput   = document.getElementById('dimRetInput');
+    const rInput        = document.getElementById('rInput');
+    const sInput        = document.getElementById('sInput');
+
+    const shockVal    = document.getElementById('shockVal');
+    const saveSensVal = document.getElementById('saveSensVal');
+    const dimRetVal   = document.getElementById('dimRetVal');
+    const rVal        = document.getElementById('rVal');
+    const sVal        = document.getElementById('sVal');
+
+    const resInit   = document.getElementById('resInit');
+    const resSR     = document.getElementById('resSR');
+    const resCond   = document.getElementById('resCond');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('irfChart');
+
+    function updateSim() {
+      const shock    = parseFloat(shockInput.value);
+      const saveSens = parseFloat(saveSensInput.value);
+      const dimRet   = parseFloat(dimRetInput.value);
+      const r        = parseFloat(rInput.value);
+      const s        = parseFloat(sInput.value);
+      const baseG    = 1.5;
+
+      shockVal.textContent = '+' + shock.toFixed(1) + '%pt';
+      saveSensVal.textContent = saveSens.toFixed(2) + (saveSens >= 0.5 ? '（強連動）' : saveSens >= 0.2 ? '（中連動）' : '（外生一定）');
+      dimRetVal.textContent = dimRet.toFixed(2) + (dimRet >= 0.5 ? '（強逓減）' : dimRet >= 0.2 ? '（弱逓減）' : '（逓減なし）');
+      rVal.textContent = r.toFixed(1) + '%';
+      sVal.textContent = s.toFixed(1) + '%';
+
+      // Generate 20-year impulse response paths (t = 0..20)
+      const T = 20;
+      const pikettyPath = [];
+      const goesPath    = [];
+
+      for (let t = 0; t <= T; t++) {
+        // Piketty pure model (s exogenous, no diminishing returns): monotonically rising capital share
+        const pVal = shock * 2.2 * (1 - Math.exp(-0.18 * t));
+        pikettyPath.push(pVal);
+
+        // Goes / Krusell-Smith endogenous model:
+        // Initial negative dip from pro-cyclical savings drop + diminishing returns damping
+        const dipAmp = shock * (saveSens * 1.45 + dimRet * 0.55);
+        const posDrift = shock * 2.2 * (1 - saveSens * 0.85) * (1 - dimRet * 0.75);
+        const gVal = -dipAmp * Math.exp(-0.22 * t) * Math.sin(Math.min(t, 6) * Math.PI / 6)
+                     + posDrift * (1 - Math.exp(-0.16 * t))
+                     - (saveSens * dimRet * shock * 0.65 * Math.exp(-0.12 * t) * (t > 0 ? 1 : 0));
+        goesPath.push(t === 0 ? 0 : gVal);
+      }
+
+      // Draw SVG Chart
+      drawSVG(pikettyPath, goesPath);
+
+      // Metrics
+      const init2yr = goesPath[2];
+      resInit.textContent = (init2yr >= 0 ? '+' : '') + init2yr.toFixed(2) + ' pt';
+      resInit.className = 'metric-val ' + (init2yr < 0 ? 'text-teal' : init2yr < 0.5 ? 'text-amber' : 'text-red');
+
+      // Iwai condition: (s/100) * r vs baseG
+      const sr = (s / 100) * r;
+      resSR.textContent = sr.toFixed(2) + '%';
+      if (sr < baseG) {
+        resSR.className = 'metric-val text-teal';
+        resCond.textContent = '不成立 (< ' + baseG.toFixed(1) + '%)';
+        resCond.className = 'metric-val text-teal';
+      } else {
+        resSR.className = 'metric-val text-red';
+        resCond.textContent = '成立 (≥ ' + baseG.toFixed(1) + '%)';
+        resCond.className = 'metric-val text-red';
+      }
+
+      // Diagnosis alert
+      if (init2yr < -0.1 && goesPath[10] <= 0.3) {
+        statusBox.className = 'status-box status-teal';
+        statusBox.innerHTML = '<strong>【ゴエス実証モデルと整合（相殺メカニズム作動）】</strong> $r - g$ 拡大ショックに対し、貯蓄率の内生的低下と資本の収穫逓減が強く働くため、資本分配率は初期に負の反応を示しゼロ近傍へ収束します。現実の格差拡大は数式の自動法則ではなく、労働市場制度や企業統治の歪みから説明すべきです。';
+      } else if (goesPath[10] > 1.0) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【ピケティ理論寄りの極端設定（外生貯蓄・逓減欠如）】</strong> 貯蓄率の内生調整や収穫逓減をゼロ近くに設定した場合にのみ、資本分配率は持続的に上昇します。しかしゴエスの先進18カ国パネルVARでは、75%以上の国でこの挙動は否定されました。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【中間的ケース（部分相殺・制度硬直性の影響）】</strong> 貯蓄調整や収穫逓減が弱い場合、あるいは世代間移動性が低く制度防壁が脆弱な社会では、ショックの一部が分配悪化として残存するリスクが高まります。';
+      }
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(statusBox, {
+          delimiters: [{left: '$', right: '$', display: false}],
+          throwOnError: false
+        });
+      }
+    }
+
+    function drawSVG(pPath, gPath) {
+      const W = 460, H = 220;
+      const padL = 46, padR = 18, padT = 18, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const yMin = -2.5, yMax = 5.5;
+      const xScale = t => padL + (t / 20) * plotW;
+      const yScale = v => padT + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * plotH;
+
+      let html = '';
+
+      // Grid lines
+      [-2, 0, 2, 4].forEach(val => {
+        const y = yScale(val);
+        const isZero = val === 0;
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isZero ? '#475569' : '#cbd5e1'}" stroke-width="${isZero ? 1.5 : 0.8}" ${isZero ? '' : 'stroke-dasharray="3,3"'} />`;
+        html += `<text x="${padL - 7}" y="${y + 4}" text-anchor="end" font-size="10" fill="#475569" font-family="ui-monospace, monospace">${val > 0 ? '+' + val : val}</text>`;
+      });
+
+      // X axis labels
+      [0, 5, 10, 15, 20].forEach(t => {
+        const x = xScale(t);
+        html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="0.8" />`;
+        html += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#475569">${t}年</text>`;
+      });
+
+      // Zero shading below zero line
+      const y0 = yScale(0);
+      html += `<rect x="${padL}" y="${y0}" width="${plotW}" height="${H - padB - y0}" fill="#ccfbf1" opacity="0.28" />`;
+      html += `<text x="${W - padR - 4}" y="${H - padB - 6}" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="700">負の反応領域（ゴエス実証75%超）</text>`;
+
+      // Piketty polyline
+      const pPts = pPath.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+      html += `<polyline points="${pPts}" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="6,4" />`;
+
+      // Goes polyline
+      const gPts = gPath.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+      html += `<polyline points="${gPts}" fill="none" stroke="#0f766e" stroke-width="3.0" />`;
+
+      // Highlight t=2 dot on Goes line
+      html += `<circle cx="${xScale(2).toFixed(1)}" cy="${yScale(gPath[2]).toFixed(1)}" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      shockInput.value    = p.shock;
+      saveSensInput.value = p.saveSens;
+      dimRetInput.value   = p.dimRet;
+      rInput.value        = p.r;
+      sInput.value        = p.s;
+      updateSim();
+    }
+
+    [shockInput, saveSensInput, dimRetInput, rInput, sInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
