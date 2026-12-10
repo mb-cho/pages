@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：留保賃金（Reservation Wage）の数理と「脱商品化」――なぜ社会保障が労働者の交渉力と賃金水準を押し上げるのか</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-light: #10b981;
+      --primary-dark: #064e3b;
+      --navy: #1e3a8a;
+      --navy-light: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    /* Top Navigation (Condition 1: Portal TOP only) */
+    .nav-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      background: #ffffff;
+      border: 1px solid #6ee7b7;
+      border-radius: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #065f46 100%);
+      color: #ffffff;
+      padding: 2.65rem 2rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.26) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+    }
+
+    .badge-navy {
+      background: rgba(59, 130, 246, 0.35);
+      color: #dbeafe;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      color: #f1f5f9;
+      font-weight: 400;
+      max-width: 850px;
+      line-height: 1.7;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2.15rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.45rem;
+      border-bottom: 2px solid #ecfdf5;
+      padding-bottom: 0.85rem;
+    }
+
+    .section-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.55rem 0 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+      color: #334155;
+      font-size: 0.99rem;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #ecfdf5;
+      padding: 1.2rem 1.45rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.4rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .callout-crimson {
+      border-left-color: var(--rose);
+      background: var(--rose-light);
+    }
+    .callout-crimson .callout-title {
+      color: #9f1239;
+    }
+
+    .callout-amber {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .callout-amber .callout-title {
+      color: var(--accent-dark);
+    }
+
+    .callout-navy {
+      border-left-color: var(--navy);
+      background: var(--navy-light);
+    }
+    .callout-navy .callout-title {
+      color: var(--navy);
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .math-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      text-align: left;
+    }
+
+    th {
+      background: #065f46;
+      color: #ffffff;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: #1e293b;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .pill-up {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pill-down {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pill-both {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.4rem 0;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.65;
+    }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 1.85rem;
+      margin: 1.4rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #d1fae5;
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: var(--primary-dark);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.65rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.93rem;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.8rem 0.75rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--primary); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--navy); }
+
+    .status-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    ul.doc-list {
+      padding-left: 1.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第4・5章 補論</span>
+        <span class="badge badge-sub">労働経済学・ジョブ・サーチ理論</span>
+        <span class="badge badge-navy">脱商品化と交渉力の数理</span>
+      </div>
+      <h1>留保賃金（Reservation Wage）のメカニズムと<br>「脱商品化」による賃上げの防壁</h1>
+      <p class="lead">「この水準未満なら働かない・拒絶する」という労働者の最低受諾基準――なぜ手厚い社会保障や給付（事後再分配）が、企業の賃金ダンピングを封殺して労働分配率（第一次分配）そのものを押し上げるのかを完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>留保賃金（Reservation Wage）とは何か？――労働供給の境界線</h2>
+      </div>
+
+      <p><strong>留保賃金（Reservation Wage）</strong>とは、労働者が<strong>「この水準以上の賃金がもらえるなら働く（就職・転職を受諾する）が、それより低いなら働かない・職探しを続ける」</strong>と決める最低限の賃金水準のことです。</p>
+
+      <p>労働経済学やジョブ・サーチ（職探し）理論における最も基本的な概念であり、市場で企業から提示される賃金 $w$ と、労働者自身の留保賃金 $w_R$ の大小関係によって、就業するか否かが決定されます。</p>
+
+      <div class="math-block">
+        $$w \ge w_R \implies \text{就業を受諾（Accept）} \qquad / \qquad w &lt; w_R \implies \text{求職継続・拒絶（Reject）}$$
+        <div class="math-caption">
+          $w$：企業が提示する市場賃金 ／ $w_R$：労働者が設定する最低受諾基準（留保賃金）<br>
+          留保賃金 $w_R$ が高いほど、労働者は劣悪な低賃金オファーを拒絶してより良い条件を待つことができる。
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 日常生活でイメージする留保賃金</div>
+        <p style="margin-bottom: 0;">たとえば、転職活動中のAさんが「月給25万円以上なら入社するが、24万円以下なら断って次の求人を探す」と考えている場合、Aさんの留保賃金は<strong>月25万円</strong>です。しかし、貯金が底をついて来月の家賃が払えなくなると、Aさんは「背に腹は代えられない」と基準を<strong>月17万円</strong>まで引き下げざるを得なくなります。この「引き下げ」こそが、ブラック労働や低賃金雇用が蔓延する経済学的メカニズムの正体です。</p>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>留保賃金を押し上げる・押し下げる「5つの決定要因」</h2>
+      </div>
+
+      <p>留保賃金は労働者の気分の問題ではなく、家計の資産状況、社会保障制度、税・社会保険料、労働市場の構造という客観的な条件によって変動します。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>決定要因</th>
+              <th>留保賃金 $w_R$ への影響</th>
+              <th>具体的なメカニズム</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 非勤労所得・所得保障</strong></td>
+              <td><span class="pill-up">高いほど上昇 ↑</span><br><span class="pill-down">切迫すると急落 ↓</span></td>
+              <td>資産収入、配偶者の収入、失業給付、生活保護、ベーシック・サービス等の支えがあると、無理に低賃金で働く必要が減り $w_R$ は上昇。逆に貯蓄ゼロ・生活切迫度が高いほど急落する。</td>
+            </tr>
+            <tr>
+              <td><strong>② 余暇や家庭事情</strong></td>
+              <td><span class="pill-up">負担大で上昇 ↑</span></td>
+              <td>余暇を重視する度合いや、家事・育児・介護にかかる時間・負担が大きいほど、「その時間を削ってまで働く見返り」として求める賃金水準は上がりやすい。</td>
+            </tr>
+            <tr>
+              <td><strong>③ 就業コストと「手取り」</strong></td>
+              <td><span class="pill-both">可処分所得で判定</span></td>
+              <td>判断基準は額面ではなく、通勤費・保育費などの就業コストや、働くと増える税・社会保険料（「年収の壁」）、減額される児童扶養手当等を差し引いた<strong>可処分所得（手取り）</strong>である。</td>
+            </tr>
+            <tr>
+              <td><strong>④ 過去の賃金・求職期間</strong></td>
+              <td><span class="pill-down">長期化で低下 ↓</span></td>
+              <td>離職前の賃金が高いほどスタート時の $w_R$ は高い（アンカー効果）が、求職期間が長引くにつれて資金枯渇や自信喪失から $w_R$ は引き下げられる傾向がある（JILPT調査等）。</td>
+            </tr>
+            <tr>
+              <td><strong>⑤ 賃金のばらつき・探しやすさ</strong></td>
+              <td><span class="pill-up">分散大・探しやすいほど ↑</span></td>
+              <td>企業ごとの提示賃金の差（分散）が大きいほど「もう少し待てば好条件に出会える」期待値が高まるため $w_R$ は上がりやすく、求職コストが低い（転職市場が透明な）ほど高くなる。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>数理的解剖：ジョブ・サーチ理論（McCallモデル）の留保賃金方程式</h2>
+      </div>
+
+      <p>現代労働経済学における標準的な求職モデル（マッコール・サーチモデル：McCall, 1970）では、求職者が「今目の前にある求人 $w$ を受け入れる価値」と「断って来期以降さらに良い求人を探す期待価値」がちょうど釣り合う水準として、留保賃金 $w_R$ が次の数式で定式化されます。</p>
+
+      <div class="math-block">
+        $$w_R = (b - c) + \frac{\lambda}{\rho} \int_{w_R}^{\infty} (w - w_R)\, dF(w)$$
+        <div class="math-caption">
+          $b$：非就業時の所得保障（失業給付・社会保障・非勤労所得） ／ $c$：求職活動コスト・心理的負担<br>
+          $\lambda$：求人の到着率（仕事の探しやすさ） ／ $\rho$：時間割引率（生活の切迫度・今すぐ現金が必要な度合い）<br>
+          $F(w)$：市場に存在する提示賃金の確率分布
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🛡️ 所得保障 $b$ の直接効果</h4>
+          <p>右辺第1項 $(b - c)$ は「働かずに待っている間の生活水準」です。失業給付や住宅・教育・医療の公的保障（$b$）が手厚いほど、労働者は慌てて安売りする必要がなくなり、留保賃金 $w_R$ の底上げが直接起こります。</p>
+        </div>
+        <div class="info-card">
+          <h4>⏳ 切迫度 $\rho$ の破壊的効果</h4>
+          <p>貯蓄がなく「来月の家賃が払えない」労働者では、時間割引率 $\rho$（将来の好条件より今日の1万円を重視せざるを得ない切迫度）が極端に跳ね上がります。その結果、右辺第2項（より良い求人を待つオプション価値）が消滅し、$w_R$ が暴落します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>なぜ「事後再分配（社会保障）」が「第一次分配（賃金・労働分配率）」を押し上げるのか？</h2>
+      </div>
+
+      <p>主流派経済学の教科書では、「賃金決定（第一次分配＝労働分配率）」と「社会保障（事後再分配）」は別々のものとして切り離されがちです。しかし、<strong>留保賃金 $w_R$</strong> と、福祉国家論の大家エスピン＝アンデルセンが提唱した<strong>「脱商品化（De-commodification）」</strong>を繋ぐことで、両者の決定的な相互作用が鮮明に見えてきます。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>北欧・欧州型（高い脱商品化）</th>
+              <th>日米型（低い脱商品化・生活切迫）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>セーフティネット ($b$)</strong></td>
+              <td>手厚い失業給付、無料の職業訓練・教育・医療、住宅保障。</td>
+              <td>失業給付の期間が短く、非正規は適用漏れも多い。住宅・教育費は自己負担。</td>
+            </tr>
+            <tr>
+              <td><strong>労働者の留保賃金 ($w_R$)</strong></td>
+              <td><strong>構造的に高水準で維持</strong>（劣悪な仕事を断っても生存できる自由）。</td>
+              <td><strong>生活切迫 ($\rho \uparrow$) で極限まで低下</strong>（低賃金でも飛びつかざるを得ない）。</td>
+            </tr>
+            <tr>
+              <td><strong>企業の行動と賃金水準</strong></td>
+              <td>安売りでは誰も雇えないため、企業は生産性向上と適正賃金で競争せざるを得ない。</td>
+              <td>「いくら安くても生活に困った人が応募する」ため、非正規化・買い叩きが常態化。</td>
+            </tr>
+            <tr>
+              <td><strong>マクロ労働分配率への帰結</strong></td>
+              <td>労働協約適用率（80〜98%）と相まって<strong>労働分配率が高位安定</strong>。</td>
+              <td>交渉力の崩壊により<strong>労働分配率が長期急落（日本63.0%、▲6.2pt）</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">⚠️ 日本の「ひとり親世帯」や「非正規層」で起きている悲劇</div>
+        <p style="margin-bottom: 0;">日本の母子世帯は就業率86.3%と世界最高水準で働いているにもかかわらず、相対的貧困率が44.5〜44.7%というOECD最悪水準に沈んでいます。養育費の不払い（受給率28.1%）と公的支援の弱さによって生活の切迫度（$\rho$）が極限まで高まり、育児時間の制約と相まって<strong>留保賃金 $w_R$ が著しく押し下げられているため、低賃金パートや不安定雇用を受け入れざるを得ない構造</strong>に追い込まれているのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：留保賃金（$w_R$）＆ 交渉力シミュレーター</h2>
+      </div>
+
+      <p>所得保障の水準（$b$）、生活切迫度（$\rho$）、就業コスト（保育・通勤・手取り目減り）、市場の提示賃金分布を動かすと、<strong>あなたの留保賃金 $w_R$（赤の縦線）</strong>が市場の求人分布の中でどのように移動し、「ブラック・低賃金オファーを拒絶する力」と「最終的に手にする期待賃金」がどう変化するかをリアルタイムで体感できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🎮 ジョブ・サーチ＆留保賃金（$w_R$）シミュレーター</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「北欧型（高脱商品化）」と「貯蓄ゼロ・生活切迫モデル」を切り替えてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('nordic', this)">🇸🇪 北欧・高脱商品化モデル</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('japanStd', this)">🇯🇵 日本・一般求職者モデル</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('precarious', this)">🚨 貯蓄ゼロ・生活切迫モデル（非正規/ひとり親）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('wall', this)">🧱 育児・就業コスト高モデル</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 所得保障・非勤労所得 $b$（月換算）</span>
+                <span class="control-val" id="bVal">18.0万円</span>
+              </div>
+              <input type="range" id="bInput" min="0" max="24" step="0.5" value="18.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 生活の切迫度・求職長期化の焦り ($\rho$)</span>
+                <span class="control-val" id="urgVal">低（余裕あり）</span>
+              </div>
+              <input type="range" id="urgInput" min="1" max="10" step="1" value="2">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 就業コスト・育児/介護負担（月換算）</span>
+                <span class="control-val" id="costVal">3.0万円</span>
+              </div>
+              <input type="range" id="costInput" min="0" max="10" step="0.5" value="3.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 市場の平均提示賃金（月給）</span>
+                <span class="control-val" id="meanVal">28.0万円</span>
+              </div>
+              <input type="range" id="meanInput" min="18" max="40" step="1" value="28">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 企業間の提示賃金のばらつき（標準偏差）</span>
+                <span class="control-val" id="sdVal">6.0万円</span>
+              </div>
+              <input type="range" id="sdInput" min="2.0" max="10.0" step="0.5" value="6.0">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">市場の提示賃金分布 $f(w)$ と 留保賃金ライン $w_R$（月給：万円）</div>
+              <svg id="rwChart" class="svg-chart" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div style="display:flex; justify-content:center; gap:1.25rem; font-size:0.78rem; margin-top:0.4rem; flex-wrap:wrap;">
+                <span style="color:#e11d48; font-weight:700;">■ 赤領域：低賃金オファー拒絶ゾーン ($w &lt; w_R$)</span>
+                <span style="color:#059669; font-weight:700;">■ 緑領域：就業受諾ゾーン ($w \ge w_R$)</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">実効・留保賃金 $w_R$</div>
+                <div class="metric-val text-green" id="resWR">27.5万円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">低賃金オファー拒絶率</div>
+                <div class="metric-val text-navy" id="resRej">53.3%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">受諾時の期待賃金</div>
+                <div class="metric-val text-green" id="resExp">32.1万円</div>
+              </div>
+            </div>
+
+            <div class="status-box status-green" id="statusBox">
+              <strong>【高い交渉力・脱商品化が機能】</strong> 手厚い所得保障と低い生活切迫度により留保賃金が高く保たれています。低賃金オファーを拒絶して好条件を待てるため、最終的に得る期待賃金も高水準に維持されます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――留保賃金の底上げが日本経済を変える</h2>
+      </div>
+
+      <p>本書第5章で提示した「21世紀型の5大改革」は、労働経済学の視点から見れば、すべて<strong>「不当に押し下げられてきた日本の労働者の留保賃金 $w_R$ を制度的に底上げし、労使の力関係を健全化する設計」</strong>として一貫しています。</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🏛️ 1. ベーシック・サービス＆還付型消費課税</h4>
+          <p>住宅手当・公営住宅・高等教育無償化、および食料品等生活必需品分の消費税自動還付（→段階的BIフロア）によって非就業時の生存基盤（$b$）を厚くし、生活切迫度（$\rho$）を劇的に緩和します。</p>
+        </div>
+        <div class="info-card">
+          <h4>📜 2. 労働協約の一般的拡張＆最低賃金</h4>
+          <p>市場の提示賃金分布 $F(w)$ そのものの下限を法的に切り上げることで、極端な低賃金オファー自体を労働市場から一掃し、下請けへの労務費価格転嫁とセットで底上げを実現します。</p>
+        </div>
+        <div class="info-card">
+          <h4>🧱 3. 「年収の壁」の抜本解消</h4>
+          <p>税・社会保険料による手取り逆転現象を解消することで、就業に伴う実質的な手取り目減りを取り除き、短時間労働者や主婦層が正当な賃金上昇の果実を受け取れる環境を整えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>John J. McCall (1970)：</strong>『Economics of Information and Job Search』<em>Quarterly Journal of Economics</em>, Vol. 84(1), pp. 113–126.
+          <span class="badge-no-link">ジョブ・サーチ理論原典</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">留保賃金（Reservation Wage）の数理的決定メカニズムを確立した労働経済学の古典的論文。</span>
+        </li>
+        <li>
+          <strong>労働政策研究・研修機構（JILPT）：</strong>『求職活動と留保賃金に関する実証研究』（労働政策研究報告書 第168号ほか）
+          <span class="badge-no-link">国内公的研究報告書</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本の求職者における離職前賃金と留保賃金の関係、および求職期間の長期化に伴う留保賃金低下の実証分析。</span>
+        </li>
+        <li>
+          <strong>Gøsta Esping-Andersen (1990)：</strong>『The Three Worlds of Welfare Capitalism』（邦訳『福祉資本主義の三つの世界』ミネルヴァ書房）
+          <span class="badge-no-link">福祉国家論古典</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">社会保障が労働者に「脱商品化（De-commodification）」をもたらし市場交渉力を支える構造を理論化。</span>
+        </li>
+        <li>
+          <strong>こども家庭庁・厚生労働省：</strong>『令和3年度全国ひとり親世帯等調査』『国民生活基礎調査』
+          <span class="badge-no-link">公的統計データ</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">母子世帯の就業率86.3%、平均年間就労収入236万円、ひとり親世帯相対的貧困率44.5〜44.7%の実態。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Normal Distribution & Reservation Wage Simulator -->
+  <script>
+    const presets = {
+      nordic:     { b: 18.0, urg: 2, cost: 3.0, mean: 28.0, sd: 6.0 },
+      japanStd:   { b: 11.0, urg: 5, cost: 2.5, mean: 26.0, sd: 5.5 },
+      precarious: { b: 2.0,  urg: 9, cost: 2.0, mean: 21.0, sd: 4.5 },
+      wall:       { b: 9.0,  urg: 4, cost: 8.5, mean: 25.0, sd: 5.0 }
+    };
+
+    const bInput    = document.getElementById('bInput');
+    const urgInput  = document.getElementById('urgInput');
+    const costInput = document.getElementById('costInput');
+    const meanInput = document.getElementById('meanInput');
+    const sdInput   = document.getElementById('sdInput');
+
+    const bVal    = document.getElementById('bVal');
+    const urgVal  = document.getElementById('urgVal');
+    const costVal = document.getElementById('costVal');
+    const meanVal = document.getElementById('meanVal');
+    const sdVal   = document.getElementById('sdVal');
+
+    const resWR     = document.getElementById('resWR');
+    const resRej    = document.getElementById('resRej');
+    const resExp    = document.getElementById('resExp');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('rwChart');
+
+    // Standard normal PDF & CDF approximation
+    function normPDF(x, mu, sd) {
+      const z = (x - mu) / sd;
+      return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+    }
+
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normCDF(x, mu, sd) {
+      return 0.5 * (1 + erf((x - mu) / (sd * Math.sqrt(2))));
+    }
+
+    // Solve McCall equation numerically via fixed-point / bisection:
+    // wR = (b + workCost) + (lambda / rho) * integral_{wR}^inf (w - wR) f(w) dw
+    // Here: higher workCost/childcare raises required gross wage wR; higher urgency (rho) lowers option value.
+    function solveReservationWage(b, urg, workCost, mu, sd) {
+      const baseFloor = b + workCost * 0.85;
+      // Search patience weight: low urg (1) -> high weight (2.2), high urg (10) -> low weight (0.12)
+      const patience = 2.4 / Math.pow(urg, 1.15);
+
+      function expectedGain(wr) {
+        // E[max(w - wr, 0)] for Normal(mu, sd) = sd * phi(z) + (mu - wr) * (1 - Phi(z))
+        const z = (wr - mu) / sd;
+        const phi = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+        const tail = 1 - normCDF(wr, mu, sd);
+        return sd * phi + (mu - wr) * tail;
+      }
+
+      let lo = 0, hi = 60;
+      for (let i = 0; i < 40; i++) {
+        const mid = 0.5 * (lo + hi);
+        const rhs = baseFloor + patience * expectedGain(mid);
+        if (rhs > mid) lo = mid;
+        else hi = mid;
+      }
+      return Math.max(8.0, Math.min(48.0, 0.5 * (lo + hi)));
+    }
+
+    function updateSim() {
+      const b    = parseFloat(bInput.value);
+      const urg  = parseInt(urgInput.value, 10);
+      const cost = parseFloat(costInput.value);
+      const mu   = parseFloat(meanInput.value);
+      const sd   = parseFloat(sdInput.value);
+
+      bVal.textContent = b.toFixed(1) + '万円';
+      urgVal.textContent = urg <= 3 ? urg + '（余裕あり）' : urg <= 6 ? urg + '（標準）' : urg + '（生活切迫！）';
+      costVal.textContent = cost.toFixed(1) + '万円';
+      meanVal.textContent = mu.toFixed(1) + '万円';
+      sdVal.textContent = sd.toFixed(1) + '万円';
+
+      const wR = solveReservationWage(b, urg, cost, mu, sd);
+      const rejProb = normCDF(wR, mu, sd);
+      const accProb = Math.max(0.001, 1 - rejProb);
+
+      // Conditional expectation E[w | w >= wR] = mu + sd * phi(z) / (1 - Phi(z))
+      const z = (wR - mu) / sd;
+      const phi = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+      const expWage = mu + sd * (phi / accProb);
+
+      resWR.textContent = wR.toFixed(1) + '万円';
+      resRej.textContent = (rejProb * 100).toFixed(1) + '%';
+      resExp.textContent = expWage.toFixed(1) + '万円';
+
+      resWR.className = 'metric-val ' + (wR >= 24 ? 'text-green' : wR >= 18 ? 'text-amber' : 'text-red');
+      resExp.className = 'metric-val ' + (expWage >= 28 ? 'text-green' : expWage >= 23 ? 'text-amber' : 'text-red');
+
+      if (wR >= 24 && urg <= 4) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【高い交渉力・脱商品化が機能】</strong> 十分な所得保障と生活余力により留保賃金が高く維持されています。低賃金オファーの約' + Math.round(rejProb * 100) + '%を拒絶して好条件を待てるため、期待賃金（' + expWage.toFixed(1) + '万円）が高く保たれ、市場全体の賃金ダンピングを防ぎます。';
+      } else if (wR < 17 || urg >= 8) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【生活切迫による留保賃金の崩壊（ワーキングプアの罠）】</strong> 所得保障が乏しく生活が切迫しているため、留保賃金が ' + wR.toFixed(1) + '万円まで押し下げられています。企業からの低賃金・劣悪なオファーでも断れず、買い叩きを受け入れざるを得ない状態です。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【中間的状態（求職長期化や就業コストに要注意）】</strong> 一定の基準は保っていますが、求職期間が長引いて生活が切迫したり、保育・通勤などの就業コストが重くのしかかると、妥協による低賃金就業か労働市場からの退出を迫られやすくなります。';
+      }
+
+      drawChart(mu, sd, wR);
+    }
+
+    function drawChart(mu, sd, wR) {
+      const W = 460, H = 220;
+      const padL = 36, padR = 18, padT = 22, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xMin = 5, xMax = 50;
+      const xScale = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+
+      // Max PDF height for normalization
+      const peakPDF = normPDF(mu, mu, sd);
+      const yScale = p => (H - padB) - (p / (peakPDF * 1.15)) * plotH;
+
+      let html = '';
+
+      // Baseline & X ticks
+      html += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#475569" stroke-width="1.3" />`;
+      [10, 15, 20, 25, 30, 35, 40, 45].forEach(val => {
+        const x = xScale(val);
+        html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3" />`;
+        html += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#475569">${val}万</text>`;
+      });
+
+      // Build polygons for Rejected (x <= wR) and Accepted (x >= wR)
+      const steps = 120;
+      const dx = (xMax - xMin) / steps;
+      const rejPts = [];
+      const accPts = [];
+      const allPts = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + i * dx;
+        const p = normPDF(x, mu, sd);
+        const sx = xScale(x);
+        const sy = yScale(p);
+        allPts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
+        if (x <= wR) rejPts.push([sx, sy]);
+        if (x >= wR) accPts.push([sx, sy]);
+      }
+
+      const wrX = xScale(Math.max(xMin, Math.min(xMax, wR)));
+      const wrY = yScale(normPDF(wR, mu, sd));
+      const baseY = H - padB;
+
+      // Fill rejected area (Red)
+      if (rejPts.length > 0) {
+        const poly = [`${xScale(xMin).toFixed(1)},${baseY}`]
+          .concat(rejPts.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`))
+          .concat([`${wrX.toFixed(1)},${wrY.toFixed(1)}`, `${wrX.toFixed(1)},${baseY}`])
+          .join(' ');
+        html += `<polygon points="${poly}" fill="#fda4af" opacity="0.55" />`;
+      }
+
+      // Fill accepted area (Green)
+      if (accPts.length > 0) {
+        const poly = [`${wrX.toFixed(1)},${baseY}`, `${wrX.toFixed(1)},${wrY.toFixed(1)}`]
+          .concat(accPts.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`))
+          .concat([`${xScale(xMax).toFixed(1)},${baseY}`])
+          .join(' ');
+        html += `<polygon points="${poly}" fill="#6ee7b7" opacity="0.55" />`;
+      }
+
+      // Distribution curve
+      html += `<polyline points="${allPts.join(' ')}" fill="none" stroke="#0f172a" stroke-width="2.2" />`;
+
+      // Reservation Wage vertical line
+      html += `<line x1="${wrX.toFixed(1)}" y1="${padT}" x2="${wrX.toFixed(1)}" y2="${baseY}" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="5,3" />`;
+      html += `<circle cx="${wrX.toFixed(1)}" cy="${wrY.toFixed(1)}" r="4.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />`;
+
+      // Label for wR
+      const labelX = Math.max(padL + 42, Math.min(W - padR - 42, wrX));
+      html += `<rect x="${(labelX - 42).toFixed(1)}" y="3" width="84" height="18" rx="4" fill="#9f1239" />`;
+      html += `<text x="${labelX.toFixed(1)}" y="15.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">留保賃金 ${wR.toFixed(1)}万</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      bInput.value    = p.b;
+      urgInput.value  = p.urg;
+      costInput.value = p.cost;
+      meanInput.value = p.mean;
+      sdInput.value   = p.sd;
+      updateSim();
+    }
+
+    [bInput, urgInput, costInput, meanInput, sdInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
