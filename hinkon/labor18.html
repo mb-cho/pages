@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：労働組合法第18条（地域的の一般的拘束力）の全貌と「死文化」の壁――産業別賃金フロア再構築への制度的処方箋</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #065f46 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(16, 185, 129, 0.32);
+      color: #d1fae5;
+    }
+
+    .badge-purple {
+      background: rgba(124, 58, 237, 0.36);
+      color: #ede9fe;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Statute Box */
+    .statute-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .statute-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .statute-clause {
+      margin-bottom: 0.75rem;
+      font-size: 0.93rem;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+
+    .statute-clause:last-child {
+      margin-bottom: 0;
+    }
+
+    .clause-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.1rem 0.48rem;
+      border-radius: 0.3rem;
+      margin-right: 0.45rem;
+      vertical-align: 1px;
+    }
+
+    .highlight-key {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 800;
+      padding: 0.05rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.91rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Flow Grid (EuDallerMihon style) */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.65rem;
+    }
+
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.04em;
+    }
+
+    .flow-step.step-emerald .step-num { background: var(--emerald); }
+    .flow-step.step-warn .step-num { background: var(--accent); }
+    .flow-step.step-purple .step-num { background: var(--purple); }
+
+    .flow-step h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+
+    .flow-step p {
+      font-size: 0.87rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Case Study Timeline */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .case-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.85rem;
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-year {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fef08a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.18rem 0.65rem;
+      border-radius: 9999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .case-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+    }
+
+    .case-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+    }
+
+    .case-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: var(--primary-dark);
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .toggle-btn {
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--primary); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第4・5章 補論</span>
+        <span class="badge badge-sub">労働法制・労組法第18条</span>
+        <span class="badge badge-purple">地域的拡張適用と賃金フロア</span>
+      </div>
+      <h1>労働組合法第18条（地域的の一般的拘束力）の全貌と<br>「死文化」の壁を破る改革の設計</h1>
+      <p class="lead">ある地域の同種労働者・使用者すべてに労働協約の効力を強制拡張する「眠れる最強条文」――第17条（事業場単位）との決定的違い、4段階の発動手続き、32年ぶり復活（大型家電量販店事例）の希望と限界、そして日本の労働協約適用率15%を打破するための要件緩和シミュレーション</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>労働組合法第18条の条文構造と立法趣旨――「底辺への競争」を封じる防波堤</h2>
+      </div>
+
+      <p>原則として、労働組合と使用者が締結した<strong>労働協約</strong>は、その当事者（協約を結んだ組合の組合員と、その企業）のみに効力が及びます（契約自由の原則）。しかし、ある地域で大半の労使が公正な賃金や休日を定めた協約を守っていても、一部のアウトサイダー企業（協約未締結企業）が未組織労働者を低賃金・長時間労働で酷使すれば、価格競争を通じて地域全体の労働条件が引きずり降ろされてしまいます（<strong>労働条件の切り下げ競争＝底辺への競争</strong>）。</p>
+
+      <p>こうしたダンピング競争を防ぎ、地域全体に公正な労働基準（フロア）を確立するために設けられた規定が、<strong>労働組合法第18条（地域的の一般的拘束力）</strong>です。</p>
+
+      <div class="statute-box">
+        <div class="statute-title">⚖️ 労働組合法 第18条（地域的の一般的拘束力）全文（昭和24年法律第174号）</div>
+        <div class="statute-clause">
+          <span class="clause-num">第1項</span>
+          一の地域において従業する<span class="highlight-key">同種の労働者の大部分</span>が一の労働協約の適用を受けるに至つたときは、当該労働協約の当事者の双方又は一方の申立てに基づき、労働委員会の決議により、厚生労働大臣又は都道府県知事は、当該地域において従業する他の同種の労働者及びその使用者も当該労働協約（次項の規定により修正があつたものを含む。）の適用を受けるべきことの決定をすることができる。
+        </div>
+        <div class="statute-clause">
+          <span class="clause-num">第2項</span>
+          労働委員会は、前項の決議をする場合において、当該労働協約に不適当な部分があると認めたときは、これを修正することができる。
+        </div>
+        <div class="statute-clause">
+          <span class="clause-num">第3項</span>
+          第1項の決定は、公告によつてする。
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>📌 ① 適用要件（地域＋大部分）</h4>
+          <p>「一の地域」で働く「同種の労働者の大部分」が一つの労働協約の適用を受けていること。実務・行政解釈では、第17条にならいおおむね<strong>4分の3（75%）以上</strong>、近年の実例では<strong>9割超</strong>という極めて高いカバー率がハードルとなっています。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>🏛️ ② 手続き（申立て・決議・公告）</h4>
+          <p>要件を満たしても自動的には拡張されません。労使の<strong>一方または双方の申立て</strong>を受け、労働委員会が審査・決議（必要に応じ修正）を行い、厚生労働大臣または都道府県知事が<strong>決定・公告</strong>することで初めて効力が生じます。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>🛡️ ③ 法的効力（アウトサイダー強制適用）</h4>
+          <p>決定・公告がなされると、組合に加入していない未組織労働者や、協約に署名していない<strong>他の同業企業（アウトサイダー使用者）</strong>にも、協約で定めた基準（休日・賃金等）が法的に強制適用されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>発動の4ステップ手続きと「第17条（事業場単位）」との決定的違い</h2>
+      </div>
+
+      <p>労働組合法には、協約の効力を非組合員へ拡張する規定が2つ存在します。同一の工場・事業場内で自動的に効力が及ぶ<strong>第17条（事業場単位）</strong>と、企業の垣根を越えて地域全体の同業他社にまで効力を及ぼす<strong>第18条（地域単位）</strong>です。第18条の発動には、以下の厳格な4段階の公的手続きが必要です。</p>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">STEP 01</span>
+          <h4>地域内の協約締結・大部分カバー</h4>
+          <p>特定地域・業種の同種労働者の「大部分（実務上75%〜90%目安）」が、同一の労働協約の適用を受ける状態を達成する。</p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">STEP 02</span>
+          <h4>労使双方または一方の申立て</h4>
+          <p>協約当事者（労働組合または使用者側）が、1都道府県内なら知事へ、複数都道府県に跨る場合は厚生労働大臣へ拡張適用を申し立てる。</p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">STEP 03</span>
+          <h4>労働委員会の審査・決議（修正権）</h4>
+          <p>都道府県労働委員会または中央労働委員会が要件充足と妥当性を審議・決議。第2項に基づき、不適当な条項を修正できる。</p>
+        </div>
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 04</span>
+          <h4>大臣・知事の決定＆公告（効力発生）</h4>
+          <p>厚生労働大臣または都道府県知事が決定し、官報・県公報等で公告（第3項）。地域内のアウトサイダー労使へ強制拡張される。</p>
+        </div>
+      </div>
+
+      <h3>事業場単位（第17条）と地域単位（第18条）の比較マトリクス</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>労働組合法 第17条<br>（事業場単位の一般的拘束力）</th>
+              <th>労働組合法 第18条<br>（地域的の一般的拘束力）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>対象範囲</strong></td>
+              <td><strong>一の工場・事業場</strong>の内部のみ</td>
+              <td><strong>一の地域全体</strong>（複数企業・アウトサイダー企業を横断）</td>
+            </tr>
+            <tr>
+              <td><strong>カバー率要件</strong></td>
+              <td>常時使用される同種労働者の<span class="pill-blue">4分の3以上（75%）</span></td>
+              <td>同種労働者の<span class="pill-rose">「大部分」（実務上75%〜90%超）</span></td>
+            </tr>
+            <tr>
+              <td><strong>発動メカニズム</strong></td>
+              <td>要件を満たせば<strong>法律上当然に自動適用</strong>（行政手続き不要）</td>
+              <td><strong>申立て → 労働委員会決議 → 大臣/知事の決定・公告</strong>が必須</td>
+            </tr>
+            <tr>
+              <td><strong>内容の修正権限</strong></td>
+              <td>なし（協約内容がそのまま拡張）</td>
+              <td>あり（労働委員会が不適当な部分を修正可能：第18条第2項）</td>
+            </tr>
+            <tr>
+              <td><strong>主たる政策目的</strong></td>
+              <td>同一職場内での組合員・非組合員間の分断や団結切り崩しの防止</td>
+              <td>地域・産業全体の<strong>賃金・労働条件ダンピング競争の封殺</strong></td>
+            </tr>
+            <tr>
+              <td><strong>日本での実態</strong></td>
+              <td>企業別組合の下で日常的に問題化（パート適用可否等の判例多数）</td>
+              <td>戦後通算で極めて少数。<span class="pill-amber">長年「死文化」状態</span>だったが近年ごく一部で復活</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>なぜ日本の労組法第18条は長年「死文化」してきたのか？――3つの構造的ボトルネック</h2>
+      </div>
+
+      <p>戦後、日本の労働組合法はドイツなど欧州の産業別労働協約制度を参考に第18条を導入しました。それにもかかわらず、日本の労働協約適用率は<strong>約15%</strong>（OECD統計）にとどまり、フランスの<strong>98.0%</strong>や北欧の<strong>81.6〜88.0%</strong>と決定的な断絶が生じています。なぜ第18条は「宝の持ち腐れ」になったのでしょうか。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-rose">
+          <h4>🏢 1. 企業別組合のタコツボ構造</h4>
+          <p>日本の労組の圧倒的多数は「A社労働組合」「B社労働組合」という企業別組合です。複数企業にまたがる<strong>「一の統一的な労働協約」</strong>そのものが存在しないため、そもそも第18条を申し立てる前提条件が成立しません。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🚧 2.「大部分」要件と非正規の分断</h4>
+          <p>組織率が16%台の日本で、地域内の同種労働者の75%〜90%を単一協約で覆うのは中小分散業種では事実上不可能です。さらに「同種の労働者」が正社員に限定解釈されやすく、<strong>非正規雇用（2,128万人・36.5%）</strong>が最初から枠外に弾かれます。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>⚖️ 3. フランス型拡張制度との決定的差</h4>
+          <p>フランスの一般的拡張制度（Extension légale）は、組合組織率がわずか<strong>9.0%</strong>でも、代表的な産業別労使が合意すれば労働大臣が全産業へ拡張宣言を出します。日本の「地域大部分＋個別申立て」方式とは設計思想が根本から異なります。</p>
+        </div>
+      </div>
+
+      <div class="math-block">
+        $$C_{\text{eff}} = \begin{cases} 1 - \theta_{\text{excl}} & \text{if } C_0 \ge \tau_{18}\ \text{（第18条発動・地域拡張成立）} \\ C_0 \cdot (1 - \theta_{\text{excl}}) & \text{if } C_0 &lt; \tau_{18}\ \text{（要件未達・死文化）} \end{cases}$$
+        $$\alpha_{\text{region}} = C_{\text{eff}} \cdot \bar{\alpha}_{\text{cov}} + (1 - C_{\text{eff}}) \cdot \alpha_{\text{dump}}(D)$$
+        <div class="math-caption">
+          $C_0$：対象正社員層における当初協約カバー率 ／ $\tau_{18}$：労組法18条の発動ハードル（現行実務は0.75〜0.90と極端に高い）<br>
+          $\theta_{\text{excl}}$：「同種の労働者」から除外される非正規・有期比率 ／ $C_{\text{eff}}$：地域全体の実効協約適用率<br>
+          $\bar{\alpha}_{\text{cov}}$：協約保護セクターの労働分配率 ／ $\alpha_{\text{dump}}(D)$：アウトサイダー企業の賃金ダンピング幅 $D$ により押し下げられた非適用セクターの分配率
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>32年ぶりの復活（大型家電量販店事例）が示した「希望」と「現行法の限界」</h2>
+      </div>
+
+      <p>長年「死文化した条文」の代名詞だった労働組合法第18条ですが、2020年代に入り、産業別労働組合（UAゼンセン）傘下の大型家電量販店ユニオンによる画期的な取り組みによって、32年ぶりに現実の法的効力として蘇りました。</p>
+
+      <div class="case-grid">
+        <div class="case-card">
+          <span class="case-year">2021年9月決定（32年ぶり・全国初）</span>
+          <h4>🏪 茨城県・大型家電量販店の地域的拡張適用</h4>
+          <ul>
+            <li><strong>申立て・対象：</strong>ヤマダデンキ、ケーズデンキ、デンコードーの労使協約（「年間所定休日111日以上」等）について申立て。</li>
+            <li><strong>決定内容：</strong>厚生労働大臣が茨城県全域の大型家電量販店（無期雇用フルタイム労働者）への地域的拡張適用を決定（2021年10月施行）。</li>
+            <li><strong>歴史的意義：</strong>全国展開企業に対する初の拡張適用であり、全国で32年ぶりの第18条発動。2023年6月には茨城県知事による34年ぶりの知事決定として更新（〜2025年5月）。</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <span class="case-year">2023年6月施行（国内初の複数県跨ぎ）</span>
+          <h4>🏔️ 北東北3県（青森・岩手・秋田）の広域拡張</h4>
+          <ul>
+            <li><strong>申立て・カバー率：</strong>ヤマダHDユニオン・デンコードーユニオンが申立て。対象地域の同種労働者の<strong>約90.3%</strong>をカバー。</li>
+            <li><strong>決定内容：</strong>中央労働委員会の決議を経て、厚生労働大臣が北東北3県全域の大型家電量販店に対し「年間所定休日111日以上」を拡張適用（2023年6月〜2025年5月）。</li>
+            <li><strong>歴史的意義：</strong>都道府県境をまたぐ広域的な地域的拡張適用の決定は国内史上初。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">⚠️ 画期的成功の裏で露呈した「現行・第18条の3つの限界」</div>
+        <p style="margin-bottom: 0.5rem;">家電量販店の事例は「日本でも第18条が使える」という大きな希望を示した一方で、<strong>現行要件のままでは日本全体の賃金底上げには到底届かない</strong>という構造的限界も同時に浮き彫りにしました。</p>
+        <p style="margin-bottom: 0;"><strong>① 寡占業態でしか突破できない壁：</strong>大手2〜3社で地域の9割超を占める特殊業態だから成立したのであり、中小零細が何千社もひしめくトラック運送・飲食・介護・清掃・建設下請けでは「大部分（75〜90%）」の壁を越えられません。<br>
+        <strong>② 非正規労働者の適用除外：</strong>対象は「無期雇用フルタイム」に限定され、店舗現場を支えるパート・アルバイト・有期雇用は拡張の恩恵から外れました。<br>
+        <strong>③ 「休日数」止まりで「賃金フロア」に未到達：</strong>拡張されたのは年間所定休日数にとどまり、欧州の一般的拡張制度のような「産業別・職種別の最低賃金テーブル」の強制適用には至っていません。</p>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：労組法第18条「地域的拡張適用」＆賃金フロア・シミュレーター</h2>
+      </div>
+
+      <p>地域内の当初協約カバー率、非正規比率、アウトサイダー企業の賃金ダンピング幅、そして<strong>「労組法18条の発動ハードル（現行75% → 法改正案30% → 仏型10%）」</strong>と<strong>「非正規への包摂有無」</strong>を動かして、地域100人の労働者がどう保護され、平均賃金と労働分配率がどう激変するかを体感検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>⚖️ 労働組合法第18条 発動判定 ＆ 地域賃金フロア・シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「北東北・家電量販店」「中小トラック運送」「飲食・非正規混在」「18条抜本緩和（欧州型）」を切り替えてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('electronics', this)">⚡ 家電量販店・北東北（現行特例）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('trucking', this)">🚚 地域トラック運送（現行却下）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('retail', this)">🛒 飲食・小売（非正規分断）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('reform', this)">🇫🇷 18条抜本緩和・欧州型改革</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 同種正社員内の当初協約カバー率 $C_0$</span>
+                <span class="control-val" id="covVal">90%</span>
+              </div>
+              <input type="range" id="covInput" min="5" max="95" step="1" value="90">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 地域産業の非正規・有期雇用比率</span>
+                <span class="control-val" id="nonregVal">35%</span>
+              </div>
+              <input type="range" id="nonregInput" min="0" max="75" step="1" value="35">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ アウトサイダーの賃金ダンピング幅 $D$</span>
+                <span class="control-val" id="dumpVal">▲20%</span>
+              </div>
+              <input type="range" id="dumpInput" min="5" max="35" step="1" value="20">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 労組法18条の発動ハードル $\tau_{18}$</span>
+                <span class="control-val" id="threshVal">75%（現行実務）</span>
+              </div>
+              <input type="range" id="threshInput" min="10" max="75" step="5" value="75">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤「同種の労働者」への非正規・有期包摂</span>
+                <span class="control-val" id="scopeVal">除外（現行）</span>
+              </div>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn active" id="btnScopeExcl" onclick="setScope(false)">現行：無期フルタイム限定</button>
+                <button type="button" class="toggle-btn" id="btnScopeIncl" onclick="setScope(true)">改正案：非正規含む全員</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Visual & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">第18条 発動判定メーター ＆ 地域労働者100人の保護マップ</div>
+              <svg id="labor18Svg" class="svg-chart" viewBox="0 0 480 285" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#059669;">● 緑：当初協約カバー</span>
+                <span style="color:#2563eb;">● 青：第18条拡張で救済</span>
+                <span style="color:#e11d48;">● 赤：無防備（ダンピング対象）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">地域全体の実効適用率</div>
+                <div class="metric-val text-navy" id="resEffCov">65.0%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">地域平均賃金指数<br><span style="font-weight:400; font-size:0.68rem;">（協約水準＝100）</span></div>
+                <div class="metric-val text-amber" id="resWage">93.0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">推定・地域労働分配率</div>
+                <div class="metric-val text-green" id="resShare">64.8%</div>
+              </div>
+            </div>
+
+            <div class="status-box status-warn" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――第18条を「死文化した化石」から「賃金フロアの防壁」へ</h2>
+      </div>
+
+      <p>本書第5章（柱①：労働分配率と交渉力の再構築）で提言した通り、春闘の大手企業賃上げを日本全体の7割を占める中小企業・非正規雇用者へ波及させ、急落した労働分配率（63.0%）を反転させるには、労働組合法第18条の抜本的リデザインが不可欠です。</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🔓 1.「大部分」要件の抜本緩和</h4>
+          <p>実務上75〜90%という非現実的な「大部分」要件を法改正で引き下げ、欧州のように<strong>「産業別・地域別の代表的な労使協約（例：カバー率30%超や主要産別合意）」</strong>に基づき、公的審議会（労働委員会）の適正審査を経て大臣・知事が拡張決定できる制度へ刷新します。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>🤝 2. 非正規・有期・派遣の明文包摂</h4>
+          <p>「同種の労働者」を無期フルタイム正社員に限定する運用を改め、パート・有期・派遣労働者にも<strong>産業別・職種別の最低賃金テーブル（賃金フロア）</strong>を一体的に拡張適用することで、非正規化による賃金逃れを法的に封殺します。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🏗️ 3. 公契約法＆労務費価格転嫁との連動</h4>
+          <p>中小企業が拡張された協約賃金を実際に支払えるよう、①国・自治体の公共調達で協約賃金未満のダンピング入札を禁じる<strong>「公契約法」</strong>と、②元請け大企業による下請け労務費の買いたたきを徹底是正する<strong>「実名公表・価格転嫁担保」</strong>を3点セットで実行します。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">🌱 「企業別」から「産業・地域共通の公正ルール」へ</div>
+        <p style="margin-bottom: 0;">賃金を削って価格を下げる企業が得をし、従業員を大切にする誠実な中小企業が倒産に追い込まれる――この歪んだ競争ルールを終わらせる最大の法的装置が、すでに日本の法典に刻まれている労働組合法第18条の現代的再生なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>e-Gov法令検索（総務省・デジタル庁）：</strong>『労働組合法（昭和24年法律第174号）』第17条（一般的拘束力）・第18条（地域的の一般的拘束力）
+          <span class="badge-no-link">現行法令一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">第18条第1項〜第3項の条文原文および労働委員会の修正決議権限・公告手続きを規定。</span>
+        </li>
+        <li>
+          <strong>厚生労働省：</strong>『労働協約の地域的拡張適用（労働組合法第18条）について』
+          <span class="badge-no-link">所管官庁制度解説</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">申立てから労働委員会決議、厚生労働大臣・都道府県知事による決定・公告に至る行政手続と運用実態。</span>
+        </li>
+        <li>
+          <strong>中央労働委員会・茨城県労働委員会・UAゼンセン：</strong>『大型家電量販店における労働協約の地域的拡張適用に関する決議・公告資料（2021年茨城県、2023年茨城県更新および青森・岩手・秋田北東北3県）』
+          <span class="badge-no-link">最新実務適用事例</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">32年ぶりの拡張決定（2021年）および国内初の複数県跨ぎ決定（2023年、カバー率約90.3%、年間所定休日111日以上）。</span>
+        </li>
+        <li>
+          <strong>労働政策研究・研修機構（JILPT）：</strong>『諸外国における労働協約の一般的拡張制度の現状と課題』『ビジネス・レーバー・トレンド（労組法18条拡張適用事例の法的検討）』
+          <span class="badge-no-link">公的研究機関報告書</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">欧州（フランス・ドイツ等）の一般的拡張制度と日本の労組法第18条の比較制度分析。</span>
+        </li>
+        <li>
+          <strong>OECD（2018・2019・2024）：</strong><em>OECD Employment Outlook 2018 (Ch. 6)</em> ／ <em>Labour share developments over the past two decades</em> ／ <em>OECD Data Explorer: Collective Bargaining Coverage</em>
+          <span class="badge-no-link">国際比較統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">各国の労働組合組織率（日本16.3%、フランス9.0%）と労働協約適用率（日本約15%、フランス98.0%、北欧81.6〜88.0%）の国際比較。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Article 18 Regional Extension Simulator -->
+  <script>
+    const presets = {
+      electronics: { cov: 90, nonreg: 35, dump: 20, thresh: 75, inclNonreg: false },
+      trucking:    { cov: 18, nonreg: 25, dump: 28, thresh: 75, inclNonreg: false },
+      retail:      { cov: 38, nonreg: 65, dump: 30, thresh: 75, inclNonreg: false },
+      reform:      { cov: 38, nonreg: 50, dump: 28, thresh: 30, inclNonreg: true  }
+    };
+
+    let includeNonreg = false;
+
+    const covInput    = document.getElementById('covInput');
+    const nonregInput = document.getElementById('nonregInput');
+    const dumpInput   = document.getElementById('dumpInput');
+    const threshInput = document.getElementById('threshInput');
+
+    const covVal    = document.getElementById('covVal');
+    const nonregVal = document.getElementById('nonregVal');
+    const dumpVal   = document.getElementById('dumpVal');
+    const threshVal = document.getElementById('threshVal');
+    const scopeVal  = document.getElementById('scopeVal');
+
+    const btnScopeExcl = document.getElementById('btnScopeExcl');
+    const btnScopeIncl = document.getElementById('btnScopeIncl');
+
+    const resEffCov = document.getElementById('resEffCov');
+    const resWage   = document.getElementById('resWage');
+    const resShare  = document.getElementById('resShare');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('labor18Svg');
+
+    function setScope(incl) {
+      includeNonreg = incl;
+      btnScopeExcl.classList.toggle('active', !incl);
+      btnScopeIncl.classList.toggle('active', incl);
+      updateSim();
+    }
+
+    function updateSim() {
+      const c0     = parseInt(covInput.value, 10);       // % of regular workers initially covered
+      const nr     = parseInt(nonregInput.value, 10);    // % of all workers who are non-regular
+      const dump   = parseInt(dumpInput.value, 10);      // % wage dumping by outsiders
+      const thresh = parseInt(threshInput.value, 10);    // % threshold for Art. 18 trigger
+
+      covVal.textContent    = c0 + '%';
+      nonregVal.textContent = nr + '%';
+      dumpVal.textContent   = '▲' + dump + '%';
+      if (thresh >= 70) {
+        threshVal.textContent = thresh + '%（現行実務）';
+      } else if (thresh >= 30) {
+        threshVal.textContent = thresh + '%（緩和改正案）';
+      } else {
+        threshVal.textContent = thresh + '%（仏型・代表的産別）';
+      }
+      scopeVal.textContent = includeNonreg ? '包摂（改正案）' : '除外（現行）';
+
+      // Trigger determination: Article 18 activates when c0 >= thresh
+      const triggered = c0 >= thresh;
+
+      // 100-worker regional workforce breakdown
+      const totalReg = 100 - nr;
+      const initCoveredCount = Math.round(totalReg * (c0 / 100));
+
+      let extendedCount = 0;
+      if (triggered) {
+        if (includeNonreg) {
+          // Extends to ALL remaining workers (outsider regulars + non-regulars)
+          extendedCount = 100 - initCoveredCount;
+        } else {
+          // Extends only to remaining regular full-time workers (like 2021/2023 electronics cases)
+          extendedCount = Math.max(0, totalReg - initCoveredCount);
+        }
+      }
+      const unprotectedCount = Math.max(0, 100 - initCoveredCount - extendedCount);
+
+      const effCovPct = initCoveredCount + extendedCount;
+
+      // Baseline wage index without Art.18 vs with Art.18 (Agreement Floor = 100)
+      // Unprotected outsiders cause direct wage loss plus indirect downward drag (0.18x) on market wages
+      const baseUnprotectedPct = (100 - initCoveredCount) / 100;
+      const afterUnprotectedPct = unprotectedCount / 100;
+      const beforeWage = 100 - baseUnprotectedPct * dump * 1.18;
+      const afterWage  = 100 - afterUnprotectedPct * dump * 1.18;
+
+      // Estimated regional labor share: covered sector ~69.5%, unprotected sector depressed by dumping
+      const covShare = 69.5;
+      const dumpShare = Math.max(42.0, 66.0 - dump * 0.65);
+      const regionShare = (effCovPct / 100) * covShare + (unprotectedCount / 100) * dumpShare;
+
+      resEffCov.textContent = effCovPct.toFixed(1) + '%';
+      resWage.textContent   = afterWage.toFixed(1);
+      resShare.textContent  = regionShare.toFixed(1) + '%';
+
+      resEffCov.className = 'metric-val ' + (effCovPct >= 80 ? 'text-green' : effCovPct >= 45 ? 'text-amber' : 'text-red');
+      resWage.className   = 'metric-val ' + (afterWage >= 96 ? 'text-green' : afterWage >= 86 ? 'text-amber' : 'text-red');
+      resShare.className  = 'metric-val ' + (regionShare >= 66 ? 'text-green' : regionShare >= 60 ? 'text-amber' : 'text-red');
+
+      if (triggered && includeNonreg) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【第18条発動＆全面防衛に成功（欧州型賃金フロア）】</strong> カバー率 ' + c0 + '% が発動ハードル（' + thresh + '%）を突破し、非正規を含む地域労働者 <strong>100%</strong> へ協約フロアが強制拡張されました（新たに ' + extendedCount + '% を救済）。アウトサイダーによる賃金ダンピングが法的に封殺され、地域平均賃金は <strong>' + beforeWage.toFixed(1) + ' → ' + afterWage.toFixed(1) + '</strong> へ引き上がります。';
+      } else if (triggered && !includeNonreg) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【第18条は発動するも「非正規の穴」が残存（家電量販店モデルの限界）】</strong> 正社員内のカバー率 ' + c0 + '% で発動要件（' + thresh + '%）を突破し、未組織正社員 ' + extendedCount + '% を救済しました。しかし現行実務では非正規・有期層（<strong>' + unprotectedCount + '%</strong>）が「同種労働者」から除外されるため、現場に低賃金の抜け穴が残ります。';
+      } else {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【要件未達により第18条は死文化（底辺への競争が放置）】</strong> 当初カバー率 ' + c0 + '% が現行ハードル（' + thresh + '%）に届かず、地域的拡張適用は申立て自体が却下されます。地域労働者の <strong>' + unprotectedCount + '%</strong> が無防備状態に置かれ、アウトサイダーのダンピング（▲' + dump + '%）によって地域平均賃金は <strong>' + afterWage.toFixed(1) + '</strong>、労働分配率は <strong>' + regionShare.toFixed(1) + '%</strong> へ沈み込みます。';
+      }
+
+      drawSvg(c0, thresh, triggered, initCoveredCount, extendedCount, unprotectedCount, beforeWage, afterWage);
+    }
+
+    function drawSvg(c0, thresh, triggered, nInit, nExt, nUnp, beforeWage, afterWage) {
+      let html = '';
+
+      // 1. Threshold Meter Bar (Top)
+      const barX = 18, barY = 30, barW = 305, barH = 18;
+      html += `<text x="${barX}" y="19" font-size="11" font-weight="700" fill="#1e293b">第18条 発動要件チェック（現在 ${c0}% vs ハードル ${thresh}%）</text>`;
+      html += `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" fill="#e2e8f0" />`;
+      const fillW = (c0 / 100) * barW;
+      const barColor = triggered ? '#10b981' : '#f43f5e';
+      html += `<rect x="${barX}" y="${barY}" width="${fillW.toFixed(1)}" height="${barH}" rx="5" fill="${barColor}" />`;
+
+      // Threshold dashed line
+      const thX = barX + (thresh / 100) * barW;
+      html += `<line x1="${thX.toFixed(1)}" y1="${barY - 5}" x2="${thX.toFixed(1)}" y2="${barY + barH + 5}" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="3,2" />`;
+      html += `<text x="${thX.toFixed(1)}" y="${barY + barH + 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">要件 ${thresh}%</text>`;
+
+      // Status Pill (Top Right)
+      const pillBg = triggered ? '#065f46' : '#9f1239';
+      const pillText = triggered ? '✅ 18条発動・公告決定' : '❌ 要件未達（死文化）';
+      html += `<rect x="334" y="25" width="132" height="26" rx="13" fill="${pillBg}" />`;
+      html += `<text x="400" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">${pillText}</text>`;
+
+      // 2. 100-Worker Regional Map (20 cols x 5 rows)
+      html += `<text x="${barX}" y="82" font-size="11" font-weight="700" fill="#1e293b">地域労働者100人の保護状況（1ドット＝1%）</text>`;
+      html += `<rect x="${barX}" y="90" width="444" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />`;
+
+      const startX = 33, startY = 104, gapX = 21.8, gapY = 17;
+      for (let i = 0; i < 100; i++) {
+        const col = i % 20;
+        const row = Math.floor(i / 20);
+        const cx = startX + col * gapX;
+        const cy = startY + row * gapY;
+        let fill = '#e11d48'; // unprotected
+        if (i < nInit) fill = '#059669'; // initially covered
+        else if (i < nInit + nExt) fill = '#2563eb'; // rescued by Art. 18
+        html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.8" fill="${fill}" />`;
+      }
+
+      // Summary counts inside right side of header of map
+      html += `<text x="460" y="82" text-anchor="end" font-size="10" font-weight="700" fill="#475569">協約${nInit} ＋ 救済${nExt} ／ 無防備${nUnp}</text>`;
+
+      // 3. Before / After Regional Average Wage Comparison Bars (Bottom)
+      html += `<text x="${barX}" y="208" font-size="11" font-weight="700" fill="#1e293b">地域平均賃金の水準比較（協約フロア＝100）</text>`;
+
+      const wBarX = 128, wBarMaxW = 290;
+      // Before bar
+      const bw = Math.max(10, ((beforeWage - 50) / 50) * wBarMaxW);
+      html += `<text x="${barX}" y="232" font-size="10.5" font-weight="700" fill="#475569">拡張なし（放置）</text>`;
+      html += `<rect x="${wBarX}" y="219" width="${wBarMaxW}" height="18" rx="4" fill="#e2e8f0" />`;
+      html += `<rect x="${wBarX}" y="219" width="${Math.min(wBarMaxW, bw).toFixed(1)}" height="18" rx="4" fill="#94a3b8" />`;
+      html += `<text x="${wBarX + wBarMaxW + 8}" y="232" font-size="11" font-weight="800" fill="#475569">${beforeWage.toFixed(1)}</text>`;
+
+      // After bar
+      const aw = Math.max(10, ((afterWage - 50) / 50) * wBarMaxW);
+      const afterColor = triggered ? (nUnp === 0 ? '#059669' : '#2563eb') : '#e11d48';
+      html += `<text x="${barX}" y="259" font-size="10.5" font-weight="800" fill="#0f172a">第18条 判定後</text>`;
+      html += `<rect x="${wBarX}" y="246" width="${wBarMaxW}" height="18" rx="4" fill="#e2e8f0" />`;
+      html += `<rect x="${wBarX}" y="246" width="${Math.min(wBarMaxW, aw).toFixed(1)}" height="18" rx="4" fill="${afterColor}" />`;
+      html += `<text x="${wBarX + wBarMaxW + 8}" y="259" font-size="11" font-weight="800" fill="${afterColor}">${afterWage.toFixed(1)}</text>`;
+
+      // 100 Floor line
+      const floorX = wBarX + wBarMaxW;
+      html += `<line x1="${floorX}" y1="215" x2="${floorX}" y2="269" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2" />`;
+      html += `<text x="${floorX}" y="279" text-anchor="end" font-size="9" font-weight="700" fill="#059669">協約フロア 100</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      covInput.value    = p.cov;
+      nonregInput.value = p.nonreg;
+      dumpInput.value   = p.dump;
+      threshInput.value = p.thresh;
+      includeNonreg     = p.inclNonreg;
+      btnScopeExcl.classList.toggle('active', !includeNonreg);
+      btnScopeIncl.classList.toggle('active', includeNonreg);
+      updateSim();
+    }
+
+    [covInput, nonregInput, dumpInput, threshInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
