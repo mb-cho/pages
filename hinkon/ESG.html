@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：ESG投資時代（環境・社会・企業統治）の全貌と「ソーシャルウォッシュ」の罠――671兆円市場の力と実名公表による市場規律</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 52%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(20, 184, 166, 0.35);
+      color: #ccfbf1;
+    }
+
+    .badge-navy {
+      background: rgba(59, 130, 246, 0.34);
+      color: #dbeafe;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* ESG Pillar Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-e { border-top-color: var(--emerald); }
+    .info-card.card-s { border-top-color: var(--accent); }
+    .info-card.card-g { border-top-color: var(--navy); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    .info-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-top: 0.45rem;
+    }
+
+    .info-card li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Flow Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.55rem;
+    }
+
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-step.step-navy { border-top-color: var(--navy); }
+    .flow-step.step-amber { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step.step-navy .step-num { background: var(--navy); }
+    .flow-step.step-amber .step-num { background: var(--accent); }
+    .flow-step.step-purple .step-num { background: var(--purple); }
+
+    .flow-step h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step p {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Stat Highlight Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 0.75rem;
+      padding: 1rem 1.1rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-teal {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #115e59;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-navy {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-navy {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      border-left-color: var(--navy);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-navy .callout-title { color: var(--navy-dark); }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #99f6e4;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #5eead4;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .toggle-btn {
+      padding: 0.5rem 0.55rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--navy); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第3〜5章 補論</span>
+        <span class="badge badge-sub">サステナブル金融・非財務評価</span>
+        <span class="badge badge-navy">市場規律と実名公表メカニズム</span>
+      </div>
+      <h1>ESG投資時代（環境・社会・企業統治）の全貌と<br>「ソーシャルウォッシュ」の罠</h1>
+      <p class="lead">財務諸表だけでなく「E・S・G」の非財務情報で企業価値と長期リスクを測る巨大資本潮流（国内671.8兆円）――PRI・GPIF署名からの歴史、MITが暴いた「評価の不一致（Aggregate Confusion）」、そして下請け買い叩きを封殺する「SNS・ESG時代の実名公表」の数理を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>ESG投資時代とは何か？――「短期財務」から「長期リスク・価値創造」への転換</h2>
+      </div>
+
+      <p><strong>ESG投資時代</strong>とは、従来の売上高・利益・ROE（自己資本利益率）といった短期的な財務データだけでなく、<strong>環境（Environment）・社会（Social）・企業統治（Governance）</strong>という3つの非財務要素を企業評価に組み込み、長期的な価値創造やダウンサイド・リスクの管理につなげる投資・経営の潮流を指します。</p>
+
+      <p>気候変動、サプライチェーン上の人権・労働問題、ガバナンス不備といった課題を「単なる社会貢献や慈善事業（CSR）」として切り離すのではなく、<strong>「放置すれば将来の収益と企業存続を直撃する財務リスク・投資機会（マテリアリティ）」</strong>として資本市場が価格に織り込み始めた点が、従来の投資パラダイムとの決定的な違いです。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-e">
+          <h4>🌿 E：Environment（環境）</h4>
+          <p>気候変動リスクと脱炭素移行への対応力。</p>
+          <ul>
+            <li>温室効果ガス排出削減（サプライチェーン含むScope 1〜3）</li>
+            <li>再生可能エネルギー導入・資源循環・生物多様性</li>
+            <li>炭素税・環境規制強化に対する事業転換耐性</li>
+          </ul>
+        </div>
+        <div class="info-card card-s">
+          <h4>🤝 S：Social（社会・人的資本）</h4>
+          <p>従業員・取引先・地域社会との持続可能な関係。<strong>本書第4・5章の核心領域</strong>。</p>
+          <ul>
+            <li>適正な賃上げ・人的資本投資・非正規格差是正</li>
+            <li><strong>サプライヤー（下請け中小企業）への労務費価格転嫁</strong></li>
+            <li>人権デューデリジェンス・労働安全衛生・多様性（DE&amp;I）</li>
+          </ul>
+        </div>
+        <div class="info-card card-g">
+          <h4>🏛️ G：Governance（企業統治）</h4>
+          <p>経営の透明性と長期的なステークホルダー規律。</p>
+          <ul>
+            <li>取締役会の独立性・実効的な監督機能</li>
+            <li>短期の自社株買い・配当偏重の抑制と長期的資本配分</li>
+            <li><strong>公益通報者（内部告発）の徹底保護</strong>と不正防止</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>歴史的展開と市場規模――PRI（2006年）・GPIF署名（2015年）から国内671.8兆円へ</h2>
+      </div>
+
+      <p>ESG投資が主流の資本市場インフラへ急成長した背景には、国連による原則策定と、世界最大級の公的年金基金である日本の<strong>GPIF（年金積立金管理運用独立行政法人）</strong>の参入という決定的なマイルストーンがあります。</p>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">2006年</span>
+          <h4>国連責任投資原則（PRI）策定</h4>
+          <p>コフィ・アナン国連事務総長（当時）が提唱。機関投資家の投資意思決定にESG課題を組み込む国際的枠組みが誕生。</p>
+        </div>
+        <div class="flow-step step-navy">
+          <span class="step-num">2015年9月</span>
+          <h4>GPIFのPRI署名（日本の転換点）</h4>
+          <p>運用資産約140兆円（当時）を擁するGPIFが日本の公的年金として初署名。2017年よりESG指数採用を開始し、国内市場が一気に拡大。</p>
+        </div>
+        <div class="flow-step step-amber">
+          <span class="step-num">2021〜2024年</span>
+          <h4>ISSB設立と開示標準化・見直し</h4>
+          <p>評価バラつきやグリーンウォッシュ批判、米国での反ESG論争を経て、ISSB基準（IFRS S1/S2）や日本のSSBJによる開示統一化へ移行。</p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">2025〜2026年</span>
+          <h4>国内671.8兆円・高度化フェーズ</h4>
+          <p>JSIF調査で日本のサステナブル投資残高は約671.8兆円（総運用資産の63.4%）へ到達。単なるラベルから実効性重視のサステナブル投資へ進化。</p>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">671.8兆円</div>
+          <div class="stat-label">日本のサステナブル投資残高<br>（JSIF 2025年3月末調査）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">63.4%</div>
+          <div class="stat-label">国内総運用資産残高に占める<br>サステナブル投資比率</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">56% / 38%</div>
+          <div class="stat-label">ESG格付け不一致の主因<br>（測定差56%・スコープ差38%）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>近年の論点と構造的課題――MIT「Aggregate Confusion」とグリーン／ソーシャルウォッシュ</h2>
+      </div>
+
+      <p>急拡大を遂げたESG投資ですが、近年は「実効性」と「評価の信頼性」をめぐる厳しい検証と揺り戻しが起きています。とりわけ、MIT（マサチューセッツ工科大学）のベルク・ケルベル・リゴボン（Berg, Kölbel &amp; Rigobon, 2022）が発表した著名論文<strong>『Aggregate Confusion（集計の混乱）』</strong>は、民間ESG格付け機関の構造的欠陥を白日の下に晒しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ESG投資の主要課題</th>
+              <th>実態・学術的根拠</th>
+              <th>制度的・市場的な対応動向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 評価基準のばらつき<br>（Aggregate Confusion）</strong></td>
+              <td>信用格付けの機関間相関が約0.99であるのに対し、主要ESG格付け間の相関は低く評価がバラバラ。原因は<strong>測定の差異（56%）・スコープの差異（38%）・ウェイトの差異（6%）</strong>および全体印象バイアス（レイター効果）。</td>
+              <td><span class="pill-navy">ISSB / SSBJ 開示統一</span><br>企業が開示する土台データ自体の国際・国内標準化により測定・スコープの曖昧さを圧縮。</td>
+            </tr>
+            <tr>
+              <td><strong>② グリーンウォッシュ＆<br>ソーシャルウォッシュ</strong></td>
+              <td>環境（E）の派手な広告や形式的なダイバーシティ宣言の裏で、実際には<strong>下請け中小企業の労務費買いたたき・非正規の低賃金固定化</strong>を行う「二枚舌」が横行しやすい。</td>
+              <td><span class="pill-rose">公的DBによる実名可視化</span><br>自己申告PRではなく、公取委・中企庁の価格転嫁率スコア等の客観的・公的データの強制開示。</td>
+            </tr>
+            <tr>
+              <td><strong>③ 中小企業の対応コスト負担</strong></td>
+              <td>大企業からサプライチェーン全体でのCO2算定や人権調査を一方的に押し付けられ、費用転嫁が認められない中小零細企業に過重な事務・設備負担が発生。</td>
+              <td><span class="pill-amber">サプライチェーン一体支援</span><br>脱炭素・労働環境改善コストを親会社への価格転嫁項目として明文化・補助金連動。</td>
+            </tr>
+            <tr>
+              <td><strong>④ パフォーマンス論争と呼称変化</strong></td>
+              <td>高金利・エネルギー高局面での短期運用成績の揺らぎや米国の政治的反発（反ESG）を受け、理念先行から実質的リスク管理重視の<strong>「サステナブル投資」</strong>へ再定義。</td>
+              <td><span class="pill-teal">財務マテリアリティ重視</span><br>人的資本・サプライチェーン強靭性が長期的な企業価値・資本コストを左右する実証の深化。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>本書第5章との核心的接続――なぜ「SNS・ESG時代の実名公表」は課徴金より効くのか？</h2>
+      </div>
+
+      <p>本書第5章（柱①：中小企業への労務費価格転嫁）で提起した通り、大企業による悪質な下請け買いたたきを抑止する上で、少額の課徴金以上に即効性かつ絶大な破壊力を持つのが<strong>「公的機関による悪質買いたたき企業・全上場企業の『労務費転嫁率スコア』の定期的・徹底的な実名公表（ネーム・アンド・シェイム）」</strong>です。</p>
+
+      <p>その理由は、現代の企業価値決定メカニズム（割引キャッシュフロー・モデル）を数理的に分解すると明確になります。</p>
+
+      <div class="math-block">
+        $$V = \sum_{t=1}^{\infty} \frac{\text{FCF}_t(S_{\text{rep}})}{\left(1 + r_{\text{WACC}} + \pi_{\text{ESG}}(S, G, \tau)\right)^t}$$
+        <div class="math-caption">
+          $V$：中長期の企業価値（株式時価総額の理論的土台） ／ $\text{FCF}_t(S_{\text{rep}})$：社会的評判・採用力・ブランドに依存する将来フリーキャッシュフロー<br>
+          $r_{\text{WACC}}$：基本の加重平均資本コスト ／ $\pi_{\text{ESG}}(S, G, \tau)$：ESGリスク・プレミアム（低いS・G実態が公的実名公表の透明性 $\tau$ で暴かれるほど急上昇）
+        </div>
+      </div>
+
+      <div class="callout callout-navy">
+        <div class="callout-title">⚡ 「課徴金」vs「SNS・ESG時代の市場ペナルティ」の決定的な非対称性</div>
+        <p style="margin-bottom: 0;">数千万円の課徴金は、経常利益数千億円の大企業にとって「必要経費」として処理されかねません。しかし、公取委・中小企業庁の公開データベースで「下請け労務費を買い叩いている実名」が確定すれば、①SNS拡散による<strong>消費者不買とブランド毀損</strong>、②深刻な人手不足下での<strong>新卒・中途採用の壊滅（就活生からの徹底忌避）</strong>、そして③671兆円のESG・サステナブル運用資金からの<strong>評価引き下げ・除外による資本コスト（$r_{\text{WACC}} + \pi_{\text{ESG}}$）の上昇</strong>が同時多発し、時価総額ベースで数百億〜数千億円規模のペナルティが即座に発動します。これこそが、買いたたきを「経済的に割に合わない行為」へ転換する現代的規律です。</p>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：ESG評価・資本コスト＆「ソーシャルウォッシュ」検証シミュレーター</h2>
+      </div>
+
+      <p>企業の<strong>E（環境）・S（賃上げ・労務費転嫁）・G（統治・通報保護）</strong>の実態と、<strong>「開示基準統一・実名公表の透明性 $\tau$」</strong>、さらに投資家の評価スタンスを動かすことで、表面上のPRスコアと実態スコアの乖離（ウォッシュ幅）、ESGリスク・プレミアム $\pi_{\text{ESG}}$、そして中長期の企業価値 $V$ がどう激変するかをリアルタイムに検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🔬 ESGトライアングル＆資本コスト（市場規律）シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">「ウォッシュ型大企業」プリセットを選んだ後、④「開示統一・実名公表圧力」スライダーを右へ動かしてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('wash', this)">🎭 ウォッシュ型大企業（E派手・S買いたたき隠蔽）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('named', this)">🚨 実名公表直撃（買いたたき可視化）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('stakeholder', this)">🌱 真正ステークホルダー型（高E・S・G）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('supplychain', this)">🏭 サプライチェーン協調・転嫁型</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① E：環境・脱炭素の実態スコア</span>
+                <span class="control-val" id="eVal">82点</span>
+              </div>
+              <input type="range" id="eInput" min="10" max="100" step="1" value="82">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② S：賃上げ・下請け労務費転嫁の実態</span>
+                <span class="control-val" id="sVal">24点</span>
+              </div>
+              <input type="range" id="sInput" min="10" max="100" step="1" value="24">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ G：企業統治・公益通報保護の実態</span>
+                <span class="control-val" id="gVal">42点</span>
+              </div>
+              <input type="range" id="gInput" min="10" max="100" step="1" value="42">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 開示統一（SSBJ）＆実名公表圧力 $\tau$</span>
+                <span class="control-val" id="tVal">25%（不透明）</span>
+              </div>
+              <input type="range" id="tInput" min="10" max="100" step="5" value="25">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 資本市場の評価スタンス</span>
+                <span class="control-val" id="modeVal">従来型（E偏重）</span>
+              </div>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn active" id="btnModeLegacy" onclick="setMode(false)">従来型：E偏重・PR許容</button>
+                <button type="button" class="toggle-btn" id="btnModeModern" onclick="setMode(true)">現代型：S・転嫁＆G厳格</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Visual & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">ESGレーダー（見かけ vs 実態）＆ 企業価値への市場インパクト</div>
+              <svg id="esgSvg" class="svg-chart" viewBox="0 0 480 265" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#94a3b8;">╌ 破線：PR見かけ評価</span>
+                <span style="color:#0f766e;">■ 実線：実態ESG評価</span>
+                <span style="color:#e11d48;">■ 赤：ウォッシュ乖離 / 価値毀損</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">市場認識ESGスコア</div>
+                <div class="metric-val text-amber" id="resScore">57.8点</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">ESGリスクプレミアム $\pi$</div>
+                <div class="metric-val text-red" id="resPrem">+0.55%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">中長期・企業価値指数<br><span style="font-weight:400; font-size:0.68rem;">（標準企業＝100）</span></div>
+                <div class="metric-val text-amber" id="resVal">93.2</div>
+              </div>
+            </div>
+
+            <div class="status-box status-warn" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――ESGを「美辞麗句」から「分配構造是正の武器」へ</h2>
+      </div>
+
+      <p>ESG投資が単なる金融業界のマーケティング用語や「グリーンウォッシュの隠れ蓑」に終わるか、それとも日本の実質賃金と労働分配率を押し上げる構造改革のエンジンになるかは、以下の3つの制度設計にかかっています。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-s">
+          <h4>📢 1. 「S」の中核に賃金・労務費転嫁を義務化</h4>
+          <p>有価証券報告書やSSBJサステナビリティ開示において、男女賃金格差だけでなく、<strong>労働分配率の推移・非正規比率・下請け取引先への労務費価格転嫁率</strong>を定量指標として開示義務化し、公取委の公開DBと連動させます。</p>
+        </div>
+        <div class="info-card card-g">
+          <h4>🛡️ 2. 「G」の中核に公益通報者保護の厳格化</h4>
+          <p>企業や行政内部の不正・買いたたき・データ改ざんを告発した労働者に対する報復人事や犯人捜しを厳罰化し、内部通報が実効的に機能する統治体制（G）を投資適格の絶対条件に据えます。</p>
+        </div>
+        <div class="info-card card-e">
+          <h4>🏛️ 3. GPIF等の公的マネーによる真の規律発揮</h4>
+          <p>国民の年金原資を運用するGPIFをはじめとする巨大アセットオーナーが、短期の自社株買いではなく、<strong>「人的資本投資・適正価格転嫁・長期生産性向上」</strong>を評価軸とする運用委託・エンゲージメントを徹底します。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 結語：透明性こそが「株主至上主義」を「ステークホルダー資本主義」へ書き換える</div>
+        <p style="margin-bottom: 0;">下請けを買い叩き、非正規を低賃金に縛り付けて稼いだ短期利益は、もはや「高い収益力」ではありません。公的データベースによる徹底した実名可視化と671兆円のサステナブル資本の評価軸が結びついたとき、ESG投資時代は初めて日本の労働者と中小企業を守る真の市場規律として機能するのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>国連責任投資原則（UN PRI）：</strong><em>Principles for Responsible Investment</em>（2006年策定・署名機関レポート）
+          <span class="badge-no-link">国際原則原典</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">機関投資家の意思決定プロセスにE・S・G課題を統合する6原則を提唱。</span>
+        </li>
+        <li>
+          <strong>年金積立金管理運用独立行政法人（GPIF）：</strong>『ESG活動報告』『PRI署名公表資料（2015年9月28日）』『第5期中期目標（2025〜2029年度）』
+          <span class="badge-no-link">国内公的年金資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本のESG投資普及の転換点となったPRI署名以降のESG指数採用・スチュワードシップ活動・サステナビリティ方針。</span>
+        </li>
+        <li>
+          <strong>NPO法人 日本サステナブル投資フォーラム（JSIF）：</strong>『日本サステナブル投資残高調査（2024年・2025年3月末時点／2026年3月公表）』
+          <span class="badge-no-link">国内市場統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本のサステナブル投資残高が2024年約625兆円から2025年約671兆7,644億円（総運用資産の63.4%）へ拡大した実態データ。</span>
+        </li>
+        <li>
+          <strong>Florian Berg, Julian F. Kölbel &amp; Roberto Rigobon (2022)：</strong>"Aggregate Confusion: The Divergence of ESG Ratings", <em>Review of Finance</em>, Vol. 26(6), pp. 1315–1344（MIT Sloan）
+          <span class="badge-no-link">査読付学術論文</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">主要ESG評価機関の格付け不一致を「測定56%・スコープ38%・ウェイト6%」に分解しレイター効果を実証。</span>
+        </li>
+        <li>
+          <strong>国際サステナビリティ基準審議会（ISSB）・サステナビリティ基準委員会（SSBJ）：</strong>『IFRS S1号・S2号』『日本サステナビリティ開示基準』
+          <span class="badge-no-link">国際・国内開示基準</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">グリーンウォッシュ防止と企業間比較可能性の確保を目指すグローバル・ベースラインおよび国内開示ルール。</span>
+        </li>
+        <li>
+          <strong>公正取引委員会・中小企業庁：</strong>『労務費の適切な転嫁のための価格交渉に関する指針』『価格交渉促進月間フォローアップ調査』
+          <span class="badge-no-link">国内政策・実名公表制度</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">サプライチェーンにおける労務費価格転嫁の実態可視化と買いたたき抑止に向けた公表・指導スキーム。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive ESG Radar & Cost-of-Capital Simulator -->
+  <script>
+    const presets = {
+      wash:        { e: 82, s: 24, g: 42, t: 25, modern: false },
+      named:       { e: 60, s: 18, g: 30, t: 95, modern: true  },
+      stakeholder: { e: 82, s: 86, g: 84, t: 90, modern: true  },
+      supplychain: { e: 70, s: 78, g: 72, t: 75, modern: true  }
+    };
+
+    let modernMode = false;
+
+    const eInput = document.getElementById('eInput');
+    const sInput = document.getElementById('sInput');
+    const gInput = document.getElementById('gInput');
+    const tInput = document.getElementById('tInput');
+
+    const eVal    = document.getElementById('eVal');
+    const sVal    = document.getElementById('sVal');
+    const gVal    = document.getElementById('gVal');
+    const tVal    = document.getElementById('tVal');
+    const modeVal = document.getElementById('modeVal');
+
+    const btnModeLegacy = document.getElementById('btnModeLegacy');
+    const btnModeModern = document.getElementById('btnModeModern');
+
+    const resScore  = document.getElementById('resScore');
+    const resPrem   = document.getElementById('resPrem');
+    const resVal    = document.getElementById('resVal');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('esgSvg');
+
+    function setMode(isModern) {
+      modernMode = isModern;
+      btnModeLegacy.classList.toggle('active', !isModern);
+      btnModeModern.classList.toggle('active', isModern);
+      updateSim();
+    }
+
+    function updateSim() {
+      const E = parseInt(eInput.value, 10);
+      const S = parseInt(sInput.value, 10);
+      const G = parseInt(gInput.value, 10);
+      const T = parseInt(tInput.value, 10); // transparency & naming pressure (10..100)
+
+      eVal.textContent = E + '点';
+      sVal.textContent = S + '点';
+      gVal.textContent = G + '点';
+      if (T <= 35) tVal.textContent = T + '%（不透明・ウォッシュ可）';
+      else if (T <= 70) tVal.textContent = T + '%（開示移行期）';
+      else tVal.textContent = T + '%（SSBJ＋実名公表）';
+      modeVal.textContent = modernMode ? '現代型（S・G厳格）' : '従来型（E偏重）';
+
+      // PR-inflated apparent scores when transparency T is low
+      const opacity = (100 - T) / 100; // 0..0.9
+      const appE = Math.min(98, E + opacity * (100 - E) * 0.45);
+      const appS = Math.min(92, S + opacity * (90 - Math.min(90, S)) * 0.65);
+      const appG = Math.min(92, G + opacity * (90 - Math.min(90, G)) * 0.50);
+
+      // Market-perceived scores shift from apparent -> true as transparency T rises
+      const tFrac = T / 100;
+      const mktE = appE * (1 - tFrac) + E * tFrac;
+      const mktS = appS * (1 - tFrac) + S * tFrac;
+      const mktG = appG * (1 - tFrac) + G * tFrac;
+
+      // Weights depend on investor stance
+      const wE = modernMode ? 0.25 : 0.50;
+      const wS = modernMode ? 0.45 : 0.25;
+      const wG = modernMode ? 0.30 : 0.25;
+
+      const perceivedScore = mktE * wE + mktS * wS + mktG * wG;
+      const trueScore      = E * wE + S * wS + G * wG;
+      const washGap        = Math.max(0, (appE * wE + appS * wS + appG * wG) - trueScore);
+
+      // Rating divergence band (Aggregate Confusion) shrinks as SSBJ/ISSB transparency T increases
+      const divergence = Math.max(3, Math.round(28 * (1 - tFrac * 0.82)));
+
+      // ESG Risk Premium pi (in percentage points): neutral around score=65
+      // Severe S/G penalty when transparency exposes low S (<40)
+      let prem = (65 - perceivedScore) * 0.032;
+      if (S < 40 && T >= 65) {
+        prem += (40 - S) * 0.025 * (modernMode ? 1.35 : 0.85);
+      }
+      prem = Math.max(-1.2, Math.min(3.5, prem));
+
+      // Long-term Firm Value Index (baseline 100 at WACC=6.5%, FCF=6.5)
+      // FCF also hit by boycott / hiring crisis when low S is publicly exposed
+      const repHit = (S < 45 && T >= 60) ? ((45 - S) / 45) * (T / 100) * (modernMode ? 16 : 9) : 0;
+      const fcfBoost = (S >= 75 && G >= 70) ? 4.5 : 0;
+      const baseWacc = 6.5;
+      const effWacc = Math.max(4.5, baseWacc + prem);
+      const valIndex = Math.max(45, Math.min(138, ((baseWacc / effWacc) * 100) - repHit + fcfBoost));
+
+      resScore.textContent = perceivedScore.toFixed(1) + '点';
+      resPrem.textContent  = (prem >= 0 ? '+' : '') + prem.toFixed(2) + '%';
+      resVal.textContent   = valIndex.toFixed(1);
+
+      resScore.className = 'metric-val ' + (perceivedScore >= 72 ? 'text-green' : perceivedScore >= 52 ? 'text-amber' : 'text-red');
+      resPrem.className  = 'metric-val ' + (prem <= 0 ? 'text-green' : prem <= 0.75 ? 'text-amber' : 'text-red');
+      resVal.className   = 'metric-val ' + (valIndex >= 103 ? 'text-green' : valIndex >= 88 ? 'text-amber' : 'text-red');
+
+      if (S < 40 && T >= 65) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【実名公表＆S評価暴落による市場ペナルティ発動】</strong> 高い情報透明性（' + T + '%）のもとで、下請け買いたたき・低賃金固定化（S=' + S + '点）の実態が白日の下に晒されました。ESGリスクプレミアムが <strong>' + (prem >= 0 ? '+' : '') + prem.toFixed(2) + '%</strong> へ急騰し、不買・採用難と相まって中長期の企業価値は <strong>' + valIndex.toFixed(1) + '</strong> へ急落します。';
+      } else if (washGap >= 14 && T < 65) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【ソーシャルウォッシュが機能中（Aggregate Confusionの罠）】</strong> 実態スコアは <strong>' + trueScore.toFixed(1) + '点</strong>（特にS=' + S + '点）に過ぎませんが、開示の不透明さ（' + T + '%）と評価機関のバラつき（±' + divergence + '点）に紛れて見かけ上の評価を維持しています。④の「実名公表圧力」を上げると、即座にメッキが剥がれます。';
+      } else if (trueScore >= 72 && S >= 70) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【真正ステークホルダー経営による資本コスト低減＆価値創造】</strong> E・S・Gのいずれも高水準（特に賃上げ・労務費転嫁S=' + S + '点）かつ高い透明性により、671兆円のサステナブル資金が流入。リスクプレミアムが <strong>' + (prem >= 0 ? '+' : '') + prem.toFixed(2) + '%</strong> へ低下し、企業価値指数は <strong>' + valIndex.toFixed(1) + '</strong> へ向上します。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【移行期・中間評価状態】</strong> 一定のサステナビリティ対応は進んでいますが、S（賃上げ・下請け価格転嫁）やG（内部通報保護）に課題が残る場合、SSBJ基準の本格適用と実名開示の進展に伴って資本コストの上昇リスクが高まります。';
+      }
+
+      drawSvg(E, S, G, appE, appS, appG, valIndex, baseWacc, effWacc, divergence, S < 40 && T >= 65);
+    }
+
+    function polarPoint(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+    }
+
+    function drawSvg(E, S, G, appE, appS, appG, valIndex, baseWacc, effWacc, divergence, isPenalty) {
+      let html = '';
+
+      // Left Panel: ESG Triangle Radar (center: 122, 138, maxR: 84)
+      const cx = 122, cy = 142, maxR = 82;
+      const angles = [0, 120, 240]; // E top, S bottom-right, G bottom-left
+
+      html += `<text x="${cx}" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">E・S・G レーダー比較</text>`;
+
+      // Grid triangles (25, 50, 75, 100)
+      [25, 50, 75, 100].forEach(level => {
+        const pts = angles.map(a => {
+          const p = polarPoint(cx, cy, (level / 100) * maxR, a);
+          return `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+        }).join(' ');
+        html += `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="${level === 100 ? '1.3' : '0.8'}" />`;
+      });
+
+      // Axes lines
+      angles.forEach(a => {
+        const p = polarPoint(cx, cy, maxR, a);
+        html += `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#cbd5e1" stroke-width="0.9" />`;
+      });
+
+      // Apparent PR Polygon (dashed gray/rose)
+      const appPts = [
+        polarPoint(cx, cy, (appE / 100) * maxR, 0),
+        polarPoint(cx, cy, (appS / 100) * maxR, 120),
+        polarPoint(cx, cy, (appG / 100) * maxR, 240)
+      ];
+      const appStr = appPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      html += `<polygon points="${appStr}" fill="#fda4af" fill-opacity="0.22" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" />`;
+
+      // True Reality Polygon (solid teal)
+      const truePts = [
+        polarPoint(cx, cy, (E / 100) * maxR, 0),
+        polarPoint(cx, cy, (S / 100) * maxR, 120),
+        polarPoint(cx, cy, (G / 100) * maxR, 240)
+      ];
+      const trueStr = truePts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const polyFill = isPenalty ? '#e11d48' : '#0f766e';
+      html += `<polygon points="${trueStr}" fill="${polyFill}" fill-opacity="0.34" stroke="${polyFill}" stroke-width="2.4" />`;
+
+      truePts.forEach(p => {
+        html += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${polyFill}" stroke="#ffffff" stroke-width="1.3" />`;
+      });
+
+      // Axis Labels
+      html += `<text x="${cx}" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">E 環境 (${E})</text>`;
+      html += `<text x="${cx + 78}" y="${cy + 62}" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">S 社会 (${S})</text>`;
+      html += `<text x="${cx - 78}" y="${cy + 62}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">G 統治 (${G})</text>`;
+
+      // Aggregate Confusion note under radar
+      html += `<rect x="26" y="222" width="192" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" />`;
+      html += `<text x="122" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">格付け機関間のバラつき幅：±${divergence}点</text>`;
+
+      // Divider
+      html += `<line x1="242" y1="16" x2="242" y2="250" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />`;
+
+      // Right Panel: Cost of Capital & Firm Value Bars
+      const rx = 260, rMaxW = 195;
+      html += `<text x="362" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">資本コスト ＆ 中長期企業価値</text>`;
+
+      // Bar 1: Effective WACC
+      html += `<text x="${rx}" y="48" font-size="10.5" font-weight="700" fill="#334155">実効資本コスト（基準 ${baseWacc.toFixed(1)}%）</text>`;
+      html += `<rect x="${rx}" y="56" width="${rMaxW}" height="22" rx="5" fill="#e2e8f0" />`;
+      const waccW = Math.min(rMaxW, (effWacc / 11.0) * rMaxW);
+      const baseLineX = rx + (baseWacc / 11.0) * rMaxW;
+      const waccColor = effWacc <= baseWacc ? '#059669' : (effWacc <= baseWacc + 0.8 ? '#d97706' : '#e11d48');
+      html += `<rect x="${rx}" y="56" width="${waccW.toFixed(1)}" height="22" rx="5" fill="${waccColor}" />`;
+      html += `<line x1="${baseLineX.toFixed(1)}" y1="52" x2="${baseLineX.toFixed(1)}" y2="82" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="3,2" />`;
+      html += `<text x="${rx + rMaxW}" y="94" text-anchor="end" font-size="10.5" font-weight="800" fill="${waccColor}">WACC + π = ${effWacc.toFixed(2)}%</text>`;
+
+      // Bar 2: Firm Value Index
+      html += `<text x="${rx}" y="128" font-size="10.5" font-weight="700" fill="#334155">中長期・企業価値指数（標準＝100）</text>`;
+      html += `<rect x="${rx}" y="136" width="${rMaxW}" height="26" rx="5" fill="#e2e8f0" />`;
+      const valW = Math.min(rMaxW, Math.max(12, (valIndex / 140) * rMaxW));
+      const val100X = rx + (100 / 140) * rMaxW;
+      const valColor = valIndex >= 103 ? '#059669' : (valIndex >= 88 ? '#d97706' : '#e11d48');
+      html += `<rect x="${rx}" y="136" width="${valW.toFixed(1)}" height="26" rx="5" fill="${valColor}" />`;
+      html += `<line x1="${val100X.toFixed(1)}" y1="132" x2="${val100X.toFixed(1)}" y2="167" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="3,2" />`;
+      html += `<text x="${val100X.toFixed(1)}" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">標準100</text>`;
+      html += `<text x="${rx + rMaxW}" y="179" text-anchor="end" font-size="11.5" font-weight="800" fill="${valColor}">指数 ${valIndex.toFixed(1)}</text>`;
+
+      // Summary Impact Badge (Bottom Right)
+      const diffPct = valIndex - 100;
+      const badgeBg = diffPct >= 2 ? '#d1fae5' : (diffPct >= -10 ? '#fef3c7' : '#ffe4e6');
+      const badgeBorder = diffPct >= 2 ? '#10b981' : (diffPct >= -10 ? '#f59e0b' : '#e11d48');
+      const badgeTextCol = diffPct >= 2 ? '#065f46' : (diffPct >= -10 ? '#92400e' : '#9f1239');
+      const badgeMsg = diffPct >= 2
+        ? `市場プレミアム：企業価値 +${diffPct.toFixed(1)}%`
+        : `市場ディスカウント：企業価値 ${diffPct.toFixed(1)}%`;
+      html += `<rect x="${rx}" y="204" width="${rMaxW}" height="46" rx="8" fill="${badgeBg}" stroke="${badgeBorder}" stroke-width="1.5" />`;
+      html += `<text x="${rx + rMaxW / 2}" y="224" text-anchor="middle" font-size="10.5" font-weight="800" fill="${badgeTextCol}">${badgeMsg}</text>`;
+      html += `<text x="${rx + rMaxW / 2}" y="241" text-anchor="middle" font-size="9.5" font-weight="700" fill="${badgeTextCol}">${isPenalty ? '⚠️ 不買・採用難＋ESG除外が直撃' : (diffPct >= 2 ? '✅ 671兆円マネーが長期成長を評価' : '🔍 開示統一・S改善が今後の鍵')}</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      eInput.value = p.e;
+      sInput.value = p.s;
+      gInput.value = p.g;
+      tInput.value = p.t;
+      modernMode   = p.modern;
+      btnModeLegacy.classList.toggle('active', !modernMode);
+      btnModeModern.classList.toggle('active', modernMode);
+      updateSim();
+    }
+
+    [eInput, sInput, gInput, tInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
