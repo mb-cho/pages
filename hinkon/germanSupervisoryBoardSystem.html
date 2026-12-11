@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：ドイツの監査役会制度（Aufsichtsrat）と共同決定法（Mitbestimmung）の全貌――二層制ガバナンスと労使参画の仕組み</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --slate-dark: #0f172a;
+      --gold: #b45309;
+      --gold-light: #fef3c7;
+      --accent: #d97706;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --teal: #0d9488;
+      --purple: #7c3aed;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #92400e 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(16, 185, 129, 0.32);
+      color: #d1fae5;
+    }
+
+    .badge-navy {
+      background: rgba(59, 130, 246, 0.34);
+      color: #dbeafe;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Two-tier Diagram Cards */
+    .tier-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 0.85rem;
+      padding: 1.35rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .tier-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-card {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.tier-exec {
+      border-color: var(--emerald);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.16rem 0.6rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tier-card.tier-exec .tier-badge {
+      background: var(--emerald);
+    }
+
+    .tier-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .tier-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .tier-card li {
+      margin-bottom: 0.3rem;
+    }
+
+    .tier-arrow {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-light);
+      border: 1px solid #fcd34d;
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      line-height: 1.45;
+    }
+
+    /* Grids & Info Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: var(--accent);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-amber .callout-title { color: #92400e; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .btn-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.42rem;
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 560px) {
+      .btn-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      padding: 0.48rem 0.45rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      line-height: 1.3;
+    }
+
+    .opt-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--primary); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第4・5章 補論</span>
+        <span class="badge badge-sub">比較企業統治・労働法制</span>
+        <span class="badge badge-navy">労使共同決定（Mitbestimmung）</span>
+      </div>
+      <h1>ドイツの監査役会制度（Aufsichtsrat）と<br>共同決定法（Mitbestimmung）の全貌</h1>
+      <p class="lead">日本の「監査役会」とは全く別物――経営トップの任免権と重要取引の同意権を握る「二層式ガバナンス」と、大企業で労使同数（50%対50%）の議席を義務付ける共同決定制度の仕組み、議長二票権の数理、そして日本の企業統治改革への示唆を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>ドイツの監査役会（Aufsichtsrat）とは何か？――「二層式機関構造」と4大権限</h2>
+      </div>
+
+      <p>ドイツの株式会社（AG）や大規模な有限会社（GmbH）は、日々の業務執行を担う<strong>「執行役会（Vorstand）」</strong>と、それを上位から監督・任免する<strong>「監査役会（Aufsichtsrat）」</strong>を制度上完全に分離する<strong>二層式（二元制）機関構造</strong>を採用しています。監査役が執行役を兼任することは法律で厳格に禁止されています。</p>
+
+      <p>日本語で「監査役会」と訳されるため誤解されがちですが、議決権を持たない日本の伝統的な監査役会とは位置づけが根本的に異なり、むしろ<strong>日本の指名委員会等設置会社における「取締役会」以上の強力な人事・監督権限</strong>を持っています。</p>
+
+      <div class="tier-box">
+        <div class="tier-row">
+          <div class="tier-card">
+            <span class="tier-badge">監督機関（上位レイヤー）</span>
+            <h4>🏛️ 監査役会（Aufsichtsrat）</h4>
+            <ul>
+              <li><strong>株主代表＋従業員代表</strong>で構成（最大20席）</li>
+              <li>執行役の選任・解任（任期最長5年）と報酬決定</li>
+              <li>工場閉鎖・大規模投資等への<strong>事前同意権</strong></li>
+              <li>監査・報酬・指名等の内部委員会を設置</li>
+            </ul>
+          </div>
+          <div class="tier-arrow">
+            選任・解任・監督<br>
+            同意権行使<br>
+            ━━━━━━▶<br>
+            ◀━━━━━━<br>
+            経営報告・決算提出<br>
+            （兼任は法律で禁止）
+          </div>
+          <div class="tier-card tier-exec">
+            <span class="tier-badge">業務執行機関（下位レイヤー）</span>
+            <h4>⚙️ 執行役会（Vorstand）</h4>
+            <ul>
+              <li>全員が業務執行を担うプロの経営陣</li>
+              <li>日常の事業運営・戦略立案・会社代表権</li>
+              <li>監査役会の承認なしに重要取引を強行不可</li>
+              <li>2,000人超企業では<strong>労務担当執行役</strong>を配置</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>👤 1. 執行役の選任・解任・報酬</h4>
+          <p>経営トップ（CEOを含む執行役）を選任・解任し、任期（最長5年）や報酬体系を決定します。経営陣の生殺与奪を握る最強の監督権限です。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>✋ 2. 業務執行の監督と「事前同意権」</h4>
+          <p>定款や監査役会が定めた重要事項（大型設備投資、拠点移転・閉鎖、大規模リストラ、M&amp;A等）について、事前の同意を義務付けられます。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>📑 3. 決算書類の検査・承認</h4>
+          <p>年次計算書（決算書類）・状況報告書・利益処分案（配当案等）を専門的に検査・承認し、財務の健全性と分配バランスをチェックします。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>🧩 4. 内部委員会による専門監督</h4>
+          <p>監査委員会、報酬委員会、指名委員会、調停委員会などの下部委員会を設け、専門領域ごとに執行役会を実効的に監督します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>共同決定制度（Mitbestimmung）の3段階構成と「議長二票権」の数理</h2>
+      </div>
+
+      <p>ドイツの監査役会制度を世界で際立たせている最大の柱が、<strong>企業規模（常時雇用従業員数）に応じて従業員代表の議席を法律で義務付ける「共同決定制度（Mitbestimmung）」</strong>です。企業は株主だけの所有物ではなく、資本と労働の協働体であるという理念が法制化されています。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>従業員規模</th>
+              <th>適用法律</th>
+              <th>監査役会の構成比率</th>
+              <th>総議席数・特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>500人以下</strong></td>
+              <td>株式法（AktG）等</td>
+              <td><span class="pill-blue">株主代表 100%</span></td>
+              <td>法定の従業員代表枠なし（3席以上）。</td>
+            </tr>
+            <tr>
+              <td><strong>500人超〜2,000人以下</strong></td>
+              <td><strong>三分の一参加法</strong><br><span style="font-size:0.78rem; color:#64748b;">(Drittelbeteiligungsgesetz)</span></td>
+              <td><span class="pill-amber">従業員代表 1/3</span><br>株主代表 2/3</td>
+              <td>中規模企業に適用。従業員代表は社内労働者の直接選挙等で選出。議長二票権は不要。</td>
+            </tr>
+            <tr>
+              <td><strong>2,000人超</strong><br>（大企業）</td>
+              <td><strong>1976年共同決定法</strong><br><span style="font-size:0.78rem; color:#64748b;">(Mitbestimmungsgesetz)</span></td>
+              <td><span class="pill-green">労使同数（各 1/2）</span><br>株主 50% : 労働 50%</td>
+              <td>規模に応じ <strong>12席</strong>（2千〜1万人）／<strong>16席</strong>（1万〜2万人）／<strong>20席</strong>（2万人超）。労働者枠には社内代表に加え<strong>外部の産業別労働組合代表</strong>も参画。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="math-block">
+        $$\text{執行役（CEO）選任（第1回投票）：} \quad V_{\text{賛成}} \ge \frac{2}{3}(S_K + S_L) \quad \text{（労使同数下では労働側の同意が必須）}$$
+        $$\text{通常決議で可否同数（膠着）時：} \quad V_K^{\text{再投票}} = S_K + 1 \text{（議長二票権：Doppelstimmrecht）} \quad \text{vs} \quad S_L$$
+        <div class="math-caption">
+          $S_K$：株主側議席数 ／ $S_L$：労働者側議席数（2,000人超企業では $S_K = S_L \in \{6, 8, 10\}$）<br>
+          労使同数での決定不能（膠着）を防ぐため、株主側から選ばれる監査役会議長は再投票時に<strong>「二票権（Doppelstimmrecht）」</strong>を持ちます（準同権的共同決定）。ただし、執行役（経営トップ）の選任は第1回投票で<strong>3分の2の特別多数</strong>を要し、日常の工場運営や労使協調が不可欠であるため、現実には労働者側を完全に敵に回した一方的なリストラや配当偏重は極めて起こりにくい構造になっています。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>日本のガバナンス制度との徹底比較――なぜ日本では「株主偏重」が暴走しやすいのか</h2>
+      </div>
+
+      <p>ドイツの二層式・共同決定モデルを日本の会社法上の機関設計と並べてみると、日本企業において「ROE 8%以上」や黒字リストラ、配当急増・人件費抑制に対する内部ブレーキがなぜ機能しないのかが一目瞭然となります。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>ドイツ二層制<br>（AG・共同決定法対象）</th>
+              <th>日本：監査役会設置会社<br>（伝統的・最も多い形態）</th>
+              <th>日本：指名委員会等設置会社<br>（欧米型モニタリングモデル）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>監督と執行の分離</strong></td>
+              <td><span class="pill-green">完全分離（兼任禁止）</span><br>監査役会 vs 執行役会</td>
+              <td><span class="pill-rose">未分離</span><br>取締役の多くが業務執行を兼務</td>
+              <td><span class="pill-blue">制度上分離</span><br>取締役会 vs 執行役（兼務は可）</td>
+            </tr>
+            <tr>
+              <td><strong>CEO・経営陣の任免権</strong></td>
+              <td><strong>監査役会</strong>が保持（初回2/3多数）</td>
+              <td>取締役会（監査役会に議決権なし）</td>
+              <td>取締役会・指名委員会が保持</td>
+            </tr>
+            <tr>
+              <td><strong>労働者代表の法定議席</strong></td>
+              <td><span class="pill-green">1/3（500人超）〜 1/2（2,000人超）</span></td>
+              <td><span class="pill-rose">0%（法定枠なし）</span></td>
+              <td><span class="pill-rose">0%（社外取締役は主に株主目線）</span></td>
+            </tr>
+            <tr>
+              <td><strong>外部産別労組の参画</strong></td>
+              <td>あり（企業別タコツボ化を防止）</td>
+              <td>なし</td>
+              <td>なし</td>
+            </tr>
+            <tr>
+              <td><strong>短期株主圧力への耐性</strong></td>
+              <td><strong>高い</strong>（事前同意権と労使協議で牽制）</td>
+              <td>低下中（ROE・PBR要請に押されやすい）</td>
+              <td><strong>低い</strong>（株主価値最大化へ傾斜しやすい）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>メリット・課題と歴史的教訓――「共同決定」だけでは防げなかったドイツの抜け穴</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card card-emerald">
+          <h4>✅ メリット：強力な内部牽制と雇用防衛</h4>
+          <p>株主だけでなく従業員・現場の視点が経営監督の最高機関に法的に組み込まれるため、短期株価吊り上げ目的の安易な工場閉鎖や黒字リストラに強い牽制が働きます。危機時には「操短制度（Kurzarbeit）」と連携し、解雇ではなくワークシェアリングで熟練人材を守る実績を上げてきました。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>⚠️ 課題：調整コストと意思決定の慎重化</h4>
+          <p>労使同数での合意形成には丁寧な事前調整が必要であり、急激な事業転換や不採算部門の迅速な撤退において意思決定に時間がかかりやすい点が指摘されています。また、社内代表が自社の既得権益保護に偏るリスクもあります。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🔍 本書第4章との接続：ドイツでも起きた「共同決定の抜け穴」</div>
+        <p style="margin-bottom: 0;">第4章（4.2節）で検証した通り、強固な監査役会制度を誇るドイツでも、2000年代初頭のハルツ改革による<strong>ミニジョブ拡大</strong>、産業別協約の<strong>オープニング条項</strong>、さらには企業形態を欧州会社（SE）へ切り替えて従業員2,000人超の同数共同決定を回避する動きによって、労働分配率の低下（▲3.5pt）が生じました。つまり、<strong>①監査役会・取締役会への労働者代表参画（企業内統治）</strong>と、<strong>②労働協約の一般的拡張・非正規の包摂（企業外市場ルール）</strong>は、どちらか片方ではなく必ずセットで設計する必要があります。</p>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：ドイツ監査役会（Aufsichtsrat）議席配置 ＆ 共同決定シミュレーター</h2>
+      </div>
+
+      <p>従業員規模、ガバナンス制度（ドイツ法定共同決定／日本現行／第5章提言の日本改革案）、議題シナリオ、そして長期志向の穏健株主比率を操作すると、<strong>監査役会の半円議席マップ（6〜20席・議長二票権含む）とリアルタイム採決結果</strong>がどう変化するかを体感できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🏛️ 監査役会（Aufsichtsrat）議席マップ ＆ 労使共同決定シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">従業員数スライダーを500人・2,000人・10,000人・20,000人の境界線をまたいで動かすと、法定議席構成が切り替わります。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('deLarge', this)">🇩🇪 ドイツ超大手（25,000人・20席労使同数）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('deMid', this)">🇩🇪 ドイツ中堅（1,200人・1/3参加法）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('jpNow', this)">🇯🇵 日本現行大企業（労働者0席・黒字リストラ）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('jpReform', this)">✨ 第5章提言・日本改革案（1/3参画＋長期株主）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 常時雇用の従業員規模</span>
+                <span class="control-val" id="empVal">25,000人</span>
+              </div>
+              <input type="range" id="empInput" min="200" max="30000" step="200" value="25000">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 企業統治（ガバナンス）制度モデル</span>
+                <span class="control-val" id="sysVal">ドイツ二層制</span>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="opt-btn active" id="btnSysDe" onclick="setSystem('de')">🇩🇪 ドイツ法<br>（共同決定）</button>
+                <button type="button" class="opt-btn" id="btnSysJp" onclick="setSystem('jp')">🇯🇵 日本現行<br>（株主のみ）</button>
+                <button type="button" class="opt-btn" id="btnSysRef" onclick="setSystem('jpReform')">✨ 日本改革案<br>（1/3〜1/2参画）</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 取締役会・監査役会の採決議題</span>
+                <span class="control-val" id="propVal">黒字リストラ案</span>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="opt-btn active" id="btnPropLayoff" onclick="setProposal('layoff')">🚨 黒字リストラ<br>工場閉鎖案</button>
+                <button type="button" class="opt-btn" id="btnPropBuyback" onclick="setProposal('buyback')">💰 賃上げ凍結＆<br>巨額自社株買い</button>
+                <button type="button" class="opt-btn" id="btnPropShare" onclick="setProposal('aiShare')">🤝 AI生産性配当<br>労使シェア案</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 株主代表のうち「長期・ステークホルダー派」比率</span>
+                <span class="control-val" id="longVal">20%</span>
+              </div>
+              <input type="range" id="longInput" min="0" max="60" step="10" value="20">
+            </div>
+          </div>
+
+          <!-- SVG Visual & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">監督機関（監査役会／取締役会）の議席配置と採決結果</div>
+              <svg id="boardSvg" class="svg-chart" viewBox="0 0 480 282" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#1e3a8a;">● 濃紺：短期株主代表</span>
+                <span style="color:#38bdf8;">● 水色：長期株主代表</span>
+                <span style="color:#059669;">● 緑：社内従業員代表</span>
+                <span style="color:#0d9488;">● 青緑：外部産別労組代表</span>
+                <span style="color:#b45309;">◎ 金枠：議長（×2票）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">労働者代表の議席比率</div>
+                <div class="metric-val text-green" id="resLaborPct">50.0%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">採決スコア（賛成：反対）</div>
+                <div class="metric-val text-navy" id="resVote">8 : 12</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">短期株主暴走への抑止力</div>
+                <div class="metric-val text-green" id="resBrake">強固（牽制可）</div>
+              </div>
+            </div>
+
+            <div class="status-box status-green" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――日本版ステークホルダー型企業統治の設計（第5章連動）</h2>
+      </div>
+
+      <p>本書第5章（5.3.2 改革①）で提起した通り、労働協約や価格転嫁といった「企業外の市場ルール」に加えて、企業内部の意思決定機関そのものを書き換えることが、ROE単独至上主義からの脱却に不可欠です。</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>📘 1. コーポレートガバナンス・コードの抜本改定</h4>
+          <p>資本効率（ROE・PBR）一辺倒の現行コードを改定し、<strong>「賃上げ率・労働分配率・非正規の正規化比率・下請け労務費の価格転嫁率・国内研究開発投資」</strong>を法定開示と経営評価の中核に据えます。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>🪑 2. 大企業取締役会への労働者代表参画（段階導入）</h4>
+          <p>ドイツの「三分の一参加法（500人超で1/3）」および「共同決定法（2,000人超で1/2）」を参考に、まずプライム上場大企業から取締役会・監査等委員会への労働者代表の法定議席枠を段階的に導入します。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🛡️ 3. 企業別組合の枠を超える「外部産別・非正規代表枠」</h4>
+          <p>日本の企業別労組が「正社員だけの既得権防衛」に陥る弊害を防ぐため、ドイツと同様に労働者議席の一部を<strong>外部の産業別労組や非正規・取引先代表</strong>に割り当てることで、サプライチェーン全体の分配公正を担保します。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">💡 結語：経営の「最高決定テーブル」に働く人々の椅子を取り戻す</div>
+        <p style="margin-bottom: 0;">株主代表だけが並ぶ会議室で、人件費が「削減すべきコスト」として処理され続ける限り、実質賃金の持続的回復は望めません。ドイツの監査役会制度が示す最大の教訓は、<strong>「労働者を経営監督の対等な当事者として制度的に組み込むことこそが、短期金融資本主義への最も確実な内部防壁になる」</strong>という事実なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>ドイツ連邦法令（一次法典）：</strong>『株式法（Aktiengesetz: AktG）』『1976年共同決定法（Mitbestimmungsgesetz: MitbestG）』『三分の一参加法（Drittelbeteiligungsgesetz: DrittelbG）』
+          <span class="badge-no-link">ドイツ現行法令</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">二層制機関構造（Aufsichtsrat・Vorstand）、従業員規模別議席数（12・16・20席）、議長二票権（Doppelstimmrecht）を規定。</span>
+        </li>
+        <li>
+          <strong>公益社団法人 日本監査役協会：</strong>『ドイツにおける監査役制度の概要と展開』
+          <span class="badge-no-link">国内専門団体解説</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">ドイツ監査役会の選任・解任権限、同意権、内部委員会（監査・報酬・指名委員会）および日本制度との比較解説。</span>
+        </li>
+        <li>
+          <strong>労働政策研究・研修機構（JILPT）：</strong>『ドイツの企業共同決定制度（海外労働情報・国別労働トピック）』
+          <span class="badge-no-link">公的研究機関資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">共同決定法・三分の一参加法の適用実態、外部産業別労働組合代表の選出方法と近年の課題。</span>
+        </li>
+        <li>
+          <strong>ハンス・ベックラー財団（Hans-Böckler-Stiftung / I.M.U.）：</strong><em>Mitbestimmung im Aufsichtsrat</em>（ドイツ共同決定統計・年次分析）
+          <span class="badge-no-link">ドイツ専門研究機関</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">労使共同決定適用企業数の推移、SE（欧州会社）化による回避問題、雇用維持・長期投資への実証効果。</span>
+        </li>
+        <li>
+          <strong>みずほ銀行産業調査部 ほか：</strong>『欧州（ドイツ）のコーポレートガバナンスと労使共同決定制度の展開』
+          <span class="badge-no-link">企業統治調査レポート</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">ドイツ二層制ガバナンスのメリット・意思決定課題と日本企業ガバナンス改革との比較考察。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive German Supervisory Board & Co-determination Simulator -->
+  <script>
+    const presets = {
+      deLarge:  { emp: 25000, sys: 'de',       prop: 'layoff',  longPct: 20 },
+      deMid:    { emp: 1200,  sys: 'de',       prop: 'buyback', longPct: 20 },
+      jpNow:    { emp: 25000, sys: 'jp',       prop: 'layoff',  longPct: 20 },
+      jpReform: { emp: 15000, sys: 'jpReform', prop: 'aiShare', longPct: 30 }
+    };
+
+    let currentSys  = 'de';
+    let currentProp = 'layoff';
+
+    const empInput  = document.getElementById('empInput');
+    const longInput = document.getElementById('longInput');
+
+    const empVal  = document.getElementById('empVal');
+    const sysVal  = document.getElementById('sysVal');
+    const propVal = document.getElementById('propVal');
+    const longVal = document.getElementById('longVal');
+
+    const btnSysDe  = document.getElementById('btnSysDe');
+    const btnSysJp  = document.getElementById('btnSysJp');
+    const btnSysRef = document.getElementById('btnSysRef');
+
+    const btnPropLayoff  = document.getElementById('btnPropLayoff');
+    const btnPropBuyback = document.getElementById('btnPropBuyback');
+    const btnPropShare   = document.getElementById('btnPropShare');
+
+    const resLaborPct = document.getElementById('resLaborPct');
+    const resVote     = document.getElementById('resVote');
+    const resBrake    = document.getElementById('resBrake');
+    const statusBox   = document.getElementById('statusBox');
+    const svgEl       = document.getElementById('boardSvg');
+
+    function setSystem(sys) {
+      currentSys = sys;
+      btnSysDe.classList.toggle('active', sys === 'de');
+      btnSysJp.classList.toggle('active', sys === 'jp');
+      btnSysRef.classList.toggle('active', sys === 'jpReform');
+      updateSim();
+    }
+
+    function setProposal(prop) {
+      currentProp = prop;
+      btnPropLayoff.classList.toggle('active', prop === 'layoff');
+      btnPropBuyback.classList.toggle('active', prop === 'buyback');
+      btnPropShare.classList.toggle('active', prop === 'aiShare');
+      updateSim();
+    }
+
+    function getBoardComposition(emp, sys) {
+      if (sys === 'de') {
+        if (emp <= 500) {
+          return { total: 6, shareSeats: 6, empSeats: 0, unionSeats: 0, doubleVote: false, law: '株式法（500人以下・共同決定対象外）' };
+        } else if (emp <= 2000) {
+          return { total: 9, shareSeats: 6, empSeats: 3, unionSeats: 0, doubleVote: false, law: '三分の一参加法（500人超〜2,000人・労働1/3）' };
+        } else if (emp <= 10000) {
+          return { total: 12, shareSeats: 6, empSeats: 4, unionSeats: 2, doubleVote: true, law: '1976年共同決定法（2,000人超・12席労使同数）' };
+        } else if (emp <= 20000) {
+          return { total: 16, shareSeats: 8, empSeats: 6, unionSeats: 2, doubleVote: true, law: '1976年共同決定法（1万人超・16席労使同数）' };
+        } else {
+          return { total: 20, shareSeats: 10, empSeats: 7, unionSeats: 3, doubleVote: true, law: '1976年共同決定法（2万人超・20席労使同数）' };
+        }
+      } else if (sys === 'jp') {
+        const total = emp > 10000 ? 12 : 9;
+        return { total, shareSeats: total, empSeats: 0, unionSeats: 0, doubleVote: false, law: '日本現行会社法（労働者代表の法定議席ゼロ）' };
+      } else {
+        // jpReform: Chapter 5 proposal (1/3 from 500+, 1/2 parity from 5,000+)
+        if (emp <= 500) {
+          return { total: 6, shareSeats: 6, empSeats: 0, unionSeats: 0, doubleVote: false, law: '日本改革案（小規模企業・法定義務外）' };
+        } else if (emp <= 5000) {
+          return { total: 12, shareSeats: 8, empSeats: 3, unionSeats: 1, doubleVote: false, law: '日本改革案（中堅企業・労働1/3参画）' };
+        } else {
+          return { total: 16, shareSeats: 8, empSeats: 6, unionSeats: 2, doubleVote: true, law: '日本改革案（大企業・労使同数＋外部産別枠）' };
+        }
+      }
+    }
+
+    function updateSim() {
+      const emp     = parseInt(empInput.value, 10);
+      const longPct = parseInt(longInput.value, 10);
+
+      empVal.textContent  = emp.toLocaleString() + '人';
+      longVal.textContent = longPct + '%';
+      sysVal.textContent  = currentSys === 'de' ? 'ドイツ二層制' : (currentSys === 'jp' ? '日本現行' : '日本改革案');
+      propVal.textContent = currentProp === 'layoff' ? '黒字リストラ案' : (currentProp === 'buyback' ? '自社株買い偏重案' : 'AI労使シェア案');
+
+      const comp = getBoardComposition(emp, currentSys);
+      const laborSeats = comp.empSeats + comp.unionSeats;
+      const laborPct = (laborSeats / comp.total) * 100;
+
+      // Split shareholder seats into long-term stakeholder investors vs short-term ROE investors
+      // Chair is always index 0 (short-term unless longPct >= 60)
+      const longShareSeats = Math.round(comp.shareSeats * (longPct / 100));
+      const shortShareSeats = comp.shareSeats - longShareSeats;
+      const chairIsLong = longPct >= 60;
+
+      // Determine voting behavior on the 3 proposals
+      let yesVotes = 0, noVotes = 0, usedDoubleVote = false;
+      if (currentProp === 'layoff') {
+        // Short-term shareholders vote YES; long-term shareholders & all labor vote NO
+        yesVotes = shortShareSeats;
+        noVotes  = longShareSeats + laborSeats;
+      } else if (currentProp === 'buyback') {
+        // Short-term shareholders vote YES; half of long-term vote NO; all labor vote NO
+        const longNo = Math.ceil(longShareSeats * 0.75);
+        yesVotes = shortShareSeats + (longShareSeats - longNo);
+        noVotes  = longNo + laborSeats;
+      } else {
+        // AI Productivity Sharing: all labor + all long-term shareholders vote YES; short-term vote NO
+        yesVotes = laborSeats + longShareSeats;
+        noVotes  = shortShareSeats;
+      }
+
+      // Apply Chair's Double Vote (Doppelstimmrecht) if tie under parity co-determination
+      let outcomeText = '';
+      let passed = false;
+      if (yesVotes > noVotes) {
+        passed = true;
+      } else if (yesVotes < noVotes) {
+        passed = false;
+      } else {
+        // Tie!
+        if (comp.doubleVote) {
+          usedDoubleVote = true;
+          const chairYes = (currentProp === 'aiShare') ? chairIsLong : !chairIsLong;
+          if (chairYes) { yesVotes += 1; passed = true; }
+          else { noVotes += 1; passed = false; }
+        } else {
+          passed = false; // tie fails without casting vote
+        }
+      }
+
+      const isHarmfulProp = (currentProp === 'layoff' || currentProp === 'buyback');
+      const blockedHarm = isHarmfulProp && !passed;
+      const passedGood  = !isHarmfulProp && passed;
+
+      resLaborPct.textContent = laborPct.toFixed(1) + '%';
+      resVote.textContent     = yesVotes + ' : ' + noVotes + (usedDoubleVote ? ' (×2)' : '');
+
+      let brakeLabel = '無防備（牽制なし）';
+      let brakeClass = 'text-red';
+      if (laborPct >= 50) { brakeLabel = '強固（対等牽制）'; brakeClass = 'text-green'; }
+      else if (laborPct >= 30) { brakeLabel = '中程度（1/3牽制）'; brakeClass = 'text-amber'; }
+
+      resLaborPct.className = 'metric-val ' + (laborPct >= 50 ? 'text-green' : laborPct >= 30 ? 'text-amber' : 'text-red');
+      resVote.className     = 'metric-val ' + ((blockedHarm || passedGood) ? 'text-green' : 'text-red');
+      resBrake.textContent  = brakeLabel;
+      resBrake.className    = 'metric-val ' + brakeClass;
+
+      if (isHarmfulProp) {
+        if (!passed) {
+          statusBox.className = 'status-box status-green';
+          statusBox.innerHTML = '<strong>【短期株主の暴走案を否決！（' + comp.law + '）】</strong> 労働者代表（' + laborSeats + '席）と長期志向株主（' + longShareSeats + '席）の連携により、' + (currentProp === 'layoff' ? '黒字リストラ・工場閉鎖案' : '賃上げ凍結＆自社株買い偏重案') + 'を <strong>賛成' + yesVotes + ' 対 反対' + noVotes + '</strong> で阻止しました。企業内部からの事前牽制が機能しています。';
+        } else if (usedDoubleVote) {
+          statusBox.className = 'status-box status-warn';
+          statusBox.innerHTML = '<strong>【可否同数→議長「二票権」の辛勝可決（激しい労使対立）】</strong> 労使同数で票が割れ、株主側議長の二票権（Doppelstimmrecht）で辛うじて可決されました。現実のドイツでは二票権の行使は労使協調の決裂（スト・経営陣不信任）を意味する「最後の伝家の宝刀」であり、実務上は事前に修正・妥協へ導かれます。';
+        } else {
+          statusBox.className = 'status-box status-red';
+          statusBox.innerHTML = '<strong>【歯止めなく可決！（' + comp.law + '）】</strong> 労働者代表の議席が <strong>' + laborSeats + '席（' + laborPct.toFixed(1) + '%）</strong> と乏しいため、短期株主主導の' + (currentProp === 'layoff' ? '黒字リストラ案' : '自社株買い偏重案') + 'が <strong>賛成' + yesVotes + ' 対 反対' + noVotes + '</strong> で一方的に強行可決されました。';
+        }
+      } else {
+        if (passed) {
+          statusBox.className = 'status-box status-green';
+          statusBox.innerHTML = '<strong>【AI生産性配当の労使シェアリング案を可決！】</strong> 労働者代表（' + laborSeats + '席）と長期株主（' + longShareSeats + '席）の合意形成により、<strong>賛成' + yesVotes + ' 対 反対' + noVotes + '</strong> で可決。技術革新の果実を賃上げ・時短・長期投資へ還流するステークホルダー統治が実現します。';
+        } else {
+          statusBox.className = 'status-box status-red';
+          statusBox.innerHTML = '<strong>【短期株主の反対で労使シェア案が否決】</strong> 労働者代表の議席が不足（' + laborSeats + '席）し、かつ短期株主比率が高いため、中長期的な賃上げ・シェアリング案が <strong>賛成' + yesVotes + ' 対 反対' + noVotes + '</strong> で葬り去られました。';
+        }
+      }
+
+      drawBoardSvg(comp, shortShareSeats, longShareSeats, yesVotes, noVotes, passed, usedDoubleVote, isHarmfulProp);
+    }
+
+    function drawBoardSvg(comp, shortS, longS, yesV, noV, passed, usedDoubleVote, isHarmfulProp) {
+      let html = '';
+
+      // Header law badge
+      html += `<rect x="16" y="8" width="448" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe" />`;
+      html += `<text x="240" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">適用枠組み：${comp.law}（総議席 ${comp.total}席）</text>`;
+
+      // Build ordered seats array from left (Shareholders) to right (Labor)
+      const seats = [];
+      for (let i = 0; i < shortS; i++) seats.push({ type: 'short', chair: false });
+      for (let i = 0; i < longS; i++)  seats.push({ type: 'long',  chair: false });
+      if (seats.length > 0 && comp.doubleVote) {
+        seats[0].chair = true; // Chair from shareholder side with Doppelstimmrecht
+      }
+      for (let i = 0; i < comp.empSeats; i++)   seats.push({ type: 'emp',   chair: false });
+      for (let i = 0; i < comp.unionSeats; i++) seats.push({ type: 'union', chair: false });
+
+      // Semicircle layout (center 240, 158)
+      const cx = 240, cy = 158;
+      const n = seats.length;
+      const outerR = n >= 16 ? 112 : 98;
+      const innerR = 86;
+
+      // Subtle semicircle guide arc
+      html += `<path d="M ${cx - outerR - 14} ${cy} A ${outerR + 14} ${outerR + 14} 0 0 1 ${cx + outerR + 14} ${cy}" fill="none" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,3" />`;
+      // Center vertical divider between Shareholder side and Labor side if parity
+      if (comp.empSeats + comp.unionSeats > 0) {
+        html += `<line x1="${cx}" y1="38" x2="${cx}" y2="${cy - 22}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />`;
+      }
+
+      // Arrange seats in 1 or 2 concentric arcs for clarity
+      for (let i = 0; i < n; i++) {
+        let angleDeg, r;
+        if (n <= 12) {
+          angleDeg = 172 - (i / Math.max(1, n - 1)) * 164;
+          r = outerR;
+        } else {
+          angleDeg = 174 - (i / (n - 1)) * 168;
+          r = (i % 2 === 0) ? outerR : innerR;
+        }
+        const rad = angleDeg * Math.PI / 180;
+        const sx = cx + r * Math.cos(rad);
+        const sy = cy - r * Math.sin(rad);
+
+        const s = seats[i];
+        let fill = '#1e3a8a';
+        if (s.type === 'long')  fill = '#38bdf8';
+        if (s.type === 'emp')   fill = '#059669';
+        if (s.type === 'union') fill = '#0d9488';
+
+        const radius = n >= 16 ? 9.5 : 11.5;
+        if (s.chair) {
+          html += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${radius + 3}" fill="none" stroke="#d97706" stroke-width="2.5" />`;
+        }
+        html += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${radius}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" />`;
+        if (s.chair) {
+          html += `<text x="${sx.toFixed(1)}" y="${(sy + 3.2).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="#fef08a">×2</text>`;
+        }
+      }
+
+      // Side labels inside chamber
+      html += `<text x="68" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">株主代表：${comp.shareSeats}席</text>`;
+      html += `<text x="412" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">労働者代表：${comp.empSeats + comp.unionSeats}席</text>`;
+
+      // Center podium: Executive Board (Vorstand) box supervised by the chamber
+      html += `<rect x="184" y="138" width="112" height="34" rx="7" fill="#0f172a" />`;
+      html += `<text x="240" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#fef08a">執行役会（Vorstand）</text>`;
+      html += `<text x="240" y="165" text-anchor="middle" font-size="8" fill="#cbd5e1">監督・任免・同意権対象</text>`;
+
+      // Bottom Voting Result Bar
+      const vX = 24, vY = 206, vW = 432, vH = 24;
+      const totV = yesV + noV;
+      const yesW = (yesV / totV) * vW;
+      const noW  = vW - yesW;
+
+      const yesCol = isHarmfulProp ? '#e11d48' : '#059669';
+      const noCol  = isHarmfulProp ? '#059669' : '#e11d48';
+
+      html += `<text x="${vX}" y="198" font-size="10.5" font-weight="800" fill="#0f172a">採決結果バー（過半数ライン＝中央点線）</text>`;
+      const resBadgeCol = ((isHarmfulProp && !passed) || (!isHarmfulProp && passed)) ? '#065f46' : (usedDoubleVote ? '#92400e' : '#9f1239');
+      const resBadgeTxt = passed ? (usedDoubleVote ? '議長二票権で可決' : '議案：可決') : '議案：否決（阻止）';
+      html += `<text x="${vX + vW}" y="198" text-anchor="end" font-size="10.5" font-weight="800" fill="${resBadgeCol}">【${resBadgeTxt}】</text>`;
+
+      html += `<rect x="${vX}" y="${vY}" width="${yesW.toFixed(1)}" height="${vH}" fill="${yesCol}" />`;
+      html += `<rect x="${(vX + yesW).toFixed(1)}" y="${vY}" width="${noW.toFixed(1)}" height="${vH}" fill="${noCol}" />`;
+      html += `<line x1="${(vX + vW / 2).toFixed(1)}" y1="${vY - 4}" x2="${(vX + vW / 2).toFixed(1)}" y2="${vY + vH + 4}" stroke="#0f172a" stroke-width="2" stroke-dasharray="3,2" />`;
+
+      if (yesW > 46) {
+        html += `<text x="${(vX + yesW / 2).toFixed(1)}" y="${vY + 15.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">賛成 ${yesV}票</text>`;
+      }
+      if (noW > 46) {
+        html += `<text x="${(vX + yesW + noW / 2).toFixed(1)}" y="${vY + 15.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">反対 ${noV}票</text>`;
+      }
+
+      // Footnote on CEO 2/3 supermajority
+      const need23 = Math.ceil(comp.total * 2 / 3);
+      html += `<text x="240" y="254" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">※参考：ドイツ1976年法では経営トップ（執行役）選任の第1回投票に 2/3特別多数（${need23}票以上）が必要</text>`;
+      html += `<text x="240" y="269" text-anchor="middle" font-size="9" fill="#64748b">（総議席 ${comp.total}席：短期株主${shortS}・長期株主${longS}・社内労働${comp.empSeats}・外部労組${comp.unionSeats}）</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      empInput.value  = p.emp;
+      longInput.value = p.longPct;
+      currentSys      = p.sys;
+      currentProp     = p.prop;
+      btnSysDe.classList.toggle('active', currentSys === 'de');
+      btnSysJp.classList.toggle('active', currentSys === 'jp');
+      btnSysRef.classList.toggle('active', currentSys === 'jpReform');
+      btnPropLayoff.classList.toggle('active', currentProp === 'layoff');
+      btnPropBuyback.classList.toggle('active', currentProp === 'buyback');
+      btnPropShare.classList.toggle('active', currentProp === 'aiShare');
+      updateSim();
+    }
+
+    [empInput, longInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
