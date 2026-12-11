@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>おんせい プレイヤー | ちいさな たんけんたい リクとソラ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="player">
+  <main class="container">
+    <nav class="topbar" aria-label="ナビゲーション">
+      <a class="brand-pill" href="index.html">📚 もくじ</a>
+      <span id="pageBadge" class="page-badge">p.4–5</span>
+    </nav>
+
+    <section class="card">
+      <header class="hero-header">
+        <p id="bookSeries" class="series-sub">ちいさな たんけんたい リクとソラ</p>
+        <h1 id="sceneTitleJa" class="scene-title-ja">よみこみちゅう…</h1>
+        <p id="sceneTitleEn" class="scene-title-en">Loading...</p>
+      </header>
+
+      <div class="avatar-row" aria-hidden="true">
+        <div class="avatar-chip">
+          <span class="avatar-dot avatar-riku"><img src="images/riku_avatar.png" alt="リク" /></span>
+          <span>リク（兄）</span>
+        </div>
+        <div class="avatar-chip">
+          <span class="avatar-dot avatar-sora"><img src="images/sora_avatar.png" alt="ソラ" /></span>
+          <span>ソラ（妹）</span>
+        </div>
+      </div>
+
+      <div class="audio-buttons">
+        <button id="btnJa" type="button" class="play-btn ja">
+          <span class="play-icon">🔊</span>
+          <span class="play-main">にほんご</span>
+          <span class="play-sub">おはなし・せつめい</span>
+        </button>
+        <button id="btnEn" type="button" class="play-btn en">
+          <span class="play-icon">🔊</span>
+          <span class="play-main">English</span>
+          <span class="play-sub">えいごで きこう！</span>
+        </button>
+      </div>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="controls-bar">
+        <span id="audioStatus" class="status-pill">
+          <span class="status-dot"></span>ボタンをおして きいてみよう
+        </span>
+        <div class="speed-group" role="group" aria-label="再生スピード">
+          <button type="button" class="speed-btn active" data-rate="0.9">🐢 ゆっくり</button>
+          <button type="button" class="speed-btn" data-rate="1.0">🐇 ふつう</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-label">⭐ このページの えいたんご（タップで はつおん）</h2>
+        <div id="wordsGrid" class="words-grid"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <details class="script-box">
+        <summary>📖 おはなしの もじを みる（おうちのかた向け）</summary>
+        <div class="script-block">
+          <span class="script-tag ja">えほん ほんぶん</span>
+          <p id="bookTextJa" style="white-space: pre-line; margin: 4px 0 8px;"></p>
+          <p id="bookTextEn" style="font-weight: 700; color: #308f7f; margin: 0 0 12px;"></p>
+
+          <span class="script-tag ja">にほんご おんせい台本</span>
+          <p id="scriptJa" style="margin: 4px 0 12px;"></p>
+
+          <span class="script-tag en">English Audio Script</span>
+          <p id="scriptEn" style="margin: 4px 0 0;"></p>
+        </div>
+      </details>
+    </section>
+
+    <nav class="pager" aria-label="ページ移動">
+      <a id="prevPage" class="nav-btn" href="#">◀ まえの ページ</a>
+      <a id="nextPage" class="nav-btn" href="#">つぎの ページ ▶</a>
+    </nav>
+
+    <p class="footer-note">
+      ちいさな たんけんたい リクとソラ おんせいミニプレイヤー（案B：1ページ1QR）
+    </p>
+  </main>
+
+  <script src="data/vol01.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
