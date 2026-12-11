@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：DX投資（デジタルトランスフォーメーション投資）の全貌と分配の分岐点――企業の「攻めの変革」・金融商品・中小DX格差と労使シェアリング</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --indigo: #312e81;
+      --cyan: #0891b2;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #0891b2 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(6, 182, 212, 0.34);
+      color: #cffafe;
+    }
+
+    .badge-purple {
+      background: rgba(124, 58, 237, 0.34);
+      color: #ede9fe;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-cyan { border-top-color: var(--cyan); }
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    .info-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-top: 0.45rem;
+    }
+
+    .info-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Stat Highlight Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 1rem 1.1rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--indigo);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: var(--accent);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+    .callout-amber .callout-title { color: #92400e; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--indigo);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: var(--indigo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .toggle-btn {
+      padding: 0.5rem 0.55rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--primary-dark); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第3・5章 補論</span>
+        <span class="badge badge-sub">デジタル変革・生産性投資</span>
+        <span class="badge badge-purple">中小DX格差と生産性配当の分配</span>
+      </div>
+      <h1>DX投資（デジタルトランスフォーメーション投資）の全貌と<br>「生産性配当」の分配をめぐる分岐点</h1>
+      <p class="lead">①企業の「攻めの変革投資」と②金融商品としての「DX関連ファンド」という2つの意味、2025年3月の「DX投資促進税制」廃止後の最新補助金スキーム、中小企業のDX二極化、そしてAI・DXの果実を「株主総取り」ではなく「賃上げ・時短」へつなぐ数理を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>「DX投資」が指す2つの意味――実体経済の経営変革 vs 金融商品のテーマ運用</h2>
+      </div>
+
+      <p><strong>DX投資（Digital Transformation Investment）</strong>という言葉は、経済ニュースやビジネスの現場において、大きく分けて<strong>①企業が自社の事業・業務を変革するための実体投資</strong>と、<strong>②個人・機関投資家がDX関連企業や投資信託へ資金を投じる金融投資</strong>という2つの意味で使われます。両者を明確に区別することが理解の出発点です。</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>⚙️ ① 企業のDX投資（実体経済の経営変革）</h4>
+          <p>単なる既存業務のデジタル置き換え（従来のIT投資＝「守りのIT」）にとどまらず、データ・クラウド・AIを活用して<strong>ビジネスモデルや提供価値そのものを刷新する「攻めの投資」</strong>を指します。</p>
+          <ul>
+            <li><strong>主な投資対象：</strong>データ連携基盤の構築、クラウド移行、業務プロセス刷新、AIエージェント導入、デジタル人材育成</li>
+            <li><strong>市場見通し：</strong>国内DX関連投資は急拡大が続き、2030年度には<strong>9兆〜10兆円規模</strong>（富士キメラ総研最新推計では約10.3兆円）へ成長予測</li>
+          </ul>
+        </div>
+        <div class="info-card card-purple">
+          <h4>💹 ② 金融商品としてのDX投資（株式・投資信託）</h4>
+          <p>DXを推進・支える国内外のテクノロジー企業・半導体・クラウド・AI関連銘柄群に資金を投じる<strong>テーマ型ファンドや株式投資</strong>を指します。</p>
+          <ul>
+            <li><strong>代表例：</strong>「グローバルDX関連株式ファンド」（資産成長型・予想分配金提示型など）をはじめとするテーマ型投信</li>
+            <li><strong>留意点：</strong>高い成長期待の一方で、テック株の価格変動（ボラティリティ）、為替リスク（原則為替ヘッジなしが多い）、信託報酬コストの確認が必須</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">9〜10.3兆円</div>
+          <div class="stat-label">2030年度 国内DX投資市場予測<br>（富士キメラ総研等推計）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">約50%未着手</div>
+          <div class="stat-label">従業員100人以下の中小企業で<br>DX未着手の割合（IPA調査）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">2025年3月</div>
+          <div class="stat-label">「DX投資促進税制」廃止<br>→ 補助金・中小投資税制へ移行</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>「守りのIT」vs「攻めのDX」と、日本を分断する中小企業のDX格差</h2>
+      </div>
+
+      <p>企業のデジタル投資は、既存業務の効率化・レガシー保守にとどまる<strong>「守りのIT」</strong>と、新たな付加価値や顧客体験を創出する<strong>「攻めのDX」</strong>に大別されます。IPA（情報処理推進機構）の『DX動向』調査によれば、大企業（従業員1,001人以上）の大半が全社戦略でDXを推進する一方、日本の雇用の約7割を支える中小企業（特に100人以下）では<strong>約半数が未着手</strong>にとどまるという深刻な「DX格差（二極化）」が拡大しています。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較軸</th>
+              <th>従来のIT投資（守りのIT）</th>
+              <th>本来のDX投資（攻めのDX）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>主たる目的</strong></td>
+              <td>既存業務の自動化・ペーパーレス化・人件費削減・老朽システム維持</td>
+              <td>データとAIによる<strong>ビジネスモデル変革・高付加価値化・新市場創出</strong></td>
+            </tr>
+            <tr>
+              <td><strong>投資の方向性</strong></td>
+              <td>部署ごとの部分最適・既存業務フローの単純なデジタル置き換え</td>
+              <td>企業横断のデータ連携・サプライチェーン統合・人材リスキリング一体運用</td>
+            </tr>
+            <tr>
+              <td><strong>賃金・雇用への影響</strong></td>
+              <td>単なる「省人化・コストカット」に偏ると、雇用代替・分配率低下を招きやすい</td>
+              <td>1人あたり付加価値（パイ）を拡大し、<strong>適正分配と組み合わせて賃上げ原資を創出</strong></td>
+            </tr>
+            <tr>
+              <td><strong>中小企業における壁</strong></td>
+              <td>レガシー保守・IT専任人材不在・元請けからの転嫁拒絶による資金不足</td>
+              <td>いきなり全社刷新は困難 → <strong>公的補助金を活用した「スモールDX」</strong>からの段階移行が鍵</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>税制・支援制度の最新転換――「DX投資促進税制」廃止（2025年3月）と中小支援メニュー</h2>
+      </div>
+
+      <p>制度面の重要な注意点として、かつて経済産業省が所管していた<strong>「DX投資促進税制」は2025年（令和7年）3月31日をもって廃止</strong>されました（2024年度末までに計画認定を受けた事業者の実施状況報告手続きのみ継続対象）。大企業向けの大型全社投資に偏っていた同税制の終了後、中小企業の現場を支える支援メニューは以下の補助金・中小投資税制へ主軸が移っています。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-emerald">
+          <h4>🤖 1. 中小企業省力化投資補助金</h4>
+          <p>深刻な人手不足に直面する中小企業向けに、カタログ登録されたIoT・ロボット・省力化ソフトウェア等の導入費を補助。比較的スピーディーに現場の生産性向上へ直結させられる主力スキーム。</p>
+        </div>
+        <div class="info-card card-cyan">
+          <h4>💻 2. IT導入補助金</h4>
+          <p>会計・受発注・決済・EC・クラウド・セキュリティ等のITツール導入費の一部を補助。中小零細企業にとって最も身近な「スモールDX（バックオフィス刷新）」の入り口。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🧾 3. 中小企業経営強化税制・投資促進税制</h4>
+          <p>DX投資促進税制の廃止後も、中小企業向けには「経営力向上計画」認定による<strong>即時償却（100%経費化）または税額控除（10%）</strong>、あるいは特別償却（30%）・税額控除（7%）といった設備・ソフト投資優遇が利用可能。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ 補助金だけでは解決しない「構造的ネック」</div>
+        <p style="margin-bottom: 0;">どれほど優れたDX補助金を用意しても、親会社・元請け大企業から「DXでコストが下がったなら単価を下げろ」と買い叩かれれば、中小企業はDX投資の意欲を完全に失います。だからこそ本書第5章では、<strong>①中小省力化・DX投資への直接支援</strong>と<strong>②下請けへの労務費・投資コストの適正価格転嫁（悪質買いたたき企業の実名公表）</strong>を必ずセットで実施すべきと提言しているのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>数理的解剖：DXの生産性向上は「賃上げ」になるか、「株主総取り」に終わるか？</h2>
+      </div>
+
+      <p>本書第5章（柱⑤：AI・DX時代の生産性配当を労働分配率向上へ直結させる仕組み）で論じた通り、DXやAIの導入自体は「自動的な賃上げ装置」ではありません。DX投資によって企業の付加価値が $g_{\text{DX}}$（例：+20%）だけ増大したとき、その増分（<strong>生産性配当 $\Delta Y = Y_0 \cdot g_{\text{DX}}$</strong>）を労働者へどれだけ配分するか（分配比率 $\theta_L \in [0, 1]$）によって、労働分配率 $\alpha'$ は真っ二つに分岐します。</p>
+
+      <div class="math-block">
+        $$\alpha' = \frac{W_0 + \theta_L \cdot \Delta Y}{Y_0 + \Delta Y} = \frac{\alpha_0 + \theta_L \cdot g_{\text{DX}}}{1 + g_{\text{DX}}}$$
+        $$\alpha' - \alpha_0 = \frac{g_{\text{DX}}}{1 + g_{\text{DX}}} \cdot (\theta_L - \alpha_0)$$
+        <div class="math-caption">
+          $\alpha_0$：DX導入前の労働分配率（日本企業全産業2025年度＝63.0%） ／ $g_{\text{DX}}$：DX投資による付加価値増加率（生産性向上）<br>
+          $\theta_L$：増大した付加価値（生産性配当 $\Delta Y$）のうち、賃上げ・リスキリング・時短へ配分される比率<br>
+          <strong>決定的な分岐条件：</strong> $\theta_L &lt; \alpha_0$（株主総取り・人員削減型DX）なら、DXが進むほど労働分配率 $\alpha'$ はかえって急落する。逆に <strong>$\theta_L &gt; \alpha_0$（労使シェアリング協定）</strong> を組み込めば、企業利益の拡大と労働分配率の上昇が同時成立する。
+        </div>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">🚨 「ROE 8%至上主義」の下でのDX投資が陥る罠</div>
+        <p style="margin-bottom: 0;">第3章で検証した株主資本主義の圧力下では、経営者はDXを「新価値創造と賃上げ」のためではなく、<strong>「人手を減らして固定費（人件費）を圧縮し、短期のROEと配当を吊り上げる手段（$\theta_L \approx 0$）」</strong>として使いがちです。その結果、生産性が上がっているのに労働者の賃金が上がらず、国内需要が縮んで経済全体が停滞する「合成の誤謬」が加速します。</p>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：DX投資「生産性配当」分配 ＆ 中小回収年数シミュレーター</h2>
+      </div>
+
+      <p>DX投資による付加価値向上率（$g_{\text{DX}}$）、生産性配当の労働者シェア（$\theta_L$）、公的DX補助率、親会社への価格転嫁率、および「守り vs 攻め」の投資タイプを操作し、<strong>付加価値のパイ拡大が「賃上げ＆分配率回復」につながるか「株主総取り＆分配率低下」に終わるか</strong>、さらに中小企業の投資回収年数がどう変わるかを検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🖥️ DX生産性配当 ＆ 労働分配率・投資回収シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">「大企業・株主総取りDX」と「第5章・労使シェアリングDX」を切り替えて、分配率（基準63.0%）の真逆の動きを体感してください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('shareholder', this)">🏢 大企業・株主総取りDX（人員削減型）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('sharing', this)">🤝 第5章・労使シェアリングDX（賃上げ両立）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('smeStuck', this)">🏭 中小零細・DX未着手＆買いたたき</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('smeSub', this)">🚀 中小省力化補助金＋スモールDX</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① DXによる付加価値・生産性向上率 $g_{\text{DX}}$</span>
+                <span class="control-val" id="gVal">+25%</span>
+              </div>
+              <input type="range" id="gInput" min="0" max="45" step="1" value="25">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 生産性配当の労働者シェア $\theta_L$（賃上げ配分）</span>
+                <span class="control-val" id="thVal">15%</span>
+              </div>
+              <input type="range" id="thInput" min="0" max="90" step="1" value="15">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 公的DX補助率（省力化・IT導入補助金）</span>
+                <span class="control-val" id="subVal">0%（自腹）</span>
+              </div>
+              <input type="range" id="subInput" min="0" max="75" step="5" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 取引先・親会社への適正価格転嫁率</span>
+                <span class="control-val" id="ptVal">35%</span>
+              </div>
+              <input type="range" id="ptInput" min="20" max="100" step="5" value="35">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ DX投資の戦略タイプ</span>
+                <span class="control-val" id="typeVal">守りのIT（省人化）</span>
+              </div>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn active" id="btnTypeDef" onclick="setType(false)">守りのIT（コスト削減偏重）</button>
+                <button type="button" class="toggle-btn" id="btnTypeOff" onclick="setType(true)">攻めのDX（新価値＋人材育成）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Chart & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">DX前後の付加価値パイ分割 ＆ 労働分配率・回収年数</div>
+              <svg id="dxSvg" class="svg-chart" viewBox="0 0 480 265" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#059669;">■ 緑：人件費（賃金分配）</span>
+                <span style="color:#2563eb;">■ 青：企業利益・資本配分</span>
+                <span style="color:#e11d48;">■ 赤：転嫁漏れ流出／分配低下</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">DX後の労働分配率 $\alpha'$<br><span style="font-weight:400; font-size:0.68rem;">（基準 63.0%）</span></div>
+                <div class="metric-val text-red" id="resAlpha">53.4%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">1人あたり実質賃金変化</div>
+                <div class="metric-val text-amber" id="resWage">+6.0%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">実質投資の回収年数</div>
+                <div class="metric-val text-navy" id="resPayback">2.8年</div>
+              </div>
+            </div>
+
+            <div class="status-box status-red" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――DX投資を「格差装置」から「豊かな賃上げ装置」へ</h2>
+      </div>
+
+      <p>国内10兆円規模へ向かうDX投資とAI革命の果実が、一部の巨大企業・株主だけでなく、日本の雇用の7割を担う中小企業と一般労働者の暮らしを真に豊かにするためには、以下の3つの制度的処方箋が不可欠です。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-emerald">
+          <h4>🤝 1. 生産性配当の「労使シェアリング協定」</h4>
+          <p>AI・DX導入によって生じた付加価値増分や省力化利益の一定割合を、<strong>基本給引き上げ・リスキリング投資・賃金維持のままの労働時間短縮</strong>へ還元する労使協定を法制・税制優遇の要件に組み込みます。</p>
+        </div>
+        <div class="info-card">
+          <h4>🚀 2. 中小企業への伴走型スモールDX支援</h4>
+          <p>廃止された大企業寄り税制に代わり、省力化投資補助金・IT導入補助金の申請手続きを抜本簡素化するとともに、地域の商工会議所・公的機関を通じた「IT人材シェアリング伴走支援」を拡充します。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>⚖️ 3. 買いたたき禁止と「投資果実の自社留保」</h4>
+          <p>中小企業がDXでコスト削減や品質向上を実現した際、親会社が「安くなった分を値下げしろ」と強要する優越的地位の濫用を徹底排除し、中小企業自身がDXの果実を賃上げ原資として確保できる取引秩序を確立します。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">💡 結語：テクノロジーは中立――分配ルールこそが未来を決める</div>
+        <p style="margin-bottom: 0;">DXやAIが「人間から仕事と賃金を奪う道具」になるか、それとも「過酷な単純労働から人々を解放し、高い賃金と余暇をもたらす道具」になるかは、技術そのものではなく<strong>生産性配当の分配ルール（$\theta_L$）と公正な価格転嫁</strong>という制度設計によって決まるのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>経済産業省：</strong>『DX投資促進税制の廃止（2025年3月31日）および認定計画の実施状況報告について』『DXレポート』シリーズ
+          <span class="badge-no-link">所管官庁一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">DX投資促進税制の終了と、レガシーシステム刷新・攻めのDX推進に関する政策指針。</span>
+        </li>
+        <li>
+          <strong>中小企業庁：</strong>『中小企業省力化投資補助金』『IT導入補助金』『中小企業経営強化税制・中小企業投資促進税制 ガイドブック』
+          <span class="badge-no-link">中小企業支援制度</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">DX投資促進税制廃止後の実務的主軸となる中小企業向け省力化・デジタル化支援スキーム。</span>
+        </li>
+        <li>
+          <strong>独立行政法人 情報処理推進機構（IPA）：</strong>『DX動向（旧DX白書）』年次調査報告書
+          <span class="badge-no-link">国内公的実態調査</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">大企業と中小企業（従業員100人以下で約半数が未着手）のDX進捗格差および「守り」偏重の実態。</span>
+        </li>
+        <li>
+          <strong>株式会社富士キメラ総研：</strong>『デジタルトランスフォーメーション市場の将来展望』調査レポート
+          <span class="badge-no-link">市場規模推計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">国内DX関連投資市場の拡大予測（2030年度に9兆〜10兆2,757億円規模へ成長見通し）。</span>
+        </li>
+        <li>
+          <strong>財務省・内閣府：</strong>『年次別法人企業統計調査（2025年度）』『年次経済財政報告』
+          <span class="badge-no-link">公的マクロ統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">全産業の労働分配率63.0%、経常利益124.8兆円、設備投資・無形固定資産投資の推移データ。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive DX Productivity Dividend & Payback Simulator -->
+  <script>
+    const presets = {
+      shareholder: { g: 25, th: 15, sub: 0,  pt: 35, offensive: false },
+      sharing:     { g: 28, th: 72, sub: 50, pt: 85, offensive: true  },
+      smeStuck:    { g: 3,  th: 65, sub: 0,  pt: 30, offensive: false },
+      smeSub:      { g: 18, th: 68, sub: 60, pt: 75, offensive: true  }
+    };
+
+    let offensiveMode = false;
+
+    const gInput   = document.getElementById('gInput');
+    const thInput  = document.getElementById('thInput');
+    const subInput = document.getElementById('subInput');
+    const ptInput  = document.getElementById('ptInput');
+
+    const gVal    = document.getElementById('gVal');
+    const thVal   = document.getElementById('thVal');
+    const subVal  = document.getElementById('subVal');
+    const ptVal   = document.getElementById('ptVal');
+    const typeVal = document.getElementById('typeVal');
+
+    const btnTypeDef = document.getElementById('btnTypeDef');
+    const btnTypeOff = document.getElementById('btnTypeOff');
+
+    const resAlpha   = document.getElementById('resAlpha');
+    const resWage    = document.getElementById('resWage');
+    const resPayback = document.getElementById('resPayback');
+    const statusBox  = document.getElementById('statusBox');
+    const svgEl      = document.getElementById('dxSvg');
+
+    function setType(isOff) {
+      offensiveMode = isOff;
+      btnTypeDef.classList.toggle('active', !isOff);
+      btnTypeOff.classList.toggle('active', isOff);
+      updateSim();
+    }
+
+    function updateSim() {
+      const gRaw = parseInt(gInput.value, 10);    // 0..45%
+      const th   = parseInt(thInput.value, 10);   // 0..90%
+      const sub  = parseInt(subInput.value, 10);  // 0..75%
+      const pt   = parseInt(ptInput.value, 10);   // 20..100%
+
+      gVal.textContent   = '+' + gRaw + '%';
+      thVal.textContent  = th + '%';
+      subVal.textContent = sub === 0 ? '0%（自腹）' : sub + '%補助';
+      ptVal.textContent  = pt + '%';
+      typeVal.textContent = offensiveMode ? '攻めのDX（新価値創出）' : '守りのIT（省人化偏重）';
+
+      // Baseline Value Added Y0 = 100, Labor Share alpha0 = 63.0% (W0 = 63.0, Profit0 = 37.0)
+      const alpha0 = 0.63;
+      const Y0 = 100.0;
+      const W0 = 63.0;
+      const P0 = 37.0;
+
+      // Offensive DX gives a slight structural uplift (+15% effectiveness) on new value creation
+      const grossGain = gRaw * (offensiveMode ? 1.15 : 1.0);
+      // If pass-through rate is low, parent firms siphon off part of the DX productivity gain via price cuts
+      const retainedRatio = 0.45 + 0.55 * (pt / 100);
+      const effDeltaY = grossGain * retainedRatio;
+      const leakedY   = Math.max(0, grossGain - effDeltaY);
+
+      const Y1 = Y0 + effDeltaY;
+      const deltaW = effDeltaY * (th / 100);
+      const deltaP = effDeltaY * (1 - th / 100);
+
+      const W1 = W0 + deltaW;
+      const P1 = P0 + deltaP;
+
+      const alpha1 = (W1 / Y1) * 100;
+      const alphaDiff = alpha1 - 63.0;
+
+      // Wage growth per worker (%)
+      const wageGrowthPct = (deltaW / W0) * 100;
+
+      // Payback years for DX investment: gross capex scales with gRaw; subsidy cuts net capex
+      // Annual firm-retained profit gain = deltaP (plus efficiency baseline if gRaw > 0)
+      const grossCapex = 6.0 + gRaw * 0.75 * (offensiveMode ? 1.1 : 0.95);
+      const netCapex = grossCapex * (1 - sub / 100);
+      const annualCashFlow = Math.max(0.5, deltaP + (effDeltaY * 0.12));
+      const payback = gRaw === 0 ? 99.9 : Math.min(15.0, netCapex / annualCashFlow);
+
+      resAlpha.textContent   = alpha1.toFixed(1) + '%';
+      resWage.textContent    = (wageGrowthPct >= 0 ? '+' : '') + wageGrowthPct.toFixed(1) + '%';
+      resPayback.textContent = gRaw === 0 ? '投資なし' : (payback >= 12 ? '12年超' : payback.toFixed(1) + '年');
+
+      resAlpha.className   = 'metric-val ' + (alpha1 >= 63.5 ? 'text-green' : alpha1 >= 61.5 ? 'text-amber' : 'text-red');
+      resWage.className    = 'metric-val ' + (wageGrowthPct >= 10 ? 'text-green' : wageGrowthPct >= 4 ? 'text-amber' : 'text-red');
+      resPayback.className = 'metric-val ' + (gRaw === 0 ? 'text-red' : payback <= 3.5 ? 'text-green' : payback <= 6.5 ? 'text-amber' : 'text-red');
+
+      if (gRaw <= 5) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【DX未着手・停滞の罠（中小企業の約半数が直面）】</strong> 生産性向上（+' + gRaw + '%）が起きず、付加価値パイが拡大しません。公的補助金（省力化・IT導入補助金）と適正価格転嫁を組み合わせ、まずはスモールDXから着手して賃上げ原資を創出する必要があります。';
+      } else if (alphaDiff < -1.0) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【株主総取り型DXによる労働分配率の急落（▲' + Math.abs(alphaDiff).toFixed(1) + 'pt）】</strong> DXで付加価値が <strong>+' + effDeltaY.toFixed(1) + '</strong> 増加したにもかかわらず、労働者シェア（' + th + '%）が基準分配率63%を下回るため、<strong>労働分配率は 63.0% → ' + alpha1.toFixed(1) + '% へ悪化</strong>します。生産性向上が格差拡大に直結する危険な構図です。';
+      } else if (alpha1 >= 63.5 && wageGrowthPct >= 10 && payback <= 4.5) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【労使シェアリングDXの理想均衡（四方よし達成）】</strong> 生産性配当の <strong>' + th + '%</strong> を賃上げ・人材育成へ還元しつつ、公的補助（' + sub + '%）と適正価格転嫁（' + pt + '%）により企業利益も <strong>' + P0.toFixed(0) + ' → ' + P1.toFixed(1) + '</strong> へ拡大（回収 ' + payback.toFixed(1) + '年）。労働分配率（' + alpha1.toFixed(1) + '%）と実質賃金（+' + wageGrowthPct.toFixed(1) + '%）が同時向上します。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【移行期・転嫁または回収負担に課題あり】</strong> 生産性は向上していますが、親会社への価格転嫁不足により付加価値の <strong>' + leakedY.toFixed(1) + '</strong> が外部へ吸い上げられているか、初期投資回収に <strong>' + payback.toFixed(1) + '年</strong> かかっています。補助金と価格転嫁の併用で投資余力を高めることが鍵です。';
+      }
+
+      drawSvg(W0, P0, W1, P1, leakedY, alpha1, payback, gRaw, sub);
+    }
+
+    function drawSvg(W0, P0, W1, P1, leakedY, alpha1, payback, gRaw, sub) {
+      let html = '';
+
+      // Left Panel: Stacked Bar Comparison (Before DX vs After DX)
+      const baseLineY = 228;
+      const maxVal = 155;
+      const scaleH = 178 / maxVal;
+
+      html += `<text x="115" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">付加価値パイ分割（DX前 vs 後）</text>`;
+      html += `<line x1="20" y1="${baseLineY}" x2="215" y2="${baseLineY}" stroke="#475569" stroke-width="1.4" />`;
+
+      // Bar 1: Before DX (Y0 = 100: W0=63, P0=37)
+      const b1X = 45, barW = 54;
+      const w0H = W0 * scaleH;
+      const p0H = P0 * scaleH;
+      html += `<rect x="${b1X}" y="${(baseLineY - w0H).toFixed(1)}" width="${barW}" height="${w0H.toFixed(1)}" fill="#10b981" />`;
+      html += `<rect x="${b1X}" y="${(baseLineY - w0H - p0H).toFixed(1)}" width="${barW}" height="${p0H.toFixed(1)}" fill="#3b82f6" />`;
+      html += `<text x="${b1X + barW / 2}" y="${(baseLineY - w0H / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">63.0</text>`;
+      html += `<text x="${b1X + barW / 2}" y="${(baseLineY - w0H - p0H / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">37.0</text>`;
+      html += `<text x="${b1X + barW / 2}" y="${(baseLineY - w0H - p0H - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">計 100</text>`;
+      html += `<text x="${b1X + barW / 2}" y="${baseLineY + 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">DX投資前</text>`;
+
+      // Bar 2: After DX (W1 + P1 + leakedY)
+      const b2X = 132;
+      const w1H = W1 * scaleH;
+      const p1H = P1 * scaleH;
+      const lkH = leakedY * scaleH;
+      html += `<rect x="${b2X}" y="${(baseLineY - w1H).toFixed(1)}" width="${barW}" height="${w1H.toFixed(1)}" fill="#059669" />`;
+      html += `<rect x="${b2X}" y="${(baseLineY - w1H - p1H).toFixed(1)}" width="${barW}" height="${p1H.toFixed(1)}" fill="#2563eb" />`;
+      if (lkH > 2) {
+        html += `<rect x="${b2X}" y="${(baseLineY - w1H - p1H - lkH).toFixed(1)}" width="${barW}" height="${lkH.toFixed(1)}" fill="#fda4af" stroke="#e11d48" stroke-width="1" stroke-dasharray="3,2" />`;
+      }
+      html += `<text x="${b2X + barW / 2}" y="${(baseLineY - w1H / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${W1.toFixed(1)}</text>`;
+      html += `<text x="${b2X + barW / 2}" y="${(baseLineY - w1H - p1H / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${P1.toFixed(1)}</text>`;
+      html += `<text x="${b2X + barW / 2}" y="${(baseLineY - w1H - p1H - lkH - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">残存 ${(W1 + P1).toFixed(1)}</text>`;
+      html += `<text x="${b2X + barW / 2}" y="${baseLineY + 16}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">DX投資後</text>`;
+      if (leakedY >= 2.0) {
+        html += `<text x="${b2X + barW / 2}" y="${baseLineY + 30}" text-anchor="middle" font-size="9" font-weight="700" fill="#e11d48">※転嫁漏れ ▲${leakedY.toFixed(1)}</text>`;
+      }
+
+      // Divider
+      html += `<line x1="234" y1="16" x2="234" y2="250" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />`;
+
+      // Right Panel: Labor Share Shift & Payback Years
+      const rx = 252, rW = 208;
+      html += `<text x="356" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">労働分配率 ＆ 投資回収の判定</text>`;
+
+      // Gauge 1: Labor Share (40%..80% mapped to bar)
+      html += `<text x="${rx}" y="48" font-size="10.5" font-weight="700" fill="#334155">DX後の労働分配率（基準 63.0%）</text>`;
+      html += `<rect x="${rx}" y="56" width="${rW}" height="24" rx="5" fill="#e2e8f0" />`;
+      const aNorm = Math.max(0.05, Math.min(1, (alpha1 - 40) / 40));
+      const base63X = rx + ((63 - 40) / 40) * rW;
+      const aColor = alpha1 >= 63.5 ? '#059669' : (alpha1 >= 61.5 ? '#d97706' : '#e11d48');
+      html += `<rect x="${rx}" y="56" width="${(aNorm * rW).toFixed(1)}" height="24" rx="5" fill="${aColor}" />`;
+      html += `<line x1="${base63X.toFixed(1)}" y1="52" x2="${base63X.toFixed(1)}" y2="84" stroke="#0f172a" stroke-width="2" stroke-dasharray="3,2" />`;
+      html += `<text x="${base63X.toFixed(1)}" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">基準63%</text>`;
+      html += `<text x="${rx + rW}" y="97" text-anchor="end" font-size="11" font-weight="800" fill="${aColor}">${alpha1.toFixed(1)}% (${alpha1 >= 63 ? '+' : ''}${(alpha1 - 63).toFixed(1)}pt)</text>`;
+
+      // Gauge 2: Investment Payback Years (0..10 years)
+      html += `<text x="${rx}" y="132" font-size="10.5" font-weight="700" fill="#334155">実質DX投資の回収年数（補助 ${sub}% 反映）</text>`;
+      html += `<rect x="${rx}" y="140" width="${rW}" height="24" rx="5" fill="#e2e8f0" />`;
+      const pbVal = gRaw === 0 ? 10 : Math.min(10, payback);
+      const pbNorm = Math.max(0.08, pbVal / 10);
+      const pbColor = gRaw === 0 ? '#94a3b8' : (payback <= 3.5 ? '#059669' : (payback <= 6.5 ? '#d97706' : '#e11d48'));
+      html += `<rect x="${rx}" y="140" width="${(pbNorm * rW).toFixed(1)}" height="24" rx="5" fill="${pbColor}" />`;
+      const target3X = rx + (3.0 / 10) * rW;
+      html += `<line x1="${target3X.toFixed(1)}" y1="136" x2="${target3X.toFixed(1)}" y2="168" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2" />`;
+      html += `<text x="${target3X.toFixed(1)}" y="181" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">3年目安</text>`;
+      html += `<text x="${rx + rW}" y="181" text-anchor="end" font-size="11" font-weight="800" fill="${pbColor}">${gRaw === 0 ? '未投資' : (payback >= 12 ? '12年超' : payback.toFixed(1) + '年')}</text>`;
+
+      // Bottom Diagnosis Box inside SVG
+      const good = alpha1 >= 63.0 && gRaw > 5 && payback <= 4.5;
+      const bad  = gRaw <= 5 || alpha1 < 61.5;
+      const boxBg = good ? '#d1fae5' : (bad ? '#ffe4e6' : '#fef3c7');
+      const boxBr = good ? '#10b981' : (bad ? '#e11d48' : '#f59e0b');
+      const boxTx = good ? '#065f46' : (bad ? '#9f1239' : '#92400e');
+      const line1 = good
+        ? '✅ 成長と分配の好循環（労使シェアリング）'
+        : (gRaw <= 5 ? '❌ DX格差による低生産性・停滞' : (alpha1 < 61.5 ? '⚠️ 株主総取りDX（分配率切り下げ）' : '🔍 転嫁改善・補助金で回収短縮可能'));
+      const line2 = good
+        ? `実質賃金 +${((W1 - W0) / W0 * 100).toFixed(1)}% ／ 企業利益も +${(P1 - P0).toFixed(1)} 拡大`
+        : (alpha1 < 61.5 ? `利益は +${(P1 - P0).toFixed(1)} 増でも分配率が大幅悪化` : '親会社への価格転嫁とスモールDXが必須');
+
+      html += `<rect x="${rx}" y="202" width="${rW}" height="46" rx="8" fill="${boxBg}" stroke="${boxBr}" stroke-width="1.5" />`;
+      html += `<text x="${rx + rW / 2}" y="222" text-anchor="middle" font-size="10" font-weight="800" fill="${boxTx}">${line1}</text>`;
+      html += `<text x="${rx + rW / 2}" y="239" text-anchor="middle" font-size="9.3" font-weight="700" fill="${boxTx}">${line2}</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      gInput.value   = p.g;
+      thInput.value  = p.th;
+      subInput.value = p.sub;
+      ptInput.value  = p.pt;
+      offensiveMode  = p.offensive;
+      btnTypeDef.classList.toggle('active', !offensiveMode);
+      btnTypeOff.classList.toggle('active', offensiveMode);
+      updateSim();
+    }
+
+    [gInput, thInput, subInput, ptInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
