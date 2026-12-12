@@ -1,8 +1,10 @@
 (function () {
   const DEFAULT_BOOK = "vol01";
+  const RATE_NORMAL = 1.0;
+  const RATE_SLOW = 0.3;
+
   let currentAudio = null;
   let activeTrackKey = null;
-  let playbackRate = 0.9; // 4-6歳児向けに少しゆっくりをデフォルト
 
   function getParams() {
     const p = new URLSearchParams(window.location.search);
@@ -47,25 +49,31 @@
     if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   }
 
-  function setStatus(text, isFallback) {
-    const el = document.getElementById("audioStatus");
-    if (!el) return;
-    el.innerHTML = `<span class="status-dot ${isFallback ? "fallback" : ""}"></span>${text}`;
-  }
-
   function updatePlayingUI(trackKey) {
-    const btnPhraseJa = document.getElementById("btnPhraseJa");
-    const btnPhraseEn = document.getElementById("btnPhraseEn");
+    const cardJa = document.getElementById("cardPhraseJa");
+    const cardEn = document.getElementById("cardPhraseEn");
+    const btnJa = document.getElementById("btnPhraseJa");
+    const btnEn = document.getElementById("btnPhraseEn");
+    const btnEnSlow = document.getElementById("btnPhraseEnSlow");
 
-    if (btnPhraseJa) {
-      const on = trackKey === "phrase_ja";
-      btnPhraseJa.classList.toggle("is-playing", on);
-      btnPhraseJa.querySelector(".phrase-action").textContent = on ? "⏹ とめる" : "🔊 きく";
+    const jaOn = trackKey === "phrase_ja";
+    const enOn = trackKey === "phrase_en";
+    const enSlowOn = trackKey === "phrase_en_slow";
+
+    if (cardJa) cardJa.classList.toggle("is-playing", jaOn);
+    if (cardEn) cardEn.classList.toggle("is-playing", enOn || enSlowOn);
+
+    if (btnJa) {
+      btnJa.classList.toggle("is-playing", jaOn);
+      btnJa.textContent = jaOn ? "⏹ とめる" : "🔊 きく";
     }
-    if (btnPhraseEn) {
-      const on = trackKey === "phrase_en";
-      btnPhraseEn.classList.toggle("is-playing", on);
-      btnPhraseEn.querySelector(".phrase-action").textContent = on ? "⏹ Stop" : "🔊 きく";
+    if (btnEn) {
+      btnEn.classList.toggle("is-playing", enOn);
+      btnEn.textContent = enOn ? "⏹ とめる" : "🔊 きく";
+    }
+    if (btnEnSlow) {
+      btnEnSlow.classList.toggle("is-playing", enSlowOn);
+      btnEnSlow.textContent = enSlowOn ? "⏹ とめる" : "🐢 ゆっくり";
     }
 
     document.querySelectorAll(".word-card").forEach((card) => {
@@ -87,17 +95,16 @@
     setProgress(0);
   }
 
-  function speakFallback(text, langCode, trackKey, label, onDone) {
+  function speakFallback(text, langCode, rate, onDone) {
     if (!("speechSynthesis" in window)) {
-      setStatus("このブラウザは音声再生に未対応です", true);
       onDone();
       return;
     }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = langCode;
-    utter.rate = playbackRate;
-    utter.pitch = 1.08;
+    utter.rate = rate;
+    utter.pitch = 1.05;
 
     const voices = window.speechSynthesis.getVoices();
     const preferred = voices.find((v) =>
@@ -109,8 +116,9 @@
     let fakePct = 10;
     utter.onstart = () => {
       setProgress(fakePct);
+      const step = rate < 0.5 ? 2.5 : 6;
       progressTimer = setInterval(() => {
-        fakePct = Math.min(92, fakePct + 6);
+        fakePct = Math.min(92, fakePct + step);
         setProgress(fakePct);
       }, 350);
     };
@@ -125,17 +133,16 @@
       onDone();
     };
 
-    setStatus(`${label}（おためし自動よみあげ）`, true);
     window.speechSynthesis.speak(utter);
   }
 
   /**
    * 共通トラック再生（MP3があれば優先再生、無ければブラウザ音声へ自動フォールバック）
+   * rate: きく = 1.0 / ゆっくり = 0.3
    */
-  function playTrack({ trackKey, mp3Path, fallbackText, langCode, label }) {
+  function playTrack({ trackKey, mp3Path, fallbackText, langCode, rate = RATE_NORMAL }) {
     if (activeTrackKey === trackKey) {
       stopAllAudio();
-      setStatus("ボタンをおして きいてみよう", false);
       return;
     }
 
@@ -145,11 +152,10 @@
 
     const runFallback = () => {
       if (activeTrackKey !== trackKey) return;
-      speakFallback(fallbackText, langCode, trackKey, label, () => {
+      speakFallback(fallbackText, langCode, rate, () => {
         if (activeTrackKey === trackKey) {
           activeTrackKey = null;
           updatePlayingUI(null);
-          setStatus("もういちど きくときは ボタンをおしてね", true);
         }
       });
     };
@@ -160,12 +166,10 @@
     }
 
     const audio = new Audio(mp3Path);
-    audio.playbackRate = playbackRate;
+    audio.preservesPitch = true;
+    audio.webkitPreservesPitch = true;
+    audio.playbackRate = rate;
     currentAudio = audio;
-
-    audio.addEventListener("playing", () => {
-      setStatus(`${label} さいせいちゅう♪`, false);
-    });
 
     audio.addEventListener("timeupdate", () => {
       if (audio.duration > 0) {
@@ -176,7 +180,6 @@
     audio.addEventListener("ended", () => {
       if (currentAudio === audio) {
         stopAllAudio();
-        setStatus("もういちど きくときは ボタンをおしてね", false);
       }
     });
 
@@ -240,7 +243,7 @@
           mp3Path: phraseJaPath,
           fallbackText: page.text_ja,
           langCode: "ja-JP",
-          label: "にほんごフレーズ",
+          rate: RATE_NORMAL,
         });
 
       const playPhraseEn = () =>
@@ -249,15 +252,26 @@
           mp3Path: phraseEnPath,
           fallbackText: page.text_en,
           langCode: "en-US",
-          label: "えいごフレーズ",
+          rate: RATE_NORMAL,
+        });
+
+      const playPhraseEnSlow = () =>
+        playTrack({
+          trackKey: "phrase_en_slow",
+          mp3Path: phraseEnPath,
+          fallbackText: page.text_en,
+          langCode: "en-US",
+          rate: RATE_SLOW,
         });
 
       document.getElementById("btnPhraseJa").addEventListener("click", playPhraseJa);
       document.getElementById("btnPhraseEn").addEventListener("click", playPhraseEn);
+      document.getElementById("btnPhraseEnSlow").addEventListener("click", playPhraseEnSlow);
       document.getElementById("btnInlinePhraseJa").addEventListener("click", playPhraseJa);
       document.getElementById("btnInlinePhraseEn").addEventListener("click", playPhraseEn);
+      document.getElementById("btnInlinePhraseEnSlow").addEventListener("click", playPhraseEnSlow);
 
-      // 単語カード（MP3優先 → ブラウザ英語音声フォールバック）
+      // 単語カード（1.0x・MP3優先 → ブラウザ英語音声フォールバック）
       const wordsEl = document.getElementById("wordsGrid");
       wordsEl.innerHTML = "";
       (page.words || []).forEach((w) => {
@@ -279,19 +293,10 @@
             mp3Path: wordMp3,
             fallbackText: w.en,
             langCode: "en-US",
-            label: `えいたんご「${w.en}」`,
+            rate: RATE_NORMAL,
           })
         );
         wordsEl.appendChild(btn);
-      });
-
-      document.querySelectorAll(".speed-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playbackRate = parseFloat(btn.dataset.rate);
-          document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          if (currentAudio) currentAudio.playbackRate = playbackRate;
-        });
       });
 
       const prevBtn = document.getElementById("prevPage");

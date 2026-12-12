@@ -35,32 +35,27 @@
         <div id="progressFill" class="progress-fill"></div>
       </div>
 
-      <div class="controls-bar">
-        <span id="audioStatus" class="status-pill">
-          <span class="status-dot"></span>ボタンをおして きいてみよう
-        </span>
-        <div class="speed-group" role="group" aria-label="再生スピード">
-          <button type="button" class="speed-btn active" data-rate="0.9">🐢 ゆっくり</button>
-          <button type="button" class="speed-btn" data-rate="1.0">🐇 ふつう</button>
-        </div>
-      </div>
-
       <!-- 紙面本文と完全一致するフレーズ再生カード -->
       <div id="phrasesSection" class="phrases-section" hidden>
         <div id="phraseJaWrap" class="phrase-block" hidden>
           <h2 class="section-label">💬 にほんごフレーズ</h2>
-          <button id="btnPhraseJa" type="button" class="phrase-card ja">
+          <div id="cardPhraseJa" class="phrase-card ja">
             <span id="phraseJaText" class="phrase-text"></span>
-            <span class="phrase-action">🔊 きく</span>
-          </button>
+            <div class="phrase-actions-col">
+              <button id="btnPhraseJa" type="button" class="phrase-action ja">🔊 きく</button>
+            </div>
+          </div>
         </div>
 
         <div id="phraseEnWrap" class="phrase-block" hidden>
           <h2 class="section-label">💬 えいごフレーズ</h2>
-          <button id="btnPhraseEn" type="button" class="phrase-card en">
+          <div id="cardPhraseEn" class="phrase-card en">
             <span id="phraseEnText" class="phrase-text"></span>
-            <span class="phrase-action">🔊 きく</span>
-          </button>
+            <div class="phrase-actions-col">
+              <button id="btnPhraseEn" type="button" class="phrase-action en">🔊 きく</button>
+              <button id="btnPhraseEnSlow" type="button" class="phrase-action slow">🐢 ゆっくり</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -83,7 +78,10 @@
 
             <div class="script-row-head">
               <span class="script-tag en">えほん ほんぶん（English）</span>
-              <button id="btnInlinePhraseEn" type="button" class="mini-play-btn en">🔊 きく</button>
+              <div class="mini-btn-group">
+                <button id="btnInlinePhraseEn" type="button" class="mini-play-btn en">🔊 きく</button>
+                <button id="btnInlinePhraseEnSlow" type="button" class="mini-play-btn slow">🐢 ゆっくり</button>
+              </div>
             </div>
             <p id="bookTextEn" style="white-space: pre-line; font-weight: 700; color: #308f7f; margin: 4px 0 0;"></p>
           </div>

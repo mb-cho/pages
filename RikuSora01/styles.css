@@ -299,11 +299,11 @@ body {
 
 .progress-wrap {
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: var(--border-soft);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 6px;
+  margin-bottom: 14px;
 }
 
 .progress-fill {
@@ -326,7 +326,6 @@ body {
 }
 
 .phrase-card {
-  appearance: none;
   width: 100%;
   display: flex;
   align-items: center;
@@ -338,14 +337,7 @@ body {
   padding: 12px 14px;
   font-family: inherit;
   color: var(--ink);
-  cursor: pointer;
   box-shadow: 0 3px 0 var(--ink);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.phrase-card:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
 }
 
 .phrase-card.ja {
@@ -377,23 +369,51 @@ body {
   color: var(--sora-teal-dark);
 }
 
-.phrase-action {
+.phrase-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
   flex-shrink: 0;
-  font-size: 0.8rem;
+  min-width: 102px;
+}
+
+.phrase-action {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.82rem;
   font-weight: 800;
   color: #ffffff;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 5px 11px;
+  padding: 7px 12px;
   white-space: nowrap;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.phrase-card.ja .phrase-action {
+.phrase-action:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.phrase-action.ja {
   background: var(--riku-orange);
 }
 
-.phrase-card.en .phrase-action {
+.phrase-action.en {
   background: var(--sora-teal);
+}
+
+.phrase-action.slow {
+  background: var(--sunny-yellow);
+  color: var(--ink);
+}
+
+.phrase-action.is-playing {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
 }
 
 .words-section {
@@ -508,6 +528,11 @@ details.script-box summary::-webkit-details-marker {
 .script-tag.ja { background: var(--riku-orange); }
 .script-tag.en { background: var(--sora-teal); }
 
+.mini-btn-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
 .mini-play-btn {
   appearance: none;
   border: 2px solid var(--ink);
@@ -522,6 +547,7 @@ details.script-box summary::-webkit-details-marker {
 
 .mini-play-btn.ja { background: var(--riku-orange); }
 .mini-play-btn.en { background: var(--sora-teal); }
+.mini-play-btn.slow { background: var(--sunny-yellow); color: var(--ink); }
 
 /* Pager */
 .pager {
