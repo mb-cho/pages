@@ -2,9 +2,14 @@
   const DEFAULT_BOOK = "vol01";
   const RATE_NORMAL = 1.0;
   const RATE_SLOW = 0.55;
+  // 初回再生時の頭切れ（バッファ＆スピーカー/Bluetooth起動遅延）を防ぐ待機時間(ms)
+  const START_DELAY_MS = 250;
 
+  const audioCache = new Map(); // url -> { audio, ready, failed }
+  let audioCtx = null;
   let currentAudio = null;
   let activeTrackKey = null;
+  let pendingPlayTimer = null;
 
   function getParams() {
     const p = new URLSearchParams(window.location.search);
@@ -19,6 +24,58 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_+|_+$/g, "");
+  }
+
+  /**
+   * 音声出力ハードウェア（スマホスピーカー・Bluetooth等）を無音バッファで先行起動し、
+   * 1回目の再生で最初の1〜2文字が頭切れするのを防ぐ
+   */
+  function wakeAudioHardware() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      // 450ms の無音バッファを流して DAC / Bluetooth を完全に起こした状態を維持
+      const sampleRate = audioCtx.sampleRate || 44100;
+      const silentBuf = audioCtx.createBuffer(1, Math.floor(sampleRate * 0.45), sampleRate);
+      const src = audioCtx.createBufferSource();
+      src.buffer = silentBuf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+    } catch (_) {
+      // AudioContext 非対応環境では無視して通常再生へ進む
+    }
+  }
+
+  /**
+   * ページ表示時に音声ファイルを事前バッファ（preload）しておく
+   */
+  function preloadAudio(url) {
+    if (!url) return null;
+    if (audioCache.has(url)) return audioCache.get(url);
+
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.src = url;
+    const entry = { audio, ready: false, failed: false };
+
+    const markReady = () => {
+      entry.ready = true;
+    };
+    audio.addEventListener("canplaythrough", markReady, { once: true });
+    audio.addEventListener("loadeddata", () => {
+      if (audio.readyState >= 3) entry.ready = true;
+    });
+    audio.addEventListener("error", () => {
+      entry.failed = true;
+    });
+
+    audio.load();
+    audioCache.set(url, entry);
+    return entry;
   }
 
   async function loadBook(bookId) {
@@ -82,9 +139,16 @@
   }
 
   function stopAllAudio() {
+    if (pendingPlayTimer) {
+      clearTimeout(pendingPlayTimer);
+      pendingPlayTimer = null;
+    }
     if (currentAudio) {
       currentAudio.pause();
-      currentAudio.currentTime = 0;
+      currentAudio.muted = false;
+      try {
+        currentAudio.currentTime = 0;
+      } catch (_) {}
       currentAudio = null;
     }
     if ("speechSynthesis" in window) {
@@ -100,7 +164,7 @@
       onDone();
       return;
     }
-    const cleanText = String(text || "").replace(/\r?\n+/g, langCode.startsWith("ja") ? " " : " ").trim();
+    const cleanText = String(text || "").replace(/\r?\n+/g, " ").trim();
     if (!cleanText) {
       onDone();
       return;
@@ -157,7 +221,9 @@
   }
 
   /**
-   * 共通トラック再生（MP3があれば優先再生、無ければブラウザ音声へ自動フォールバック）
+   * 共通トラック再生:
+   * - 事前バッファ済みファイルがあれば、無音ハードウェア起動 + START_DELAY_MS(250ms) 遅延後に先頭から再生
+   * - ファイル未配置時はブラウザ音声へ即座にフォールバック
    * rate: きく = 1.0 / ゆっくり = 0.55
    */
   function playTrack({ trackKey, mp3Path, fallbackText, langCode, rate = RATE_NORMAL }) {
@@ -180,43 +246,100 @@
       });
     };
 
-    if (!mp3Path) {
+    const entry = preloadAudio(mp3Path);
+    if (!entry || entry.failed) {
       runFallback();
       return;
     }
 
-    const audio = new Audio(mp3Path);
+    // タップ同期タイミングで音声ハードウェアを起こす
+    wakeAudioHardware();
+
+    const audio = entry.audio;
+    currentAudio = audio;
     audio.preservesPitch = true;
     audio.webkitPreservesPitch = true;
     audio.playbackRate = rate;
-    currentAudio = audio;
 
-    audio.addEventListener("timeupdate", () => {
+    // 進捗・終了ハンドラを現在の再生セッションに紐づけ
+    audio.ontimeupdate = () => {
+      if (currentAudio !== audio || audio.muted) return;
       if (audio.duration > 0) {
         setProgress((audio.currentTime / audio.duration) * 100);
       }
-    });
-
-    audio.addEventListener("ended", () => {
-      if (currentAudio === audio) {
-        stopAllAudio();
-      }
-    });
-
-    audio.addEventListener("error", () => {
+    };
+    audio.onended = () => {
+      if (currentAudio !== audio || audio.muted) return;
+      stopAllAudio();
+    };
+    audio.onerror = () => {
+      entry.failed = true;
       if (currentAudio !== audio) return;
       currentAudio = null;
       runFallback();
-    });
+    };
 
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        if (currentAudio === audio) {
-          currentAudio = null;
-          runFallback();
+    const startFromBeginningAfterWarmup = () => {
+      if (currentAudio !== audio || activeTrackKey !== trackKey) return;
+      audio.pause();
+      try {
+        audio.currentTime = 0;
+      } catch (_) {}
+
+      pendingPlayTimer = setTimeout(() => {
+        pendingPlayTimer = null;
+        if (currentAudio !== audio || activeTrackKey !== trackKey) return;
+        try {
+          audio.currentTime = 0;
+        } catch (_) {}
+        audio.muted = false;
+        audio.playbackRate = rate;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (currentAudio === audio) {
+              currentAudio = null;
+              runFallback();
+            }
+          });
         }
-      });
+      }, START_DELAY_MS);
+    };
+
+    // モバイルブラウザ(iOS/Android)の自動再生ロックを解除しつつ、先頭読み込みを完了させる
+    audio.muted = true;
+    try {
+      audio.currentTime = 0;
+    } catch (_) {}
+
+    const unlockPromise = audio.play();
+    const waitReadyAndStart = () => {
+      if (currentAudio !== audio || activeTrackKey !== trackKey) return;
+      if (entry.ready || audio.readyState >= 3) {
+        startFromBeginningAfterWarmup();
+      } else {
+        const onReady = () => {
+          entry.ready = true;
+          startFromBeginningAfterWarmup();
+        };
+        audio.addEventListener("canplaythrough", onReady, { once: true });
+      }
+    };
+
+    if (unlockPromise && typeof unlockPromise.then === "function") {
+      unlockPromise
+        .then(() => {
+          waitReadyAndStart();
+        })
+        .catch(() => {
+          if (currentAudio === audio) {
+            entry.failed = true;
+            currentAudio = null;
+            runFallback();
+          }
+        });
+    } else {
+      waitReadyAndStart();
     }
   }
 
@@ -236,6 +359,14 @@
       const hasEnPhrase = Boolean(page.text_en && page.text_en.trim());
       const phraseJaPath = page.audio_phrase_ja || `audio/${bookId}/phrase_ja/${page.id}.wav`;
       const phraseEnPath = page.audio_phrase_en || `audio/${bookId}/phrase_en/${page.id}.mp3`;
+
+      // ページを開いた時点でこのページの音声ファイルを先読み（初回再生の頭切れ防止）
+      if (hasJaPhrase) preloadAudio(phraseJaPath);
+      if (hasEnPhrase) preloadAudio(phraseEnPath);
+      (page.words || []).forEach((w) => {
+        const slug = slugifyWord(w.en);
+        preloadAudio(w.audio || `audio/${bookId}/words/${slug}.mp3`);
+      });
 
       const phrasesSection = document.getElementById("phrasesSection");
       const phraseJaWrap = document.getElementById("phraseJaWrap");
@@ -291,7 +422,7 @@
       document.getElementById("btnInlinePhraseEn").addEventListener("click", playPhraseEn);
       document.getElementById("btnInlinePhraseEnSlow").addEventListener("click", playPhraseEnSlow);
 
-      // 単語カード（1.0x・MP3優先 → ブラウザ英語音声フォールバック）
+      // 単語カード（1.0x・事前バッファ済みファイル優先 → ブラウザ英語音声フォールバック）
       const wordsEl = document.getElementById("wordsGrid");
       wordsEl.innerHTML = "";
       (page.words || []).forEach((w) => {
