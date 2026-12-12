@@ -15,7 +15,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       8.5
     ],
     "bleed_inches": 0.125,
-    "page_count": 24,
+    "page_count": 26,
     "reading_direction": "ltr",
     "color_type": "premium_color"
   },
@@ -31,8 +31,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
   "pages": [
     {
       "id": "intro",
-      "page_number": 1,
-      "spread_label": "p.1 はじめに",
+      "page_number": 2,
+      "spread_label": "p.2 はじめに",
       "title_ja": "リクとソラの しょうかい＆おとの ききかた",
       "title_en": "Meet Riku & Sora!",
       "text_ja": "こんにちは！ リクと ソラだよ！\nピコボットで からだの なかを たんけんしよう！",
@@ -58,8 +58,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene01",
-      "page_number": 3,
-      "spread_label": "p.3–4 シーン1",
+      "page_number": 4,
+      "spread_label": "p.4–5 シーン1",
       "title_ja": "ちいさく なって しゅっぱつ！",
       "title_en": "Let's Shrink Down!",
       "text_ja": "「いただきまーす！」 おにぎりを パクッ。\n「たべた ごはんは どこへ いくの？」\nピコボットが キュッと ちいさく なったよ！",
@@ -85,8 +85,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene02",
-      "page_number": 5,
-      "spread_label": "p.5–6 シーン2",
+      "page_number": 6,
+      "spread_label": "p.6–7 シーン2",
       "title_ja": "おくちの もぐもぐ こうじょう",
       "title_en": "The Chomping Mouth Factory",
       "text_ja": "しろい はが カミカミ、もぐもぐ！\nつばの シャワーで おにぎりが やわらかく なるよ。\n「よく かむと すごいね！」",
@@ -112,8 +112,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene03",
-      "page_number": 7,
-      "spread_label": "p.7–8 シーン3",
+      "page_number": 8,
+      "spread_label": "p.8–9 シーン3",
       "title_ja": "ながーい のどの すべりだい",
       "title_en": "The Long Throat Slide",
       "text_ja": "ごっくん！ ピンクの すべりだいを シューッ！\n「わあ、ジェットコースター みたい！」\nおなかに むかって まっしぐら！",
@@ -139,8 +139,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene04",
-      "page_number": 9,
-      "spread_label": "p.9–10 シーン4",
+      "page_number": 10,
+      "spread_label": "p.10–11 シーン4",
       "title_ja": "ぶくぶく いぶくろの プール",
       "title_en": "The Bubbly Stomach Pool",
       "text_ja": "ポチャン！ あたたかい プールに ついたよ。\nここは 『いぶくろ』。ぐるぐる まぜて、\nごはんを トロトロの スープに するんだって！",
@@ -166,8 +166,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene05",
-      "page_number": 11,
-      "spread_label": "p.11–12 シーン5",
+      "page_number": 12,
+      "spread_label": "p.12–13 シーン5",
       "title_ja": "くねくね ながーい めいろ",
       "title_en": "The Twisty Maze",
       "text_ja": "わあ、くねくね ながーい トンネル！\nここは 『しょうちょう』。ふわふわの かべが、\nキラキラの えいようを ぎゅっと キャッチ！",
@@ -193,8 +193,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene06",
-      "page_number": 13,
-      "spread_label": "p.13–14 シーン6",
+      "page_number": 14,
+      "spread_label": "p.14–15 シーン6",
       "title_ja": "キラキラ えいよう タクシー",
       "title_en": "The Sparkling Nutrient Express",
       "text_ja": "あかい かわを ビューンと いくのは『ち』の タクシー！\nキラキラの えいようを、てにも あしにも、\nあたまにも とどけて くれるよ！",
@@ -220,8 +220,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene07",
-      "page_number": 15,
-      "spread_label": "p.15–16 シーン7",
+      "page_number": 16,
+      "spread_label": "p.16–17 シーン7",
       "title_ja": "どっくん ハートの エンジン",
       "title_en": "The Thumping Heart Engine",
       "text_ja": "どっくん、どっくん！ おおきな おとが きこえるよ。\n『しんぞう』の げんきな ポンプが、\nからだじゅうに げんきを おくって いるんだね！",
@@ -247,8 +247,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene08",
-      "page_number": 17,
-      "spread_label": "p.17–18 シーン8",
+      "page_number": 18,
+      "spread_label": "p.18–19 シーン8",
       "title_ja": "みずを すいとる わっかの みち",
       "title_en": "The Water-Catching Ring",
       "text_ja": "えいようを わたした のこりは、ふとい トンネルへ。\nここは 『だいちょう』。だいじな みずを ぎゅっと すいとって、\nうんちの もとを つくるよ！",
@@ -274,8 +274,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene09",
-      "page_number": 19,
-      "spread_label": "p.19–20 シーン9",
+      "page_number": 20,
+      "spread_label": "p.20–21 シーン9",
       "title_ja": "おなかから バイバイ！",
       "title_en": "Bye-Bye from the Tummy!",
       "text_ja": "からだに いらない ものは、げんきな うんちに なって バイバイ！\n「おなか スッキリ！ げんきの しるしだね！」\nそろそろ でぐちへ むかおう！",
@@ -301,8 +301,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "scene10",
-      "page_number": 21,
-      "spread_label": "p.21–22 シーン10",
+      "page_number": 22,
+      "spread_label": "p.22–23 シーン10",
       "title_ja": "もとの おおきさに！ げんき いっぱい！",
       "title_en": "Full of Energy!",
       "text_ja": "ポンッ！ もとの おおきさに もどったよ！\n「よく かんで たべると、からだの なかが よろこぶね！」\nげんき いっぱい、こうえんへ ダッシュ！",
@@ -328,8 +328,8 @@ window.RIKU_SORA_BOOKS["vol01"] = {
     },
     {
       "id": "quiz",
-      "page_number": 23,
-      "spread_label": "p.23 おさらいクイズ",
+      "page_number": 24,
+      "spread_label": "p.24 おさらいクイズ",
       "title_ja": "たんけん おさらいクイズ！",
       "title_en": "Explorer Review Quiz!",
       "text_ja": "① おくちで ごはんを カミカミ するのは だれ？\n② ごはんを トロトロの スープに する ばしょは？\n③ どっくん どっくん えいようを おくる エンジンは？",

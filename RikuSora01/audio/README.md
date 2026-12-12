@@ -25,27 +25,27 @@
 ## 2. 第1巻（`vol01`）の全ファイル一覧
 
 ### ① 💬 にほんごフレーズ (`audio/vol01/phrase_ja/`) — 12ファイル（WAV）
-* `intro.wav`（p.1 はじめに）
-* `scene01.wav` 〜 `scene10.wav`（p.3–22 シーン1〜10）
-* `quiz.wav`（p.23 おさらいクイズ）
+* `intro.wav`（p.2 はじめに）
+* `scene01.wav` 〜 `scene10.wav`（p.4–23 シーン1〜10）
+* `quiz.wav`（p.24 おさらいクイズ）
 
 ### ② 💬 えいごフレーズ (`audio/vol01/phrase_en/`) — 12ファイル
-* `intro.mp3`（p.1 はじめに）
-* `scene01.mp3` 〜 `scene10.mp3`（p.3–22 シーン1〜10）
-* `quiz.mp3`（p.23 おさらいクイズ）
+* `intro.mp3`（p.2 はじめに）
+* `scene01.mp3` 〜 `scene10.mp3`（p.4–23 シーン1〜10）
+* `quiz.mp3`（p.24 おさらいクイズ）
 
 ### ③ ⭐ えいたんご (`audio/vol01/words/`) — 24ファイル
 | ページ | ファイル名 | 単語 |
 | --- | --- | --- |
-| `intro` (p.1) | `explore.mp3`, `body.mp3` | explore, body |
-| `scene01` (p.3–4) | `rice_ball.mp3`, `tiny.mp3` | rice ball, tiny |
-| `scene02` (p.5–6) | `teeth.mp3`, `chew.mp3` | teeth, chew |
-| `scene03` (p.7–8) | `throat.mp3`, `slide.mp3` | throat, slide |
-| `scene04` (p.9–10) | `stomach.mp3`, `soup.mp3` | stomach, soup |
-| `scene05` (p.11–12) | `tunnel.mp3`, `nutrients.mp3` | tunnel, nutrients |
-| `scene06` (p.13–14) | `energy.mp3`, `blood.mp3` | energy, blood |
-| `scene07` (p.15–16) | `heart.mp3`, `strong.mp3` | heart, strong |
-| `scene08` (p.17–18) | `water.mp3`, `wide.mp3` | water, wide |
-| `scene09` (p.19–20) | `tummy.mp3`, `healthy.mp3` | tummy, healthy |
-| `scene10` (p.21–22) | `eat.mp3`, `happy.mp3` | eat, happy |
-| `quiz` (p.23) | `mouth.mp3`, `engine.mp3` | mouth, engine |
+| `intro` (p.2) | `explore.mp3`, `body.mp3` | explore, body |
+| `scene01` (p.4–5) | `rice_ball.mp3`, `tiny.mp3` | rice ball, tiny |
+| `scene02` (p.6–7) | `teeth.mp3`, `chew.mp3` | teeth, chew |
+| `scene03` (p.8–9) | `throat.mp3`, `slide.mp3` | throat, slide |
+| `scene04` (p.10–11) | `stomach.mp3`, `soup.mp3` | stomach, soup |
+| `scene05` (p.12–13) | `tunnel.mp3`, `nutrients.mp3` | tunnel, nutrients |
+| `scene06` (p.14–15) | `energy.mp3`, `blood.mp3` | energy, blood |
+| `scene07` (p.16–17) | `heart.mp3`, `strong.mp3` | heart, strong |
+| `scene08` (p.18–19) | `water.mp3`, `wide.mp3` | water, wide |
+| `scene09` (p.20–21) | `tummy.mp3`, `healthy.mp3` | tummy, healthy |
+| `scene10` (p.22–23) | `eat.mp3`, `happy.mp3` | eat, happy |
+| `quiz` (p.24) | `mouth.mp3`, `engine.mp3` | mouth, engine |
