@@ -1,7 +1,7 @@
 (function () {
   const DEFAULT_BOOK = "vol01";
   const RATE_NORMAL = 1.0;
-  const RATE_SLOW = 0.3;
+  const RATE_SLOW = 0.55;
 
   let currentAudio = null;
   let activeTrackKey = null;
@@ -116,7 +116,7 @@
     let fakePct = 10;
     utter.onstart = () => {
       setProgress(fakePct);
-      const step = rate < 0.5 ? 2.5 : 6;
+      const step = rate < 0.7 ? 3.5 : 6;
       progressTimer = setInterval(() => {
         fakePct = Math.min(92, fakePct + step);
         setProgress(fakePct);
@@ -138,7 +138,7 @@
 
   /**
    * 共通トラック再生（MP3があれば優先再生、無ければブラウザ音声へ自動フォールバック）
-   * rate: きく = 1.0 / ゆっくり = 0.3
+   * rate: きく = 1.0 / ゆっくり = 0.55
    */
   function playTrack({ trackKey, mp3Path, fallbackText, langCode, rate = RATE_NORMAL }) {
     if (activeTrackKey === trackKey) {
