@@ -100,40 +100,60 @@
       onDone();
       return;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = langCode;
-    utter.rate = rate;
-    utter.pitch = 1.05;
+    const cleanText = String(text || "").replace(/\r?\n+/g, langCode.startsWith("ja") ? " " : " ").trim();
+    if (!cleanText) {
+      onDone();
+      return;
+    }
 
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find((v) =>
-      v.lang.toLowerCase().startsWith(langCode.slice(0, 2).toLowerCase())
-    );
-    if (preferred) utter.voice = preferred;
+    const doSpeak = () => {
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = langCode;
+      utter.rate = rate;
+      utter.pitch = 1.05;
 
-    let progressTimer = null;
-    let fakePct = 10;
-    utter.onstart = () => {
-      setProgress(fakePct);
-      const step = rate < 0.7 ? 3.5 : 6;
-      progressTimer = setInterval(() => {
-        fakePct = Math.min(92, fakePct + step);
+      // Android Chrome では localService=false の音声を選ぶと無音になることがあるため、
+      // ローカル音声のみ優先選択し、見つからない場合は OS 標準 (utter.lang のみ) に任せる
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = langCode.slice(0, 2).toLowerCase();
+      const localMatch =
+        voices.find((v) => v.localService && v.lang.toLowerCase().replace("_", "-") === langCode.toLowerCase()) ||
+        voices.find((v) => v.localService && v.lang.toLowerCase().startsWith(prefix));
+      if (localMatch) {
+        utter.voice = localMatch;
+      }
+
+      let progressTimer = null;
+      let fakePct = 10;
+      utter.onstart = () => {
         setProgress(fakePct);
-      }, 350);
-    };
-    utter.onend = () => {
-      clearInterval(progressTimer);
-      setProgress(100);
-      setTimeout(() => setProgress(0), 350);
-      onDone();
-    };
-    utter.onerror = () => {
-      clearInterval(progressTimer);
-      onDone();
+        const step = rate < 0.7 ? 3.5 : 6;
+        progressTimer = setInterval(() => {
+          fakePct = Math.min(92, fakePct + step);
+          setProgress(fakePct);
+        }, 350);
+      };
+      utter.onend = () => {
+        clearInterval(progressTimer);
+        setProgress(100);
+        setTimeout(() => setProgress(0), 350);
+        onDone();
+      };
+      utter.onerror = () => {
+        clearInterval(progressTimer);
+        onDone();
+      };
+
+      window.speechSynthesis.speak(utter);
     };
 
-    window.speechSynthesis.speak(utter);
+    // Android Chrome で cancel() 直後の speak() が巻き込まれて無音になるバグを回避
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+      setTimeout(doSpeak, 60);
+    } else {
+      doSpeak();
+    }
   }
 
   /**
