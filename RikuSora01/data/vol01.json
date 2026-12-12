@@ -25,331 +25,331 @@
     "sunny_yellow": "#F4C542",
     "sky_blue": "#4A90D9"
   },
-  "default_base_url": "https://YOUR_GITHUB_ID.github.io/riku-sora-audio",
+  "default_base_url": "https://mb-cho.github.io/pages/RikuSora01",
   "pages": [
     {
       "id": "intro",
-      "page_number": 2,
-      "spread_label": "p.2 はじめに",
+      "page_number": 1,
+      "spread_label": "p.1 はじめに",
       "title_ja": "リクとソラの しょうかい＆おとの ききかた",
       "title_en": "Meet Riku & Sora!",
-      "text_ja": "こんにちは！ ぼくは リク、わたしは ソラ。\nうちゅうせん・タイムマシン・せんすいかんにも へんしんする ピコボットで、きょうは ちいさく なって からだの なかを たんけんしよう！",
-      "text_en": "Hi! I'm Riku, and I'm Sora! Our Pico-Bot can shrink, fly to space, travel in time, and dive under the sea!",
+      "text_ja": "こんにちは！ リクと ソラだよ！\nピコボットで からだの なかを たんけんしよう！",
+      "text_en": "Hi! We are Riku and Sora!\nLet's explore inside the body in our Pico-Bot!",
       "words": [
         {
           "en": "explore",
           "ja": "たんけんする",
-          "kana": "エクスプロー"
+          "kana": "エクスプロー",
+          "audio": "audio/vol01/words/explore.mp3"
         },
         {
           "en": "body",
           "ja": "からだ",
-          "kana": "ボディ"
+          "kana": "ボディ",
+          "audio": "audio/vol01/words/body.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/intro.mp3",
-      "audio_en": "audio/vol01/en/intro.mp3",
-      "audio_script_ja": "こんにちは！ ちいさな たんけんたいの リクと ソラだよ。ぼくたちの のりもの『ピコボット』は、ちいさく なるだけじゃなく、うちゅうせんや タイムマシン、せんすいかんにも へんしん できる すごい マシンなんだ！ この えほんでは、ページの きゅーあーるコードを スマホで よみとると、にほんごの せつめいと えいごの おはなしが きけるよ。きょうは ミクロモードに へんしんして、たべた ごはんの たびへ しゅっぱつしよう！",
-      "audio_script_en": "Hello! We are Riku and Sora, the tiny explorers! Our amazing Pico-Bot can shrink super small, turn into a spaceship, a time machine, or a submarine! Scan the QR code on each page to listen in Japanese or English. Today, let's shrink down and explore where our food goes!",
       "illustration_file": "assets/illustrations/map_body.png",
-      "illustration_prompt": "Warm watercolor and colored-pencil Japanese picture book infographic map for ages 4-6 on a cream-white background (#FFF8EE), soft warm-brown ink outlines (#4A3728). A cute friendly child silhouette showing a gentle colorful adventure path from mouth -> throat slide -> bubbly stomach -> twisty small intestine -> heart -> large intestine, with tiny cheerful arrows and stars. Clean, joyful, non-scary, no text."
+      "illustration_prompt": "Warm watercolor and colored-pencil Japanese picture book infographic map for ages 4-6 on a cream-white background (#FFF8EE), soft warm-brown ink outlines (#4A3728). A cute friendly child silhouette showing a gentle colorful adventure path from mouth -> throat slide -> bubbly stomach -> twisty small intestine -> heart -> large intestine, with tiny cheerful arrows and stars. Clean, joyful, non-scary, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/intro.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/intro.mp3"
     },
     {
       "id": "scene01",
-      "page_number": 4,
-      "spread_label": "p.4–5 シーン1",
+      "page_number": 3,
+      "spread_label": "p.3–4 シーン1",
       "title_ja": "ちいさく なって しゅっぱつ！",
       "title_en": "Let's Shrink Down!",
       "text_ja": "「いただきまーす！」 おにぎりを パクッ。\n「たべた ごはんは どこへ いくの？」\nピコボットが キュッと ちいさく なったよ！",
-      "text_en": "Let's shrink down and go!",
+      "text_en": "\"Let's eat!\" Chomp! A big bite of rice ball.\n\"Where does my food go?\" asks Riku.\nZip! Pico-Bot shrinks down super tiny!",
       "words": [
         {
           "en": "rice ball",
           "ja": "おにぎり",
-          "kana": "ライス ボール"
+          "kana": "ライス ボール",
+          "audio": "audio/vol01/words/rice_ball.mp3"
         },
         {
-          "en": "mouth",
-          "ja": "おくち",
-          "kana": "マウス"
+          "en": "tiny",
+          "ja": "ちいさい",
+          "kana": "タイニー",
+          "audio": "audio/vol01/words/tiny.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene01.mp3",
-      "audio_en": "audio/vol01/en/scene01.mp3",
-      "audio_script_ja": "おひるごはんの じかんだよ。おおきな おにぎりを パクッと たべた リクが、「たべた ごはんって、おなかの なかで どうなるの？」と ふしぎそう。ソラが ピコボットの ボタンを ぽちっ！ なんと ふたりは ありさんより ちいさく なりました。おにぎりと いっしょに、からだの なかの だいぼうけんへ しゅっぱつだ！",
-      "audio_script_en": "Time for lunch! Yum, a big rice ball! Riku asks, Where does my food go? Sora presses the button on the Pico-Bot. Boop! They shrink down super tiny! Let's shrink down and go on an adventure into the mouth!",
       "illustration_file": "assets/illustrations/scene01.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets (01_riku_sora_master.png, 04_picobot_sheet.png). Warm watercolor and colored-pencil Japanese children's picture book illustration with soft warm-brown outlines (#4A3728). Bright sunny kitchen table scene where the tiny shrunk Pico-Bot carrying excited Riku and Sora hovers magically next to a giant delicious Japanese rice ball (onigiri) with sparkling yellow shrink-magic stars (#F4C542). Cheerful morning light, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets (01_riku_sora_master.png, 04_picobot_sheet.png). Warm watercolor and colored-pencil Japanese children's picture book illustration with soft warm-brown outlines (#4A3728). Bright sunny kitchen table scene where the tiny shrunk Pico-Bot carrying excited Riku and Sora hovers magically next to a giant delicious Japanese rice ball (onigiri) with sparkling yellow shrink-magic stars (#F4C542). Cheerful morning light, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene01.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene01.mp3"
     },
     {
       "id": "scene02",
-      "page_number": 6,
-      "spread_label": "p.6–7 シーン2",
+      "page_number": 5,
+      "spread_label": "p.5–6 シーン2",
       "title_ja": "おくちの もぐもぐ こうじょう",
       "title_en": "The Chomping Mouth Factory",
       "text_ja": "しろい はが カミカミ、もぐもぐ！\nつばの シャワーで おにぎりが やわらかく なるよ。\n「よく かむと すごいね！」",
-      "text_en": "Chew, chew, chew your food!",
+      "text_en": "White teeth go chomp, chomp, chew!\nA shower of saliva makes the rice ball soft.\n\"Chewing well is so awesome!\"",
       "words": [
         {
           "en": "teeth",
           "ja": "は",
-          "kana": "ティース"
+          "kana": "ティース",
+          "audio": "audio/vol01/words/teeth.mp3"
         },
         {
           "en": "chew",
           "ja": "かむ",
-          "kana": "チュー"
+          "kana": "チュー",
+          "audio": "audio/vol01/words/chew.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene02.mp3",
-      "audio_en": "audio/vol01/en/scene02.mp3",
-      "audio_script_ja": "さいしょに ついたのは、おくちの なか！ ピカピカの しろい はが、おにぎりを ちいさく カミカミ くだいているよ。そこに、つばの シャワーが ぷしゅーっ！ じつは つばには、ごはんを やわらかく とかす まほうの ちからが あるんだって。よく かんで たべると、つぎの みちへ スイスイ すすめるよ！",
-      "audio_script_en": "First stop, the mouth! Bright white teeth go chomp, chomp, chomp! A gentle shower of saliva makes the rice ball soft and squishy. Chew, chew, chew your food! Chewing well helps your tummy do a great job!",
       "illustration_file": "assets/illustrations/scene02.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A whimsical, cute, non-scary pastel-pink interior of a mouth styled like a friendly cheerful factory: bright clean white shiny teeth gently chomping golden rice grains into tiny soft pieces, sparkling sky-blue water droplets (#A8D8F0) showering softly like mist. Riku and Sora peek happily out of the clear dome of the floating Pico-Bot, Sora looking through her magnifying glass. No text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A whimsical, cute, non-scary pastel-pink interior of a mouth styled like a friendly cheerful factory: bright clean white shiny teeth gently chomping golden rice grains into tiny soft pieces, sparkling sky-blue water droplets (#A8D8F0) showering softly like mist. Riku and Sora peek happily out of the clear dome of the floating Pico-Bot, Sora looking through her magnifying glass. No text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene02.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene02.mp3"
     },
     {
       "id": "scene03",
-      "page_number": 8,
-      "spread_label": "p.8–9 シーン3",
+      "page_number": 7,
+      "spread_label": "p.7–8 シーン3",
       "title_ja": "ながーい のどの すべりだい",
       "title_en": "The Long Throat Slide",
       "text_ja": "ごっくん！ ピンクの すべりだいを シューッ！\n「わあ、ジェットコースター みたい！」\nおなかに むかって まっしぐら！",
-      "text_en": "Wheee! Slide down the tube!",
+      "text_en": "Gulp! Whoosh down the pink throat slide!\n\"Whoa, it's just like a roller coaster!\"\nZooming straight down toward the tummy!",
       "words": [
         {
           "en": "throat",
           "ja": "のど",
-          "kana": "スロート"
+          "kana": "スロート",
+          "audio": "audio/vol01/words/throat.mp3"
         },
         {
           "en": "slide",
           "ja": "すべりだい",
-          "kana": "スライド"
+          "kana": "スライド",
+          "audio": "audio/vol01/words/slide.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene03.mp3",
-      "audio_en": "audio/vol01/en/scene03.mp3",
-      "audio_script_ja": "ごっくんと のみこんだら、ながーい のどの トンネル『しょくどう』へ しゅっぱつ！ まるで ピンクの すべりだい みたいに、シューッと したへ すべりおりるよ。じつは しょくどうの かべが ぎゅっぎゅっと うごいて、ごはんを おなかまで やさしく おしだして くれるんだよ。",
-      "audio_script_en": "Gulp! Here we go down the long, smooth throat slide! Wheee! Slide down the tube! The soft pink walls gently squeeze and push the food all the way down toward the stomach!",
       "illustration_file": "assets/illustrations/scene03.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A joyful, playful curving pastel-coral-pink tube slide (esophagus) sweeping diagonally downward with soft glowing highlights. The Pico-Bot slides excitedly down alongside soft golden rice-ball puffs; Riku throws his arms up smiling and Sora laughs inside the clear glass canopy. Dynamic sense of fun speed, cute and cozy, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A joyful, playful curving pastel-coral-pink tube slide (esophagus) sweeping diagonally downward with soft glowing highlights. The Pico-Bot slides excitedly down alongside soft golden rice-ball puffs; Riku throws his arms up smiling and Sora laughs inside the clear glass canopy. Dynamic sense of fun speed, cute and cozy, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene03.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene03.mp3"
     },
     {
       "id": "scene04",
-      "page_number": 10,
-      "spread_label": "p.10–11 シーン4",
+      "page_number": 9,
+      "spread_label": "p.9–10 シーン4",
       "title_ja": "ぶくぶく いぶくろの プール",
       "title_en": "The Bubbly Stomach Pool",
       "text_ja": "ポチャン！ あたたかい プールに ついたよ。\nここは 『いぶくろ』。ぐるぐる まぜて、\nごはんを トロトロの スープに するんだって！",
-      "text_en": "Splash! Mix it into warm soup!",
+      "text_en": "Splash! We landed in a warm, bubbly pool!\nThis is the stomach. Swirl, swirl, mix it up—\nit turns our food into smooth, creamy soup!",
       "words": [
         {
           "en": "stomach",
           "ja": "い（いぶくろ）",
-          "kana": "ストマック"
+          "kana": "ストマック",
+          "audio": "audio/vol01/words/stomach.mp3"
         },
         {
           "en": "soup",
           "ja": "スープ",
-          "kana": "スープ"
+          "kana": "スープ",
+          "audio": "audio/vol01/words/soup.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene04.mp3",
-      "audio_en": "audio/vol01/en/scene04.mp3",
-      "audio_script_ja": "ポチャン！ ついたのは ふうせんみたいな おおきな ふくろ、『い』だよ。なかには あたたかい スープみたいな えきが いっぱい！ ぶくぶく、ぐるぐる まぜて、おにぎりを もっと ちいさな トロトロの スープに へんしん させるよ。これなら からだが えいようを すいとりやすく なるんだね！",
-      "audio_script_en": "Splash! Welcome to the bubbly stomach pool! Bubble, bubble, swirl, swirl! The warm stomach mixes the food into a smooth, creamy soup. Splash! Mix it into warm soup!",
       "illustration_file": "assets/illustrations/scene04.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). Inside a cozy, rounded peach-pink balloon-shaped chamber (stomach) filled with a warm golden-cream bubbly swirling soup pool with cheerful glowing bubbles. The Pico-Bot floats happily like a tiny submarine on the gentle swirling waves while Riku and Sora watch in amazement through the clear dome. Warm magical lighting, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). Inside a cozy, rounded peach-pink balloon-shaped chamber (stomach) filled with a warm golden-cream bubbly swirling soup pool with cheerful glowing bubbles. The Pico-Bot floats happily like a tiny submarine on the gentle swirling waves while Riku and Sora watch in amazement through the clear dome. Warm magical lighting, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene04.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene04.mp3"
     },
     {
       "id": "scene05",
-      "page_number": 12,
-      "spread_label": "p.12–13 シーン5",
+      "page_number": 11,
+      "spread_label": "p.11–12 シーン5",
       "title_ja": "くねくね ながーい めいろ",
       "title_en": "The Twisty Maze",
       "text_ja": "わあ、くねくね ながーい トンネル！\nここは 『しょうちょう』。ふわふわの かべが、\nキラキラの えいようを ぎゅっと キャッチ！",
-      "text_en": "What a long, twisty tunnel!",
+      "text_en": "Whoa, what a long, twisty tunnel!\nThis is the small intestine. Its fluffy walls\ncatch all the sparkling nutrients!",
       "words": [
         {
           "en": "tunnel",
           "ja": "トンネル",
-          "kana": "トンネル"
+          "kana": "トンネル",
+          "audio": "audio/vol01/words/tunnel.mp3"
         },
         {
           "en": "nutrients",
           "ja": "えいよう",
-          "kana": "ニュートリエンツ"
+          "kana": "ニュートリエンツ",
+          "audio": "audio/vol01/words/nutrients.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene05.mp3",
-      "audio_en": "audio/vol01/en/scene05.mp3",
-      "audio_script_ja": "つぎは くねくね まがった ながーい めいろ、『しょうちょう』だよ。おとなの しょうちょうは、なんと バス ぐらいの ながさも あるんだって！ ふわふわの じゅうたんみたいな かべが、トロトロの スープから からだを げんきにする キラキラの『えいよう』を たくさん すいとって いるよ。",
-      "audio_script_en": "Whoa! What a long, twisty tunnel! This is the small intestine. Its soft, fluffy walls act like tiny sponges, catching sparkling golden nutrients from the food soup!",
       "illustration_file": "assets/illustrations/scene05.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A magical winding soft-peach and cream tunnel (small intestine) lined with cute fluffy velvety finger-like plush cushions (villi). Glowing sunny-yellow (#F4C542) and mint-teal (#48B2A0) sparkling nutrient stars float gently from the golden stream into the soft walls. The Pico-Bot glides through the cozy glowing maze with its yellow headlight shining ahead. No text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A magical winding soft-peach and cream tunnel (small intestine) lined with cute fluffy velvety finger-like plush cushions (villi). Glowing sunny-yellow (#F4C542) and mint-teal (#48B2A0) sparkling nutrient stars float gently from the golden stream into the soft walls. The Pico-Bot glides through the cozy glowing maze with its yellow headlight shining ahead. No text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene05.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene05.mp3"
     },
     {
       "id": "scene06",
-      "page_number": 14,
-      "spread_label": "p.14–15 シーン6",
+      "page_number": 13,
+      "spread_label": "p.13–14 シーン6",
       "title_ja": "キラキラ えいよう タクシー",
       "title_en": "The Sparkling Nutrient Express",
       "text_ja": "あかい かわを ビューンと いくのは『ち』の タクシー！\nキラキラの えいようを、てにも あしにも、\nあたまにも とどけて くれるよ！",
-      "text_en": "Go, sparkling energy, go!",
+      "text_en": "Zooming down the red river are blood taxis!\nThey carry sparkling energy to your hands,\nyour legs, and even your brain!",
       "words": [
         {
           "en": "energy",
           "ja": "げんき・エネルギー",
-          "kana": "エナジー"
+          "kana": "エナジー",
+          "audio": "audio/vol01/words/energy.mp3"
         },
         {
           "en": "blood",
           "ja": "ち（けつえき）",
-          "kana": "ブラッド"
+          "kana": "ブラッド",
+          "audio": "audio/vol01/words/blood.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene06.mp3",
-      "audio_en": "audio/vol01/en/scene06.mp3",
-      "audio_script_ja": "しょうちょうで つかまえた キラキラの えいようは、あかい かわの ボートにのって しゅっぱつ！ この あかい かわが『ち』だよ。ちの タクシーは、はしる ための あしの ちから、かんがえる ための あたまの ちからを、からだじゅうの すみずみまで とどけて くれるんだね。",
-      "audio_script_en": "Look! Cute little red boats in the bloodstream carry the sparkling nutrients like tiny taxis! Go, sparkling energy, go! They deliver power to your arms, your legs, and your brain!",
       "illustration_file": "assets/illustrations/scene06.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A bright, whimsical warm-coral-red river stream (bloodstream) where adorable round red blood-cell boats gently carry glowing sunny-yellow energy stars (#F4C542) along glowing branching paths. The Pico-Bot cruises happily beside the red boats while Riku points enthusiastically and Sora cheers inside the glass dome. Friendly, colorful, zero realism/gore, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A bright, whimsical warm-coral-red river stream (bloodstream) where adorable round red blood-cell boats gently carry glowing sunny-yellow energy stars (#F4C542) along glowing branching paths. The Pico-Bot cruises happily beside the red boats while Riku points enthusiastically and Sora cheers inside the glass dome. Friendly, colorful, zero realism/gore, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene06.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene06.mp3"
     },
     {
       "id": "scene07",
-      "page_number": 16,
-      "spread_label": "p.16–17 シーン7",
+      "page_number": 15,
+      "spread_label": "p.15–16 シーン7",
       "title_ja": "どっくん ハートの エンジン",
       "title_en": "The Thumping Heart Engine",
       "text_ja": "どっくん、どっくん！ おおきな おとが きこえるよ。\n『しんぞう』の げんきな ポンプが、\nからだじゅうに げんきを おくって いるんだね！",
-      "text_en": "Thump, thump goes the heart!",
+      "text_en": "Thump, thump! We hear a big, steady beat!\nYour strong heart works like a busy pump,\nsending energy all around your body!",
       "words": [
         {
           "en": "heart",
           "ja": "しんぞう",
-          "kana": "ハート"
+          "kana": "ハート",
+          "audio": "audio/vol01/words/heart.mp3"
         },
         {
           "en": "strong",
           "ja": "つよい・げんき",
-          "kana": "ストロング"
+          "kana": "ストロング",
+          "audio": "audio/vol01/words/strong.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene07.mp3",
-      "audio_en": "audio/vol01/en/scene07.mp3",
-      "audio_script_ja": "どっくん、どっくん！ むねに てを あてて みてごらん。おなじ おとが きこえるかな？ ここは『しんぞう』。ねている あいだも ずっと やすまずに、えいようたっぷりの ちを からだじゅうに おくりだす、すごーい エンジンなんだよ！",
-      "audio_script_en": "Put your hand on your chest! Can you feel it? Thump, thump goes the heart! Even while you sleep, your strong heart pumps energy all around your body!",
       "illustration_file": "assets/illustrations/scene07.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A gentle, stylized cute warm-pink heart-shaped glowing engine room radiating soft golden musical rhythm waves and sparkles. The Pico-Bot floats warmly nearby as Riku and Sora press their hands to their chests smiling in wonder. Cozy storybook fantasy tone, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A gentle, stylized cute warm-pink heart-shaped glowing engine room radiating soft golden musical rhythm waves and sparkles. The Pico-Bot floats warmly nearby as Riku and Sora press their hands to their chests smiling in wonder. Cozy storybook fantasy tone, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene07.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene07.mp3"
     },
     {
       "id": "scene08",
-      "page_number": 18,
-      "spread_label": "p.18–19 シーン8",
+      "page_number": 17,
+      "spread_label": "p.17–18 シーン8",
       "title_ja": "みずを すいとる わっかの みち",
       "title_en": "The Water-Catching Ring",
       "text_ja": "えいようを わたした のこりは、ふとい トンネルへ。\nここは 『だいちょう』。だいじな みずを ぎゅっと すいとって、\nうんちの もとを つくるよ！",
-      "text_en": "Catch the water in the belly!",
+      "text_en": "After sharing nutrients, the rest enters a wide tunnel.\nThis is the large intestine! It saves precious water\nand gets healthy poop ready to go!",
       "words": [
         {
           "en": "water",
           "ja": "みず",
-          "kana": "ウォーター"
+          "kana": "ウォーター",
+          "audio": "audio/vol01/words/water.mp3"
         },
         {
-          "en": "belly",
-          "ja": "おなか",
-          "kana": "ベリー"
+          "en": "wide",
+          "ja": "ふとい・ひろい",
+          "kana": "ワイド",
+          "audio": "audio/vol01/words/wide.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene08.mp3",
-      "audio_en": "audio/vol01/en/scene08.mp3",
-      "audio_script_ja": "キラキラの えいようを からだに わたした あとの のこりは、ふとい わっかの トンネル『だいちょう』へ すすむよ。だいちょうでは、からだに だいじな おみずを ぎゅっぎゅっと すいとって たいせつに ためておくんだって。すると、のこった ものが やわらかい うんちの かたちに まとまって いくよ。",
-      "audio_script_en": "Now the leftover bits enter a wide tunnel called the large intestine. Catch the water in the belly! Sparkling blue drops of water are saved for your body, while the rest gets ready to leave!",
       "illustration_file": "assets/illustrations/scene08.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A wide, cozy warm-cream and soft-apricot arched tunnel (large intestine) where sparkling sky-blue water droplets (#4A90D9, #A8D8F0) lift gently upward into glowing pipes like magical raindrops. The Pico-Bot glides peacefully alongside while Sora points happily at the shimmering blue water drops. Clean, bright, charming, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A wide, cozy warm-cream and soft-apricot arched tunnel (large intestine) where sparkling sky-blue water droplets (#4A90D9, #A8D8F0) lift gently upward into glowing pipes like magical raindrops. The Pico-Bot glides peacefully alongside while Sora points happily at the shimmering blue water drops. Clean, bright, charming, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene08.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene08.mp3"
     },
     {
       "id": "scene09",
-      "page_number": 20,
-      "spread_label": "p.20–21 シーン9",
+      "page_number": 19,
+      "spread_label": "p.19–20 シーン9",
       "title_ja": "おなかから バイバイ！",
       "title_en": "Bye-Bye from the Tummy!",
       "text_ja": "からだに いらない ものは、げんきな うんちに なって バイバイ！\n「おなか スッキリ！ げんきの しるしだね！」\nそろそろ でぐちへ むかおう！",
-      "text_en": "Bye-bye! My tummy feels great!",
+      "text_en": "Everything your body doesn't need says bye-bye as healthy poop!\n\"My tummy feels so clean! That's a sign of good health!\"\nTime to head back out!",
       "words": [
         {
           "en": "tummy",
           "ja": "おなか",
-          "kana": "タミー"
+          "kana": "タミー",
+          "audio": "audio/vol01/words/tummy.mp3"
         },
         {
           "en": "healthy",
           "ja": "げんき・けんこう",
-          "kana": "ヘルシー"
+          "kana": "ヘルシー",
+          "audio": "audio/vol01/words/healthy.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene09.mp3",
-      "audio_en": "audio/vol01/en/scene09.mp3",
-      "audio_script_ja": "からだに いらなく なった ものは、げんきな うんちに なって トイレへ バイバイ！ まいにち スッキリ うんちが でるのは、ごはんを よく たべて、おなかが げんきに はたらいた しるしなんだよ。ありがとう、おにぎりさん！ さあ、ピコボットも もとの せかいへ もどろう！",
-      "audio_script_en": "Everything your body doesn't need says bye-bye as healthy poop! Bye-bye! My tummy feels great! A happy tummy means your body worked hard and stayed super healthy!",
       "illustration_file": "assets/illustrations/scene09.png",
-      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A cheerful, super cute storybook scene near a bright sunny glowing exit door with soft sparkles and pastel flowers/stars symbolizing freshness; a tiny adorable smiling cartoon poop character wearing a little leaf waves goodbye politely while the Pico-Bot rises gently upward in a beam of sunny light with Riku and Sora waving back happily. Tasteful, wholesome Japanese children's book humor, no text."
+      "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A cheerful, super cute storybook scene near a bright sunny glowing exit door with soft sparkles and pastel flowers/stars symbolizing freshness; a tiny adorable smiling cartoon poop character wearing a little leaf waves goodbye politely while the Pico-Bot rises gently upward in a beam of sunny light with Riku and Sora waving back happily. Tasteful, wholesome Japanese children's book humor, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene09.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene09.mp3"
     },
     {
       "id": "scene10",
-      "page_number": 22,
-      "spread_label": "p.22–23 シーン10",
+      "page_number": 21,
+      "spread_label": "p.21–22 シーン10",
       "title_ja": "もとの おおきさに！ げんき いっぱい！",
       "title_en": "Full of Energy!",
       "text_ja": "ポンッ！ もとの おおきさに もどったよ！\n「よく かんで たべると、からだの なかが よろこぶね！」\nげんき いっぱい、こうえんへ ダッシュ！",
-      "text_en": "Eat well and play happy!",
+      "text_en": "Pop! We are back to our normal big size!\n\"When we chew and eat well, our whole body is happy!\"\nFull of energy—let's dash to the park!",
       "words": [
         {
           "en": "eat",
           "ja": "たべる",
-          "kana": "イート"
+          "kana": "イート",
+          "audio": "audio/vol01/words/eat.mp3"
         },
         {
           "en": "happy",
           "ja": "うれしい・ハッピー",
-          "kana": "ハッピー"
+          "kana": "ハッピー",
+          "audio": "audio/vol01/words/happy.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/scene10.mp3",
-      "audio_en": "audio/vol01/en/scene10.mp3",
-      "audio_script_ja": "ポンッ！ リクと ソラは、もとの 5さいの おおきさに もどりました。「おにぎりが キラキラの えいように なって、ぼくたちを げんきにして くれるんだね！」と リク。「きょうから もっと よく かんで たべようね！」と ソラ。おなか げんき、えがお まんてん！ つぎは どこを たんけんしようかな？",
-      "audio_script_en": "Pop! Riku and Sora are back to their big size! Now they know how every yummy bite turns into sparkling energy! Eat well and play happy! Where should we explore next?",
       "illustration_file": "assets/illustrations/scene10.png",
-      "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png), full-body standing/running together outside in a bright sunny green park with wildflowers, blue sky, fluffy white clouds, and the tiny toy-sized Pico-Bot sitting safely in Sora's hands or hovering happily nearby. Riku and Sora are jumping and laughing full of energy with sparkling golden aura stars around them. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines), joyful ending spread, no text."
+      "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png), full-body standing/running together outside in a bright sunny green park with wildflowers, blue sky, fluffy white clouds, and the tiny toy-sized Pico-Bot sitting safely in Sora's hands or hovering happily nearby. Riku and Sora are jumping and laughing full of energy with sparkling golden aura stars around them. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines), joyful ending spread, no text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene10.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/scene10.mp3"
     },
     {
       "id": "quiz",
-      "page_number": 24,
-      "spread_label": "p.24 おさらいクイズ",
+      "page_number": 23,
+      "spread_label": "p.23 おさらいクイズ",
       "title_ja": "たんけん おさらいクイズ！",
       "title_en": "Explorer Review Quiz!",
       "text_ja": "① おくちで ごはんを カミカミ するのは だれ？\n② ごはんを トロトロの スープに する ばしょは？\n③ どっくん どっくん えいようを おくる エンジンは？",
-      "text_en": "Great job, Tiny Explorer! Can you answer all three?",
+      "text_en": "1. What goes chomp, chomp to chew your food in your mouth?\n2. Where does food turn into warm, creamy soup?\n3. What is the thump-thump engine that sends energy everywhere?",
       "words": [
         {
-          "en": "great job",
-          "ja": "よくできたね！",
-          "kana": "グレート ジョブ"
+          "en": "mouth",
+          "ja": "おくち",
+          "kana": "マウス",
+          "audio": "audio/vol01/words/mouth.mp3"
         },
         {
-          "en": "next",
-          "ja": "つぎは",
-          "kana": "ネクスト"
+          "en": "engine",
+          "ja": "エンジン",
+          "kana": "エンジン",
+          "audio": "audio/vol01/words/engine.mp3"
         }
       ],
-      "audio_ja": "audio/vol01/ja/quiz.mp3",
-      "audio_en": "audio/vol01/en/quiz.mp3",
-      "audio_script_ja": "たんけん かんりょう、おめでとう！ おさらいクイズだよ。だい1もん！ おくちで ごはんを カミカミ するのは なあに？ ……せいかいは『は（teeth）』！ だい2もん！ ごはんを トロトロの スープに する ばしょは？ ……せいかいは『いぶくろ（stomach）』！ だい3もん！ どっくん どっくん えいようを おくる エンジンは？ ……せいかいは『しんぞう（heart）』！ ぜんもん せいかい できたかな？ つぎは ピコボットが せんすいかんに へんしんする『うみの いきものへん』で また あおうね！",
-      "audio_script_en": "Hooray! You finished the adventure! Let's play a quick quiz! Number one: What chews your food in your mouth? ... Your teeth! Number two: Where does food turn into warm soup? ... The stomach! Number three: What goes thump, thump to pump energy? ... Your heart! Great job, Tiny Explorer!",
       "illustration_file": "assets/illustrations/ending_badge.png",
-      "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png). Warm watercolor and colored-pencil Japanese picture book style (#4A3728 outlines) on a clean transparent or pure white background. Riku and Sora happily holding up a golden star explorer medal (#F4C542) together, celebrating with big smiles and confetti stars. No text."
+      "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png). Warm watercolor and colored-pencil Japanese picture book style (#4A3728 outlines) on a clean transparent or pure white background. Riku and Sora happily holding up a golden star explorer medal (#F4C542) together, celebrating with big smiles and confetti stars. No text.",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/quiz.mp3",
+      "audio_phrase_en": "audio/vol01/phrase_en/quiz.mp3"
     }
   ]
 }

@@ -10,7 +10,7 @@
   <main class="container">
     <nav class="topbar" aria-label="ナビゲーション">
       <a class="brand-pill" href="index.html">📚 もくじ</a>
-      <span id="pageBadge" class="page-badge">p.4–5</span>
+      <span id="pageBadge" class="page-badge">p.1 はじめに</span>
     </nav>
 
     <section class="card">
@@ -31,19 +31,6 @@
         </div>
       </div>
 
-      <div class="audio-buttons">
-        <button id="btnJa" type="button" class="play-btn ja">
-          <span class="play-icon">🔊</span>
-          <span class="play-main">にほんご</span>
-          <span class="play-sub">おはなし・せつめい</span>
-        </button>
-        <button id="btnEn" type="button" class="play-btn en">
-          <span class="play-icon">🔊</span>
-          <span class="play-main">English</span>
-          <span class="play-sub">えいごで きこう！</span>
-        </button>
-      </div>
-
       <div class="progress-wrap" aria-hidden="true">
         <div id="progressFill" class="progress-fill"></div>
       </div>
@@ -58,7 +45,26 @@
         </div>
       </div>
 
-      <div>
+      <!-- 紙面本文と完全一致するフレーズ再生カード -->
+      <div id="phrasesSection" class="phrases-section" hidden>
+        <div id="phraseJaWrap" class="phrase-block" hidden>
+          <h2 class="section-label">💬 にほんごフレーズ</h2>
+          <button id="btnPhraseJa" type="button" class="phrase-card ja">
+            <span id="phraseJaText" class="phrase-text"></span>
+            <span class="phrase-action">🔊 きく</span>
+          </button>
+        </div>
+
+        <div id="phraseEnWrap" class="phrase-block" hidden>
+          <h2 class="section-label">💬 えいごフレーズ</h2>
+          <button id="btnPhraseEn" type="button" class="phrase-card en">
+            <span id="phraseEnText" class="phrase-text"></span>
+            <span class="phrase-action">🔊 きく</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="words-section">
         <h2 class="section-label">⭐ このページの えいたんご（タップで はつおん）</h2>
         <div id="wordsGrid" class="words-grid"></div>
       </div>
@@ -68,15 +74,19 @@
       <details class="script-box">
         <summary>📖 おはなしの もじを みる（おうちのかた向け）</summary>
         <div class="script-block">
-          <span class="script-tag ja">えほん ほんぶん</span>
-          <p id="bookTextJa" style="white-space: pre-line; margin: 4px 0 8px;"></p>
-          <p id="bookTextEn" style="font-weight: 700; color: #308f7f; margin: 0 0 12px;"></p>
+          <div id="bookTextSection" hidden>
+            <div class="script-row-head">
+              <span class="script-tag ja">えほん ほんぶん（にほんご）</span>
+              <button id="btnInlinePhraseJa" type="button" class="mini-play-btn ja">🔊 きく</button>
+            </div>
+            <p id="bookTextJa" style="white-space: pre-line; margin: 4px 0 12px;"></p>
 
-          <span class="script-tag ja">にほんご おんせい台本</span>
-          <p id="scriptJa" style="margin: 4px 0 12px;"></p>
-
-          <span class="script-tag en">English Audio Script</span>
-          <p id="scriptEn" style="margin: 4px 0 0;"></p>
+            <div class="script-row-head">
+              <span class="script-tag en">えほん ほんぶん（English）</span>
+              <button id="btnInlinePhraseEn" type="button" class="mini-play-btn en">🔊 きく</button>
+            </div>
+            <p id="bookTextEn" style="white-space: pre-line; font-weight: 700; color: #308f7f; margin: 4px 0 0;"></p>
+          </div>
         </div>
       </details>
     </section>
@@ -87,7 +97,7 @@
     </nav>
 
     <p class="footer-note">
-      ちいさな たんけんたい リクとソラ おんせいミニプレイヤー（案B：1ページ1QR）
+      ちいさな たんけんたい リクとソラ おんせいミニプレイヤー
     </p>
   </main>
 

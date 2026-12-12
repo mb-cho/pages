@@ -151,6 +151,22 @@ body {
   background: var(--sora-teal);
 }
 
+.more-listen-head {
+  margin-bottom: 10px;
+}
+
+.more-listen-head .section-label {
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.more-listen-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
 /* Big dual language buttons */
 .audio-buttons {
   display: grid;
@@ -297,6 +313,93 @@ body {
   transition: width 0.2s linear;
 }
 
+/* Phrase cards (にほんごフレーズ / えいごフレーズ) */
+.phrases-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.phrase-block .section-label {
+  margin-bottom: 6px;
+}
+
+.phrase-card {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.phrase-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.phrase-card.ja {
+  background: #fff5ec;
+  border-left: 7px solid var(--riku-orange);
+}
+
+.phrase-card.en {
+  background: #eefaf7;
+  border-left: 7px solid var(--sora-teal);
+}
+
+.phrase-card.is-playing {
+  outline: 3px solid var(--sunny-yellow);
+  outline-offset: 2px;
+}
+
+.phrase-text {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.phrase-card.en .phrase-text {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--sora-teal-dark);
+}
+
+.phrase-action {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.phrase-card.ja .phrase-action {
+  background: var(--riku-orange);
+}
+
+.phrase-card.en .phrase-action {
+  background: var(--sora-teal);
+}
+
+.words-section {
+  margin-top: 4px;
+}
+
 /* Word cards */
 .section-label {
   font-size: 0.92rem;
@@ -330,6 +433,11 @@ body {
 .word-card:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--ink);
+}
+
+.word-card.is-playing {
+  outline: 3px solid var(--riku-orange);
+  outline-offset: 2px;
 }
 
 .word-en {
@@ -380,18 +488,40 @@ details.script-box summary::-webkit-details-marker {
   font-size: 0.9rem;
 }
 
+.script-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .script-tag {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
   color: #fff;
-  margin-bottom: 4px;
 }
 
 .script-tag.ja { background: var(--riku-orange); }
 .script-tag.en { background: var(--sora-teal); }
+
+.mini-play-btn {
+  appearance: none;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-family: inherit;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.mini-play-btn.ja { background: var(--riku-orange); }
+.mini-play-btn.en { background: var(--sora-teal); }
 
 /* Pager */
 .pager {

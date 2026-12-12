@@ -1,15 +1,22 @@
 (function () {
   const DEFAULT_BOOK = "vol01";
   let currentAudio = null;
-  let activeLang = null;
+  let activeTrackKey = null;
   let playbackRate = 0.9; // 4-6歳児向けに少しゆっくりをデフォルト
 
   function getParams() {
     const p = new URLSearchParams(window.location.search);
     return {
       book: p.get("b") || p.get("book") || DEFAULT_BOOK,
-      scene: p.get("s") || p.get("scene") || p.get("page") || "scene01",
+      scene: p.get("s") || p.get("scene") || p.get("page") || "intro",
     };
+  }
+
+  function slugifyWord(word) {
+    return String(word)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
   }
 
   async function loadBook(bookId) {
@@ -35,20 +42,6 @@
     return { page: book.pages[idx], index: idx };
   }
 
-  function stopAllAudio() {
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio.currentTime = 0;
-      currentAudio = null;
-    }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    activeLang = null;
-    updatePlayingUI(null);
-    setProgress(0);
-  }
-
   function setProgress(pct) {
     const bar = document.getElementById("progressFill");
     if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
@@ -60,21 +53,41 @@
     el.innerHTML = `<span class="status-dot ${isFallback ? "fallback" : ""}"></span>${text}`;
   }
 
-  function updatePlayingUI(lang) {
-    const btnJa = document.getElementById("btnJa");
-    const btnEn = document.getElementById("btnEn");
-    if (!btnJa || !btnEn) return;
+  function updatePlayingUI(trackKey) {
+    const btnPhraseJa = document.getElementById("btnPhraseJa");
+    const btnPhraseEn = document.getElementById("btnPhraseEn");
 
-    btnJa.classList.toggle("is-playing", lang === "ja");
-    btnEn.classList.toggle("is-playing", lang === "en");
+    if (btnPhraseJa) {
+      const on = trackKey === "phrase_ja";
+      btnPhraseJa.classList.toggle("is-playing", on);
+      btnPhraseJa.querySelector(".phrase-action").textContent = on ? "⏹ とめる" : "🔊 きく";
+    }
+    if (btnPhraseEn) {
+      const on = trackKey === "phrase_en";
+      btnPhraseEn.classList.toggle("is-playing", on);
+      btnPhraseEn.querySelector(".phrase-action").textContent = on ? "⏹ Stop" : "🔊 きく";
+    }
 
-    btnJa.querySelector(".play-icon").textContent = lang === "ja" ? "⏹" : "🔊";
-    btnJa.querySelector(".play-main").textContent = lang === "ja" ? "とめる" : "にほんご";
-    btnEn.querySelector(".play-icon").textContent = lang === "en" ? "⏹" : "🔊";
-    btnEn.querySelector(".play-main").textContent = lang === "en" ? "Stop" : "English";
+    document.querySelectorAll(".word-card").forEach((card) => {
+      card.classList.toggle("is-playing", card.dataset.trackKey === trackKey);
+    });
   }
 
-  function speakFallback(text, langCode, uiLang, onDone) {
+  function stopAllAudio() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    activeTrackKey = null;
+    updatePlayingUI(null);
+    setProgress(0);
+  }
+
+  function speakFallback(text, langCode, trackKey, label, onDone) {
     if (!("speechSynthesis" in window)) {
       setStatus("このブラウザは音声再生に未対応です", true);
       onDone();
@@ -93,18 +106,18 @@
     if (preferred) utter.voice = preferred;
 
     let progressTimer = null;
-    let fakePct = 8;
+    let fakePct = 10;
     utter.onstart = () => {
       setProgress(fakePct);
       progressTimer = setInterval(() => {
-        fakePct = Math.min(92, fakePct + 4);
+        fakePct = Math.min(92, fakePct + 6);
         setProgress(fakePct);
-      }, 450);
+      }, 350);
     };
     utter.onend = () => {
       clearInterval(progressTimer);
       setProgress(100);
-      setTimeout(() => setProgress(0), 400);
+      setTimeout(() => setProgress(0), 350);
       onDone();
     };
     utter.onerror = () => {
@@ -112,33 +125,46 @@
       onDone();
     };
 
-    if (uiLang) {
-      setStatus("おためし自動よみあげ（MP3未配置時）", true);
-    }
+    setStatus(`${label}（おためし自動よみあげ）`, true);
     window.speechSynthesis.speak(utter);
   }
 
-  function playLanguage(page, lang) {
-    if (activeLang === lang) {
+  /**
+   * 共通トラック再生（MP3があれば優先再生、無ければブラウザ音声へ自動フォールバック）
+   */
+  function playTrack({ trackKey, mp3Path, fallbackText, langCode, label }) {
+    if (activeTrackKey === trackKey) {
       stopAllAudio();
       setStatus("ボタンをおして きいてみよう", false);
       return;
     }
 
     stopAllAudio();
-    activeLang = lang;
-    updatePlayingUI(lang);
+    activeTrackKey = trackKey;
+    updatePlayingUI(trackKey);
 
-    const mp3Path = lang === "ja" ? page.audio_ja : page.audio_en;
-    const scriptText = lang === "ja" ? page.audio_script_ja : page.audio_script_en;
-    const langCode = lang === "ja" ? "ja-JP" : "en-US";
+    const runFallback = () => {
+      if (activeTrackKey !== trackKey) return;
+      speakFallback(fallbackText, langCode, trackKey, label, () => {
+        if (activeTrackKey === trackKey) {
+          activeTrackKey = null;
+          updatePlayingUI(null);
+          setStatus("もういちど きくときは ボタンをおしてね", true);
+        }
+      });
+    };
+
+    if (!mp3Path) {
+      runFallback();
+      return;
+    }
 
     const audio = new Audio(mp3Path);
     audio.playbackRate = playbackRate;
     currentAudio = audio;
 
     audio.addEventListener("playing", () => {
-      setStatus(lang === "ja" ? "にほんご さいせいちゅう♪" : "Playing English♪", false);
+      setStatus(`${label} さいせいちゅう♪`, false);
     });
 
     audio.addEventListener("timeupdate", () => {
@@ -148,47 +174,27 @@
     });
 
     audio.addEventListener("ended", () => {
-      stopAllAudio();
-      setStatus("もういちど きくときは ボタンをおしてね", false);
+      if (currentAudio === audio) {
+        stopAllAudio();
+        setStatus("もういちど きくときは ボタンをおしてね", false);
+      }
     });
 
     audio.addEventListener("error", () => {
       if (currentAudio !== audio) return;
-      // MP3がまだ配置されていない試作時は自動でブラウザ音声合成にフォールバック
       currentAudio = null;
-      speakFallback(scriptText, langCode, lang, () => {
-        if (activeLang === lang) {
-          activeLang = null;
-          updatePlayingUI(null);
-          setStatus("もういちど きくときは ボタンをおしてね", true);
-        }
-      });
+      runFallback();
     });
 
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {
-        // 自動フォールバック（errorイベントが発火しない環境向け）
         if (currentAudio === audio) {
           currentAudio = null;
-          speakFallback(scriptText, langCode, lang, () => {
-            if (activeLang === lang) {
-              activeLang = null;
-              updatePlayingUI(null);
-              setStatus("もういちど きくときは ボタンをおしてね", true);
-            }
-          });
+          runFallback();
         }
       });
     }
-  }
-
-  function speakWord(word) {
-    stopAllAudio();
-    setStatus(`えいたんご「${word}」`, true);
-    speakFallback(word, "en-US", null, () => {
-      setStatus("ボタンをおして きいてみよう", false);
-    });
   }
 
   async function initPlayer() {
@@ -203,28 +209,81 @@
       document.getElementById("sceneTitleJa").textContent = page.title_ja;
       document.getElementById("sceneTitleEn").textContent = page.title_en;
 
-      document.getElementById("scriptJa").textContent = page.audio_script_ja;
-      document.getElementById("scriptEn").textContent = page.audio_script_en;
-      document.getElementById("bookTextJa").textContent = page.text_ja;
-      document.getElementById("bookTextEn").textContent = page.text_en;
+      const hasJaPhrase = Boolean(page.text_ja && page.text_ja.trim());
+      const hasEnPhrase = Boolean(page.text_en && page.text_en.trim());
+      const phraseJaPath = page.audio_phrase_ja || `audio/${bookId}/phrase_ja/${page.id}.mp3`;
+      const phraseEnPath = page.audio_phrase_en || `audio/${bookId}/phrase_en/${page.id}.mp3`;
 
+      const phrasesSection = document.getElementById("phrasesSection");
+      const phraseJaWrap = document.getElementById("phraseJaWrap");
+      const phraseEnWrap = document.getElementById("phraseEnWrap");
+      const bookTextSection = document.getElementById("bookTextSection");
+
+      if (hasJaPhrase || hasEnPhrase) {
+        phrasesSection.hidden = false;
+        bookTextSection.hidden = false;
+      }
+      if (hasJaPhrase) {
+        phraseJaWrap.hidden = false;
+        document.getElementById("phraseJaText").textContent = page.text_ja;
+        document.getElementById("bookTextJa").textContent = page.text_ja;
+      }
+      if (hasEnPhrase) {
+        phraseEnWrap.hidden = false;
+        document.getElementById("phraseEnText").textContent = page.text_en;
+        document.getElementById("bookTextEn").textContent = page.text_en;
+      }
+
+      const playPhraseJa = () =>
+        playTrack({
+          trackKey: "phrase_ja",
+          mp3Path: phraseJaPath,
+          fallbackText: page.text_ja,
+          langCode: "ja-JP",
+          label: "にほんごフレーズ",
+        });
+
+      const playPhraseEn = () =>
+        playTrack({
+          trackKey: "phrase_en",
+          mp3Path: phraseEnPath,
+          fallbackText: page.text_en,
+          langCode: "en-US",
+          label: "えいごフレーズ",
+        });
+
+      document.getElementById("btnPhraseJa").addEventListener("click", playPhraseJa);
+      document.getElementById("btnPhraseEn").addEventListener("click", playPhraseEn);
+      document.getElementById("btnInlinePhraseJa").addEventListener("click", playPhraseJa);
+      document.getElementById("btnInlinePhraseEn").addEventListener("click", playPhraseEn);
+
+      // 単語カード（MP3優先 → ブラウザ英語音声フォールバック）
       const wordsEl = document.getElementById("wordsGrid");
       wordsEl.innerHTML = "";
       (page.words || []).forEach((w) => {
+        const slug = slugifyWord(w.en);
+        const wordTrackKey = `word_${slug}`;
+        const wordMp3 = w.audio || `audio/${bookId}/words/${slug}.mp3`;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "word-card";
+        btn.dataset.trackKey = wordTrackKey;
         btn.innerHTML = `
           <span class="word-en">🔊 ${w.en}</span>
           <span class="word-kana">${w.kana}</span>
           <span class="word-ja">${w.ja}</span>
         `;
-        btn.addEventListener("click", () => speakWord(w.en));
+        btn.addEventListener("click", () =>
+          playTrack({
+            trackKey: wordTrackKey,
+            mp3Path: wordMp3,
+            fallbackText: w.en,
+            langCode: "en-US",
+            label: `えいたんご「${w.en}」`,
+          })
+        );
         wordsEl.appendChild(btn);
       });
-
-      document.getElementById("btnJa").addEventListener("click", () => playLanguage(page, "ja"));
-      document.getElementById("btnEn").addEventListener("click", () => playLanguage(page, "en"));
 
       document.querySelectorAll(".speed-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
