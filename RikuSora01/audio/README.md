@@ -10,7 +10,7 @@
 
 | # | プレイヤー上のボタン | 保存パス・命名規則 | 役割（対応フィールド） | 本数 |
 | --- | --- | --- | --- | --- |
-| 1 | **💬 にほんごフレーズ** | `audio/{book_id}/phrase_ja/{page_id}.mp3` | 絵本紙面の日本語本文（`text_ja`） | 12本 |
+| 1 | **💬 にほんごフレーズ** | `audio/{book_id}/phrase_ja/{page_id}.wav` | 絵本紙面の日本語本文（`text_ja`・VOICEVOX出力WAVそのまま可） | 12本 |
 | 2 | **💬 えいごフレーズ** | `audio/{book_id}/phrase_en/{page_id}.mp3` | 絵本紙面の英語本文（`text_en`） | 12本 |
 | 3 | **⭐ このページの えいたんご** | `audio/{book_id}/words/{word_slug}.mp3` | キー英単語の単体発音（`words[].en`） | 24本 |
 
@@ -24,10 +24,10 @@
 
 ## 2. 第1巻（`vol01`）の全ファイル一覧
 
-### ① 💬 にほんごフレーズ (`audio/vol01/phrase_ja/`) — 12ファイル
-* `intro.mp3`（p.1 はじめに）
-* `scene01.mp3` 〜 `scene10.mp3`（p.3–22 シーン1〜10）
-* `quiz.mp3`（p.23 おさらいクイズ）
+### ① 💬 にほんごフレーズ (`audio/vol01/phrase_ja/`) — 12ファイル（WAV）
+* `intro.wav`（p.1 はじめに）
+* `scene01.wav` 〜 `scene10.wav`（p.3–22 シーン1〜10）
+* `quiz.wav`（p.23 おさらいクイズ）
 
 ### ② 💬 えいごフレーズ (`audio/vol01/phrase_en/`) — 12ファイル
 * `intro.mp3`（p.1 はじめに）

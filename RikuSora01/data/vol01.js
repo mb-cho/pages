@@ -1,6 +1,7 @@
 window.RIKU_SORA_BOOKS = window.RIKU_SORA_BOOKS || {};
 window.RIKU_SORA_BOOKS["vol01"] = {
   "book_id": "vol01",
+  "author_ja": "あおきこはる",
   "series_title_ja": "ちいさな たんけんたい リクとソラ",
   "series_title_en": "Tiny Explorers: Riku & Sora",
   "volume_number": 1,
@@ -52,7 +53,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/map_body.png",
       "illustration_prompt": "Warm watercolor and colored-pencil Japanese picture book infographic map for ages 4-6 on a cream-white background (#FFF8EE), soft warm-brown ink outlines (#4A3728). A cute friendly child silhouette showing a gentle colorful adventure path from mouth -> throat slide -> bubbly stomach -> twisty small intestine -> heart -> large intestine, with tiny cheerful arrows and stars. Clean, joyful, non-scary, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/intro.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/intro.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/intro.mp3"
     },
     {
@@ -79,7 +80,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene01.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets (01_riku_sora_master.png, 04_picobot_sheet.png). Warm watercolor and colored-pencil Japanese children's picture book illustration with soft warm-brown outlines (#4A3728). Bright sunny kitchen table scene where the tiny shrunk Pico-Bot carrying excited Riku and Sora hovers magically next to a giant delicious Japanese rice ball (onigiri) with sparkling yellow shrink-magic stars (#F4C542). Cheerful morning light, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene01.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene01.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene01.mp3"
     },
     {
@@ -106,7 +107,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene02.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A whimsical, cute, non-scary pastel-pink interior of a mouth styled like a friendly cheerful factory: bright clean white shiny teeth gently chomping golden rice grains into tiny soft pieces, sparkling sky-blue water droplets (#A8D8F0) showering softly like mist. Riku and Sora peek happily out of the clear dome of the floating Pico-Bot, Sora looking through her magnifying glass. No text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene02.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene02.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene02.mp3"
     },
     {
@@ -133,7 +134,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene03.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A joyful, playful curving pastel-coral-pink tube slide (esophagus) sweeping diagonally downward with soft glowing highlights. The Pico-Bot slides excitedly down alongside soft golden rice-ball puffs; Riku throws his arms up smiling and Sora laughs inside the clear glass canopy. Dynamic sense of fun speed, cute and cozy, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene03.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene03.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene03.mp3"
     },
     {
@@ -160,7 +161,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene04.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). Inside a cozy, rounded peach-pink balloon-shaped chamber (stomach) filled with a warm golden-cream bubbly swirling soup pool with cheerful glowing bubbles. The Pico-Bot floats happily like a tiny submarine on the gentle swirling waves while Riku and Sora watch in amazement through the clear dome. Warm magical lighting, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene04.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene04.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene04.mp3"
     },
     {
@@ -187,7 +188,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene05.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A magical winding soft-peach and cream tunnel (small intestine) lined with cute fluffy velvety finger-like plush cushions (villi). Glowing sunny-yellow (#F4C542) and mint-teal (#48B2A0) sparkling nutrient stars float gently from the golden stream into the soft walls. The Pico-Bot glides through the cozy glowing maze with its yellow headlight shining ahead. No text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene05.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene05.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene05.mp3"
     },
     {
@@ -214,7 +215,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene06.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A bright, whimsical warm-coral-red river stream (bloodstream) where adorable round red blood-cell boats gently carry glowing sunny-yellow energy stars (#F4C542) along glowing branching paths. The Pico-Bot cruises happily beside the red boats while Riku points enthusiastically and Sora cheers inside the glass dome. Friendly, colorful, zero realism/gore, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene06.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene06.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene06.mp3"
     },
     {
@@ -241,7 +242,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene07.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A gentle, stylized cute warm-pink heart-shaped glowing engine room radiating soft golden musical rhythm waves and sparkles. The Pico-Bot floats warmly nearby as Riku and Sora press their hands to their chests smiling in wonder. Cozy storybook fantasy tone, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene07.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene07.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene07.mp3"
     },
     {
@@ -268,7 +269,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene08.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A wide, cozy warm-cream and soft-apricot arched tunnel (large intestine) where sparkling sky-blue water droplets (#4A90D9, #A8D8F0) lift gently upward into glowing pipes like magical raindrops. The Pico-Bot glides peacefully alongside while Sora points happily at the shimmering blue water drops. Clean, bright, charming, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene08.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene08.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene08.mp3"
     },
     {
@@ -295,7 +296,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene09.png",
       "illustration_prompt": "Using Riku, Sora, and the Pico-Bot from the reference sheets. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines). A cheerful, super cute storybook scene near a bright sunny glowing exit door with soft sparkles and pastel flowers/stars symbolizing freshness; a tiny adorable smiling cartoon poop character wearing a little leaf waves goodbye politely while the Pico-Bot rises gently upward in a beam of sunny light with Riku and Sora waving back happily. Tasteful, wholesome Japanese children's book humor, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene09.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene09.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene09.mp3"
     },
     {
@@ -322,7 +323,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/scene10.png",
       "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png), full-body standing/running together outside in a bright sunny green park with wildflowers, blue sky, fluffy white clouds, and the tiny toy-sized Pico-Bot sitting safely in Sora's hands or hovering happily nearby. Riku and Sora are jumping and laughing full of energy with sparkling golden aura stars around them. Warm watercolor and colored-pencil Japanese children's picture book style (#4A3728 outlines), joyful ending spread, no text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/scene10.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/scene10.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/scene10.mp3"
     },
     {
@@ -349,7 +350,7 @@ window.RIKU_SORA_BOOKS["vol01"] = {
       ],
       "illustration_file": "assets/illustrations/ending_badge.png",
       "illustration_prompt": "Using Riku and Sora from the reference sheet (01_riku_sora_master.png). Warm watercolor and colored-pencil Japanese picture book style (#4A3728 outlines) on a clean transparent or pure white background. Riku and Sora happily holding up a golden star explorer medal (#F4C542) together, celebrating with big smiles and confetti stars. No text.",
-      "audio_phrase_ja": "audio/vol01/phrase_ja/quiz.mp3",
+      "audio_phrase_ja": "audio/vol01/phrase_ja/quiz.wav",
       "audio_phrase_en": "audio/vol01/phrase_en/quiz.mp3"
     }
   ]

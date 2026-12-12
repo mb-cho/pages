@@ -214,7 +214,7 @@
 
       const hasJaPhrase = Boolean(page.text_ja && page.text_ja.trim());
       const hasEnPhrase = Boolean(page.text_en && page.text_en.trim());
-      const phraseJaPath = page.audio_phrase_ja || `audio/${bookId}/phrase_ja/${page.id}.mp3`;
+      const phraseJaPath = page.audio_phrase_ja || `audio/${bookId}/phrase_ja/${page.id}.wav`;
       const phraseEnPath = page.audio_phrase_en || `audio/${bookId}/phrase_en/${page.id}.mp3`;
 
       const phrasesSection = document.getElementById("phrasesSection");
