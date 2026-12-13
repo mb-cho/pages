@@ -1,7 +1,7 @@
 (function () {
   const DEFAULT_BOOK = "vol01";
   const RATE_NORMAL = 1.0;
-  const RATE_SLOW = 0.55;
+  const RATE_SLOW = 0.7;
   // 初回再生時の頭切れ（バッファ＆スピーカー/Bluetooth起動遅延）を防ぐ待機時間(ms)
   const START_DELAY_MS = 250;
 
@@ -191,7 +191,7 @@
       let fakePct = 10;
       utter.onstart = () => {
         setProgress(fakePct);
-        const step = rate < 0.7 ? 3.5 : 6;
+        const step = rate < 1.0 ? 4 : 6;
         progressTimer = setInterval(() => {
           fakePct = Math.min(92, fakePct + step);
           setProgress(fakePct);
@@ -224,7 +224,7 @@
    * 共通トラック再生:
    * - 事前バッファ済みファイルがあれば、無音ハードウェア起動 + START_DELAY_MS(250ms) 遅延後に先頭から再生
    * - ファイル未配置時はブラウザ音声へ即座にフォールバック
-   * rate: きく = 1.0 / ゆっくり = 0.55
+   * rate: きく = 1.0 / ゆっくり = 0.7
    */
   function playTrack({ trackKey, mp3Path, fallbackText, langCode, rate = RATE_NORMAL }) {
     if (activeTrackKey === trackKey) {
