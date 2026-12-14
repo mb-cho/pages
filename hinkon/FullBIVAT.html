@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：フル・ベーシックインカムを消費税のみで賄うと「なぜ税率30%超になるのか？」――財政算術と物価上昇（自己増殖）の罠</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #4338ca;
+      --primary-light: #6366f1;
+      --primary-dark: #312e81;
+      --navy: #1e3a8a;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #9f1239 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(244, 63, 94, 0.34);
+      color: #ffe4e6;
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.34);
+      color: #d1fae5;
+    }
+
+    h1 {
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 0.75rem;
+      padding: 1rem 1.05rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Cards & Callouts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-rose { border-top-color: var(--rose); }
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    .callout {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #a5b4fc;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--primary); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">財政算術・マクロ税制検証</span>
+        <span class="badge badge-emerald">フルBI vs 段階的部分型BI</span>
+      </div>
+      <h1>フル・ベーシックインカムを消費税のみで賄うと<br>「なぜ税率30%超になるのか？」</h1>
+      <p class="lead">日本の総人口1.23億人・消費税1%あたり税収約3.5兆円という公的データから導かれる揺るがない財政算術と、増税が生活費を押し上げて必要税率を爆発させる「物価上昇（自己増殖）の罠」――そして本書第5章が「段階的・部分型BI」を選ぶ数理的根拠を完全検証</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>試算の土台となる3つの公的データ（2025〜2026年基準）</h2>
+      </div>
+
+      <p>本書第5章（5.3.3 改革②）で述べた<strong>「生活費の全額を消費税のみで賄う極端なフルBIは税率30%超を要するため非現実的である」</strong>という評価は、思想や直感ではなく、以下の3つの基礎統計から直ちに導き出される厳密な財政算術に基づいています。</p>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">約 1.23億人</div>
+          <div class="stat-label">日本の総人口<br>（総務省 人口推計 2025〜2026年）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">103〜148兆円</div>
+          <div class="stat-label">フルBIの年間総給付額<br>（月7万円＝103兆／月10万円＝148兆）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">約 3.5兆円 / 1%</div>
+          <div class="stat-label">単一消費税1%あたりの税収<br>（2026年度予算・課税消費約350兆円）</div>
+        </div>
+      </div>
+
+      <p>2026年度一般会計当初予算において、国税分の消費税収（税率7.8%）は<strong>26兆6,880億円</strong>に達しています。地方消費税（2.2%）を合算し、軽減税率を廃止して単一税率とした場合の課税消費ベース $C_0$ は約<strong>350兆円</strong>（1%あたり約3.5兆円）です（※インフレ前の従来試算では1%＝2.7〜2.8兆円だったため、旧基準なら必要税率はさらに高くなります）。</p>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>シナリオ別・必要消費税率の単純試算（名目ベース）</h2>
+      </div>
+
+      <p>現行の消費税10%分（国・地方合算で約34〜35兆円）は、すでに年金・医療・介護・子育ての社会保障4経費に充当されています。そのため、フル・ベーシックインカム（フルBI）の純増財源を消費税の上乗せだけで調達すると、必要税率はどのケースでも<strong>32%〜52%超</strong>へ跳ね上がります。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>試算シナリオ</th>
+              <th>年間必要額<br>（消費税で賄う純増分）</th>
+              <th>追加で必要な<br>消費税率</th>
+              <th>現行10%と合わせた<br>合計消費税率</th>
+              <th>実質購買力維持<br>（物価スライド時）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 既存社会保障を維持 ＋ 月10万円</strong><br><span style="font-size:0.79rem; color:#64748b;">生活保護基準相当のフルBI（解体なし）</span></td>
+              <td><strong>約 148 兆円</strong></td>
+              <td>＋約 42.3 %</td>
+              <td><span class="pill-rose">約 52.3 %</span></td>
+              <td><span class="pill-rose">約 90.6 %（発散）</span></td>
+            </tr>
+            <tr>
+              <td><strong>② 既存社会保障を維持 ＋ 月7万円</strong><br><span style="font-size:0.79rem; color:#64748b;">最低ライン議論（都市部生活費には不足）</span></td>
+              <td><strong>約 103 兆円</strong></td>
+              <td>＋約 29.5 %</td>
+              <td><span class="pill-rose">約 39.4 %</span></td>
+              <td><span class="pill-rose">約 55.9 %（破綻）</span></td>
+            </tr>
+            <tr>
+              <td><strong>③ 既存制度を70兆円廃止 ＋ 月10万円</strong><br><span style="font-size:0.79rem; color:#64748b;">基礎年金・生活保護・児童手当等を大解体</span></td>
+              <td><strong>約 78 兆円</strong></td>
+              <td>＋約 22.3 %</td>
+              <td><span class="pill-amber">約 32.3 %</span></td>
+              <td><span class="pill-rose">約 41.5 %（高率）</span></td>
+            </tr>
+            <tr>
+              <td><strong>④ 第5章提言：段階的・部分型BI（月2万円）</strong><br><span style="font-size:0.79rem; color:#64748b;">既存維持＋複数財源（自社株買い課税等15兆円）</span></td>
+              <td><strong>約 14.5 兆円</strong><br><span style="font-size:0.76rem; color:#059669;">（総額29.5兆−他財源15兆）</span></td>
+              <td>＋約 4.1 %</td>
+              <td><span class="pill-green">約 14.1 %</span></td>
+              <td><span class="pill-green">約 14.7 %（現実圏）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>このように、「基礎年金や生活保護を70兆円分も解体する」という過激な前提を置いてもなお32%超、既存の医療・年金を守れば<strong>40%〜52%</strong>が名目ベースですら必要になります。つまり「税率30%超を要する」というのは、極めて控えめな下限表現なのです。</p>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>見落とされがちな「物価上昇（自己増殖）の罠」――発散方程式の導出</h2>
+      </div>
+
+      <p>さらに決定的な数理的障壁があります。名目ベースの単純割り算では「消費税率を30%や50%に引き上げても、生活費の名目額は変わらない」と暗黙に仮定してしまっています。しかし現実には、<strong>消費税率を $t$ に引き上げれば、生活必需品の税込み価格そのものが $(1 + t)$ 倍へ急騰</strong>します。</p>
+
+      <p>つまり、税抜き生活費 $B_0$ の実質購買力を本当に保障するには、給付額を $(1 + t) B_0$ へ物価スライドさせなければなりません。既存の消費税10%分（$t_0 C_0$）を維持したまま均衡させると、必要税率 $t$ は単純な一次関数ではなく、<strong>分母がゼロに近づくほど無限大へ発散する双曲線</strong>になります。</p>
+
+      <div class="math-block">
+        $$t \cdot C_0 = t_0 \cdot C_0 + (1 + t)\, B_{\text{net}} \implies t_{\text{real}} = \frac{t_0 C_0 + B_{\text{net}}}{C_0 - B_{\text{net}}}$$
+        <div class="math-caption">
+          $C_0$：税抜き課税消費ベース（約350兆円） ／ $t_0$：既存社会保障向けの基礎税率（0.10＝10%）<br>
+          $B_{\text{net}}$：消費税の上乗せで賄う実質（税抜き）BI純増額（総額 $B_0$ − 既存廃止分 − 他財源）<br>
+          <strong>発散のメカニズム：</strong> $B_{\text{net}}$ が課税ベース $C_0$ の3〜4割を超えた瞬間、分母 $(C_0 - B_{\text{net}})$ が急縮小して必要税率 $t_{\text{real}}$ が垂直に跳ね上がる。たとえば $C_0 = 350\text{兆円}$ で $B_{\text{net}} = 103\text{兆円}$（月7万円・既存維持）を実質保障するには $(35 + 103) / (350 - 103) = \mathbf{55.9\%}$、$B_{\text{net}} = 148\text{兆円}$（月10万円・既存維持）では $(35 + 148) / (350 - 148) = \mathbf{90.6\%}$ という破綻水準に達する。
+        </div>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">⚠️ 高税率が生む「消費の収縮」と「地下経済化（ラッファーの壁）」</div>
+        <p style="margin-bottom: 0;">上の数式は、税率を上げても実質消費量 $C_0$ が一切減らないという最も楽観的な仮定に立っています。現実には、消費税率が30%を超えれば消費行動の極端な萎縮や現金闇取引（地下経済化）が急増して課税ベース $C_0$ 自体が縮小するため、財政は数式上の理論値より遥かに早い段階で維持不能に陥ります。</p>
+      </div>
+    </section>
+
+    <!-- Section 04: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>インタラクティブ図解：BI給付額 vs 必要消費税率「発散カーブ」シミュレーター</h2>
+      </div>
+
+      <p>1人あたり月額BI給付額、既存社会保障の統合額、消費税以外の複数財源（自社株買い抑止課税・金融所得総合課税・AIデータ配当など）、および消費税1%あたり税収を動かすと、<strong>名目単純試算（青破線）と実質購買力維持・物価スライド反映（赤実線）の乖離が、月5〜7万円を超えたあたりからいかに爆発的に広がるか</strong>を視覚的に検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🧮 フルBI vs 部分型BI 必要消費税率＆物価スライド発散シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「極端フルBI（既存維持）」「70兆円解体フルBI」「第5章・部分型BI」を切り替えて比べてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('full10', this)">🚨 極端フルBI・月10万円（既存維持）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('full7', this)">⚠️ 最低ラインBI・月7万円（既存維持）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('cut70', this)">⚖️ 既存70兆円廃止＋月10万円フルBI</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('ch5Part', this)">✨ 第5章提言・部分型BI（月2万円＋複数財源）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 1人あたり月額BI給付額 $b$（全国民一律）</span>
+                <span class="control-val" id="bVal">10.0万円/月</span>
+              </div>
+              <input type="range" id="bInput" min="1.0" max="12.0" step="0.5" value="10.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 既存社会保障の廃止・統合による捻出額</span>
+                <span class="control-val" id="cutVal">0兆円（解体なし）</span>
+              </div>
+              <input type="range" id="cutInput" min="0" max="80" step="5" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 消費税以外の複数財源（自社株買い課税等）</span>
+                <span class="control-val" id="othVal">0兆円（消費税単独）</span>
+              </div>
+              <input type="range" id="othInput" min="0" max="35" step="1" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 消費税1%あたり税収（課税消費規模）</span>
+                <span class="control-val" id="baseVal">3.5兆円（2026年水準）</span>
+              </div>
+              <input type="range" id="baseInput" min="2.7" max="3.6" step="0.1" value="3.5">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">月額BI給付額（万円）と必要消費税率（%）の非線形カーブ</div>
+              <svg id="biVatSvg" class="svg-chart" viewBox="0 0 480 265" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#3b82f6;">╌ 青破線：名目単純試算</span>
+                <span style="color:#e11d48;">━ 赤実線：物価スライド（実質維持）</span>
+                <span style="color:#059669;">■ 緑帯：現実的税率圏（20%以下）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">消費税で賄う純増額<br><span style="font-weight:400; font-size:0.68rem;">（年間BI総額）</span></div>
+                <div class="metric-val text-navy" id="resNet">147.6兆円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">必要消費税率<br><span style="font-weight:400; font-size:0.68rem;">（名目単純試算）</span></div>
+                <div class="metric-val text-red" id="resNom">52.2%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">必要消費税率<br><span style="font-weight:400; font-size:0.68rem;">（実質購買力維持）</span></div>
+                <div class="metric-val text-red" id="resReal">90.2%</div>
+              </div>
+            </div>
+
+            <div class="status-box status-red" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>政策的帰結――なぜ「段階的・部分型BI ＋ 複数財源」こそが唯一の現実解か</h2>
+      </div>
+
+      <p>以上の数理検証から明らかな通り、ベーシックインカムをめぐる「すべてを消費税で賄って既存の年金や生活保護を全廃する」という極端な議論は、<strong>①30%〜50%超の非現実的な消費税率（物価スライド込みでさらに発散）</strong>か、あるいは<strong>②既存の医療・介護・障害者支援・年金という命綱を解体する新自由主義的福祉切り捨て</strong>のどちらかに行き着きます。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-emerald">
+          <h4>🌱 第1段階：生活必需品分の自動還付</h4>
+          <p>既存の医療・年金・生活保護を一切解体せず、軽減税率を廃止して単一消費税率の下で生活必需品相当分を自動還付する（必要財源10〜20兆円規模）。これだけで低所得層の逆進性は完全に反転します。</p>
+        </div>
+        <div class="info-card">
+          <h4>💎 第2段階：複数財源による部分型BIフロア</h4>
+          <p>消費税単独に頼らず、①自社株買いへの抑止課税、②金融所得（配当・譲渡益）の総合課税化、③巨大テックのAIデータ配当を組み合わせることで、現実的な税率圏（13〜15%前後）のまま月額2〜3万円規模の基礎所得フロアを段階実装できます。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🛡️ 事前分配＋ベーシック・サービスの両輪</h4>
+          <p>生活費のすべてを現金給付だけで賄おうとせず、住宅・高等教育・医療の公的保障（ベーシック・サービス）と労働協約拡張による賃上げ（事前分配）を組み合わせることで、財政の持続可能性と生活の安心を同時達成します。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">💡 結語：数字と数式から逃げない制度設計だけが社会を変えられる</div>
+        <p style="margin-bottom: 0;">「夢のフルBI」を無責任に叫ぶのではなく、1億2,300万人の人口と350兆円の課税ベースという冷徹な現実を直視した上で、<strong>逃げ場のない複数財源と2段階の還付メカニズムを精密に組み上げること</strong>――それこそが、ポピュリズムにも緊縮主義にも陥らない21世紀の公正経済への現実的な道筋なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>財務省：</strong>『令和8年度（2026年度）一般会計歳入歳出概算・予算の説明』『税制に関する資料（消費税収・1%あたり税収の推移）』
+          <span class="badge-no-link">国内財政一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">2026年度一般会計当初予算の国税消費税収（7.8%分＝約26.7兆円）および地方消費税合算の課税消費規模ベース。</span>
+        </li>
+        <li>
+          <strong>総務省統計局：</strong>『人口推計（2025〜2026年）』『家計調査年報』
+          <span class="badge-no-link">国内基幹統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本の総人口約1億2,300万人および単身・二人以上世帯の消費支出・生活必需品支出データ。</span>
+        </li>
+        <li>
+          <strong>厚生労働省・内閣府：</strong>『生活保護制度の生活扶助・住宅扶助基準』『社会保障給付費の推移（国立社会保障・人口問題研究所）』
+          <span class="badge-no-link">社会保障公的統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">単身者の最低生活費水準（月10〜13万円目安）および既存の年金・生活保護・児童手当等の給付規模。</span>
+        </li>
+        <li>
+          <strong>学習院大学・財務総合政策研究所ほか国内財政学研究：</strong>『ベーシックインカム導入の財源試算と税・社会保障再編に関する研究』
+          <span class="badge-no-link">学術・財政試算研究</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">月7万〜10万円給付時の100〜148兆円規模の所要財源、既存社会保障統合試算および消費税率換算の検証。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Full-BI vs Partial-BI VAT Divergence Simulator -->
+  <script>
+    const POP_OKU = 1.23; // 1.23億人 -> 1万円/月 = 12万円/年 × 1.23億人 = 14.76兆円/年
+
+    const presets = {
+      full10:  { b: 10.0, cut: 0,  oth: 0,  base: 3.5 },
+      full7:   { b: 7.0,  cut: 0,  oth: 0,  base: 3.5 },
+      cut70:   { b: 10.0, cut: 70, oth: 0,  base: 3.5 },
+      ch5Part: { b: 2.0,  cut: 0,  oth: 15, base: 3.5 }
+    };
+
+    const bInput    = document.getElementById('bInput');
+    const cutInput  = document.getElementById('cutInput');
+    const othInput  = document.getElementById('othInput');
+    const baseInput = document.getElementById('baseInput');
+
+    const bVal    = document.getElementById('bVal');
+    const cutVal  = document.getElementById('cutVal');
+    const othVal  = document.getElementById('othVal');
+    const baseVal = document.getElementById('baseVal');
+
+    const resNet    = document.getElementById('resNet');
+    const resNom    = document.getElementById('resNom');
+    const resReal   = document.getElementById('resReal');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('biVatSvg');
+
+    function calcRates(bMan, cutTril, othTril, revPer1Pct) {
+      const C0 = revPer1Pct * 100.0; // Tax base in trillion yen (e.g. 350)
+      // Units: bMan (万円/月) * 12 (月) * 1.23 (億人) = bMan * 14.76 (兆円)
+      const grossTril = bMan * 12.0 * POP_OKU;
+      const netTril = Math.max(0, grossTril - cutTril - othTril);
+      const t0 = 0.10; // existing 10% VAT allocated to current social security
+
+      // Nominal linear rate (%)
+      const tNom = (t0 + netTril / C0) * 100.0;
+
+      // Real inflation-indexed rate: t = (t0*C0 + B_net) / (C0 - B_net)
+      let tReal;
+      if (netTril >= C0 * 0.92) {
+        tReal = 999.0; // diverged
+      } else {
+        tReal = ((t0 * C0 + netTril) / (C0 - netTril)) * 100.0;
+      }
+      return { grossTril, netTril, tNom, tReal, C0 };
+    }
+
+    function updateSim() {
+      const bMan    = parseFloat(bInput.value);
+      const cutTril = parseInt(cutInput.value, 10);
+      const othTril = parseInt(othInput.value, 10);
+      const rev1    = parseFloat(baseInput.value);
+
+      bVal.textContent    = bMan.toFixed(1) + '万円/月';
+      cutVal.textContent  = cutTril === 0 ? '0兆円（解体なし）' : cutTril + '兆円廃止・統合';
+      othVal.textContent  = othTril === 0 ? '0兆円（消費税単独）' : othTril + '兆円（複数財源）';
+      baseVal.textContent = rev1.toFixed(1) + '兆円（消費' + Math.round(rev1 * 100) + '兆）';
+
+      const r = calcRates(bMan, cutTril, othTril, rev1);
+
+      resNet.textContent  = r.netTril.toFixed(1) + '兆円';
+      resNom.textContent  = r.tNom.toFixed(1) + '%';
+      resReal.textContent = r.tReal >= 150 ? '150%超(発散)' : r.tReal.toFixed(1) + '%';
+
+      resNom.className  = 'metric-val ' + (r.tNom <= 18 ? 'text-green' : r.tNom <= 28 ? 'text-amber' : 'text-red');
+      resReal.className = 'metric-val ' + (r.tReal <= 18 ? 'text-green' : r.tReal <= 28 ? 'text-amber' : 'text-red');
+
+      if (r.tReal > 30) {
+        statusBox.className = 'status-box status-red';
+        const realStr = r.tReal >= 150 ? '150%超（財政発散）' : (r.tReal.toFixed(1) + '%');
+        statusBox.innerHTML = '<strong>【非現実的・30%超の壁を突破（物価スライド発散リスク）】</strong> 全国民へ月 ' + bMan.toFixed(1) + '万円（総額 ' + r.grossTril.toFixed(1) + '兆円）を給付すると、消費税純増分は <strong>' + r.netTril.toFixed(1) + '兆円</strong> に達します。名目単純試算でも <strong>' + r.tNom.toFixed(1) + '%</strong>、増税による生活費上昇を補償する実質ベースでは <strong>' + realStr + '</strong> となり、消費崩壊と地下経済化を招きます。';
+      } else if (r.tReal > 18) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【欧州高VAT圏（18%〜30%）：慎重な財源分散が必要】</strong> 必要税率は名目 <strong>' + r.tNom.toFixed(1) + '%</strong>／実質 <strong>' + r.tReal.toFixed(1) + '%</strong> です。' + (cutTril >= 40 ? 'ただし既存社会保障を ' + cutTril + '兆円も廃止しており、高齢者や障害者・生活保護世帯のセーフティネット破壊という深刻な副作用が懸念されます。' : '消費税への過度な依存を抑えるため、自社株買い抑止課税や金融所得総合課税などの複数財源を組み合わせることが不可欠です。');
+      } else {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【現実的な実装ゾーン（既存社会保障維持 ＆ 税率18%以下）】</strong> 月 ' + bMan.toFixed(1) + '万円（総額 ' + r.grossTril.toFixed(1) + '兆円）の部分型BIフロアを、複数財源（' + othTril + '兆円）と組み合わせることで、必要消費税率は名目 <strong>' + r.tNom.toFixed(1) + '%</strong>／実質 <strong>' + r.tReal.toFixed(1) + '%</strong> に収まります。既存の医療・年金を壊さず、逆進性反転と生活底上げを両立できる現実解です。';
+      }
+
+      drawSvg(bMan, cutTril, othTril, rev1, r);
+    }
+
+    function drawSvg(bMan, cutTril, othTril, rev1, cur) {
+      const W = 480, H = 265;
+      const padL = 46, padR = 20, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xMin = 0, xMax = 12;
+      const yMin = 0, yMax = 100;
+
+      const xScale = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const yScale = y => padT + ((yMax - Math.min(yMax, Math.max(yMin, y))) / (yMax - yMin)) * plotH;
+
+      let html = '';
+
+      // Realistic green zone (0% to 20%) and Danger red zone (30% to 100%)
+      html += `<rect x="${padL}" y="${yScale(20).toFixed(1)}" width="${plotW}" height="${(yScale(0) - yScale(20)).toFixed(1)}" fill="#d1fae5" opacity="0.45" />`;
+      html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${(yScale(30) - padT).toFixed(1)}" fill="#ffe4e6" opacity="0.38" />`;
+
+      // Horizontal Grid & Y Labels
+      [0, 10, 20, 30, 50, 75, 100].forEach(val => {
+        const py = yScale(val);
+        const is30 = val === 30;
+        html += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="${is30 ? '#e11d48' : '#cbd5e1'}" stroke-width="${is30 ? '1.8' : '0.8'}" stroke-dasharray="${is30 ? '5,3' : '3,3'}" />`;
+        html += `<text x="${padL - 6}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="${is30 ? '800' : '600'}" fill="${is30 ? '#be123c' : '#475569'}">${val}%</text>`;
+      });
+      html += `<text x="${W - padR - 4}" y="${(yScale(30) - 5).toFixed(1)}" text-anchor="end" font-size="9" font-weight="800" fill="#be123c">▲ 非現実ライン（税率30%超）</text>`;
+
+      // Vertical Grid & X Labels
+      [0, 2, 4, 6, 8, 10, 12].forEach(x => {
+        const px = xScale(x);
+        html += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3" />`;
+        html += `<text x="${px.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${x}万</text>`;
+      });
+      html += `<text x="${padL + plotW / 2}" y="${H - 2}" text-anchor="middle" font-size="9" fill="#64748b">1人あたり月額BI給付額（万円／月）</text>`;
+
+      // Build curves from b=0 to 12 (step 0.25)
+      const nomPts = [];
+      const realPts = [];
+      for (let x = 0; x <= 12.001; x += 0.25) {
+        const res = calcRates(x, cutTril, othTril, rev1);
+        const px = xScale(x);
+        nomPts.push(`${px.toFixed(1)},${yScale(res.tNom).toFixed(1)}`);
+        if (res.tReal <= 105) {
+          realPts.push(`${px.toFixed(1)},${yScale(res.tReal).toFixed(1)}`);
+        } else if (realPts.length > 0 && realPts[realPts.length - 1].indexOf(`,${padT.toFixed(1)}`) === -1) {
+          realPts.push(`${px.toFixed(1)},${padT.toFixed(1)}`);
+        }
+      }
+
+      html += `<polyline points="${nomPts.join(' ')}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,4" />`;
+      if (realPts.length > 1) {
+        html += `<polyline points="${realPts.join(' ')}" fill="none" stroke="#e11d48" stroke-width="2.8" />`;
+      }
+
+      // Current selection vertical line & markers
+      const curX = xScale(bMan);
+      html += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${H - padB}" stroke="#312e81" stroke-width="1.5" stroke-dasharray="3,2" />`;
+
+      const nomY  = yScale(cur.tNom);
+      const realY = yScale(cur.tReal);
+
+      html += `<circle cx="${curX.toFixed(1)}" cy="${nomY.toFixed(1)}" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />`;
+      html += `<circle cx="${curX.toFixed(1)}" cy="${realY.toFixed(1)}" r="5.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.6" />`;
+
+      // Smart label anchor (keep inside plot)
+      const anchor = bMan > 8.5 ? 'end' : 'start';
+      const dx = bMan > 8.5 ? -8 : 8;
+      const realLbl = cur.tReal >= 100 ? '100%超(発散)' : ('実質 ' + cur.tReal.toFixed(1) + '%');
+      const nomLbl  = '名目 ' + cur.tNom.toFixed(1) + '%';
+
+      // Avoid overlap when nomY and realY are very close
+      const realTextY = Math.max(padT + 12, realY - (Math.abs(realY - nomY) < 16 ? 8 : 2));
+      const nomTextY  = Math.min(H - padB - 4, nomY + (Math.abs(realY - nomY) < 16 ? 12 : 4));
+
+      html += `<text x="${(curX + dx).toFixed(1)}" y="${realTextY.toFixed(1)}" text-anchor="${anchor}" font-size="10" font-weight="800" fill="#be123c">${realLbl}</text>`;
+      html += `<text x="${(curX + dx).toFixed(1)}" y="${nomTextY.toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="800" fill="#1d4ed8">${nomLbl}</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      bInput.value    = p.b;
+      cutInput.value  = p.cut;
+      othInput.value  = p.oth;
+      baseInput.value = p.base;
+      updateSim();
+    }
+
+    [bInput, cutInput, othInput, baseInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
