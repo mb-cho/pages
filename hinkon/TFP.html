@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：全要素生産性（TFP）向上の数理と成長会計――「ソロー残差」の正体と、技術革新の果実を賃上げ・自由時間へ繋ぐ分配ギア</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-light: #0ea5e9;
+      --primary-dark: #075985;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --cyan: #0891b2;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #7c3aed;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #075985 52%, #065f46 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(14, 165, 233, 0.35);
+      color: #e0f2fe;
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.34);
+      color: #d1fae5;
+    }
+
+    h1 {
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 0.75rem;
+      padding: 1rem 1.05rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin: 1.25rem 0;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+
+    .info-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--navy); }
+    .text-cyan { color: var(--cyan); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">成長会計・マクロ経済学</span>
+        <span class="badge badge-emerald">AI時代の生産性配当と時短</span>
+      </div>
+      <h1>全要素生産性（TFP）向上の数理と成長会計<br>――「ソロー残差」を賃上げと自由時間へ繋ぐ分配ギア</h1>
+      <p class="lead">人口減少社会で経済成長と実質賃金の持続的上昇を支える唯一のエンジン「全要素生産性（TFP）」――労働生産性との違い、内閣府の潜在成長率推計（約0.5%）、4つの向上要因、そしてAI・DXによるTFP向上を「株主総取り」ではなく「賃上げ＋週休3日等の時短」へ変換する制度設計を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>全要素生産性（TFP）とは何か？――「労働生産性」との決定的違い</h2>
+      </div>
+
+      <p><strong>全要素生産性（TFP：Total Factor Productivity）の向上</strong>とは、労働者数・労働時間や工場・機械（資本）といった<strong>投入量をただ増やすのではなく</strong>、技術革新・AI/IT・業務効率化・人材スキル・組織運営の刷新によって<strong>「同じ投入量から生み出す価値の効率」そのものを高めること</strong>を指します。</p>
+
+      <p>少子高齢化・人口減少が進む現代の日本では、労働力の「量」で経済成長を支えることが構造的に不可能になっています。だからこそ、潜在成長率と実質賃金を引き上げる究極の鍵としてTFP向上が重視されているのです。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>労働生産性（$Y / L$）</th>
+              <th>全要素生産性（TFP：$A$）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>定義</strong></td>
+              <td>労働投入1単位（1人または1時間）あたりの付加価値</td>
+              <td><strong>資本と労働の双方</strong>を合わせた投入に対する総合的な生産効率</td>
+            </tr>
+            <tr>
+              <td><strong>上昇のメカニズム</strong></td>
+              <td>機械・設備を増やす（資本装備率 $K/L$ 上昇）だけでも上がる</td>
+              <td>技術革新・AI/DX・業務プロセス改善・スキル向上・資源配分最適化で上昇</td>
+            </tr>
+            <tr>
+              <td><strong>長期成長の限界</strong></td>
+              <td>設備投入だけでは「資本の収穫逓減」によりいずれ成長が頭打ちになる</td>
+              <td><span class="pill-green">持続的成長の源泉</span>（投入量が増えない人口減少下でも成長可能）</td>
+            </tr>
+            <tr>
+              <td><strong>統計上の性質</strong></td>
+              <td>GDP ÷ 労働投入量で直接計算できる</td>
+              <td><span class="pill-amber">ソロー残差</span>（資本・労働では説明しきれない「残り」として推計）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>数理的解剖：成長会計（コブ＝ダグラス型生産関数）と「ソロー残差」</h2>
+      </div>
+
+      <p>内閣府の潜在成長率推計やRIETIのJIPデータベースなど、マクロ経済学の<strong>成長会計（Growth Accounting）</strong>では、国の総生産（GDP：$Y$）を技術水準・効率性（$A$＝TFP）、資本投入（$K$）、労働投入（$L$）の関数として定式化し、成長率を3つの寄与度へ分解します。</p>
+
+      <div class="math-block">
+        $$Y = A \cdot K^{\beta} \cdot L^{1 - \beta}$$
+        $$\frac{\Delta Y}{Y} = \underbrace{\frac{\Delta A}{A}}_{\text{TFP上昇率（ソロー残差）}} + \underbrace{\beta \frac{\Delta K}{K}}_{\text{資本投入の寄与度}} + \underbrace{(1 - \beta) \frac{\Delta L}{L}}_{\text{労働投入の寄与度}}$$
+        <div class="math-caption">
+          $Y$：実質GDP（付加価値） ／ $K$：資本ストック×稼働率 ／ $L$：就業者数×労働時間 ／ $\beta$：資本分配率（日本は近年約0.37、労働分配率 $1-\beta$ は約0.63）<br>
+          <strong>ソロー残差（Solow Residual）の注意点：</strong> TFP上昇率 $\Delta A/A$ は「実際の成長率から資本・労働の寄与を差し引いた残り」として計算されるため、純粋な科学技術力だけでなく、<strong>組織運営、制度設計、資源配分の効率、さらには景気・需給環境（需要不足による稼働率変動）</strong>もすべて含まれて動きます。
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">約 0.5%</div>
+          <div class="stat-label">近年の日本の潜在成長率<br>（内閣府推計：1980年代4%台から低迷）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">0.4%〜0.6%</div>
+          <div class="stat-label">直近の日本のTFP上昇率<br>（内閣府中長期試算・過去循環平均）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">人口減少制約</div>
+          <div class="stat-label">労働投入寄与がマイナス化へ向かう中<br>TFPが賃上げ・成長の生命線</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>TFP向上を生み出す「4つのドライバー」と、日本でTFPが低迷した構造的理由</h2>
+      </div>
+
+      <p>全要素生産性（TFP）は天から降ってくる奇跡ではなく、以下の4つの実体的投資と制度環境の積み上げによって決まります。</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🔬 1. 技術革新・R&amp;D・AI</h4>
+          <p>研究開発（R&amp;D）、生成AI・クラウド・ロボットの導入によって、製品・サービスの設計や提供プロセスそのものを高度化する。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>⚡ 2. 業務・組織の効率化</h4>
+          <p>アナログな手作業やムダな承認工程を削減し、意思決定の迅速化やマネジメント刷新、働き方改革によって時間あたり付加価値を高める。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🎓 3. 人材育成・スキル蓄積</h4>
+          <p>従業員の技能・専門ノウハウ・リスキリング（無形資産投資）を蓄積し、最新ツールを現場で使いこなせる人的資本の質を高める。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>🌐 4. 資源配分・制度インフラ</h4>
+          <p>成長分野や高生産性企業への円滑な資源移動、オープンなデジタル公共インフラ、公正な取引ルールや社会資本を整備する。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">⚠️ なぜ日本のTFPは「失われた30年」で停滞したのか？（第3・4章との接続）</div>
+        <p style="margin-bottom: 0;">日本のTFP低迷は技術者や現場の怠慢ではありません。第3・4章で検証した通り、<strong>①非正規雇用（36.5%）の拡大により企業がOJT・人材育成投資（無形資産）を放棄したこと</strong>、<strong>②労働協約の不在と下請け買いたたきにより「生産性を上げる苦労より、賃金を削って安売りする方が楽」という逆インセンティブが定着したこと</strong>、そして<strong>③実質賃金低迷による慢性的な国内需要不足が企業の国内設備・DX投資を萎縮させたこと</strong>――これら「分配の歪み」そのものが、日本のTFP向上エンジンを焼き付かせていたのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>本書第5章の急所――TFP向上の果実を「賃上げ」と「自由時間」へ接続する分配ギア</h2>
+      </div>
+
+      <p>本書第5章（5.3.4 改革③）で指摘した通り、仮に生成AIやDXによってTFP上昇率が $+2.0\%$ 以上へ急回復したとしても、<strong>制度的ギア（分配ルール）がなければ、その果実のほとんどはAIプラットフォーム企業と大株主へ吸い上げられ、労働分配率はさらに暴落します</strong>。</p>
+
+      <p>TFP向上の果実（生産性配当 $g_{\text{TFP}}$）は、社会全体の選択として次の3方向へ配分することができます。</p>
+
+      <div class="math-block">
+        $$g_{\text{TFP}} = \underbrace{\theta_w \cdot g_{\text{TFP}}}_{\text{① 実質賃金の上昇}} + \underbrace{\theta_h \cdot g_{\text{TFP}}}_{\text{② 自由時間の拡大（時短）}} + \underbrace{\theta_k \cdot g_{\text{TFP}}}_{\text{③ 再投資・資本還元}} \qquad (\theta_w + \theta_h + \theta_k = 1)$$
+        <div class="math-caption">
+          $\theta_w$：実質賃金引き上げ配分率 ／ $\theta_h$：賃金水準を維持したままの労働時間短縮（週休3日制・1日6〜7時間労働等）への配分率 ／ $\theta_k$：企業の次世代R&amp;D投資・株主還元配分率<br>
+          <strong>21世紀の分配設計：</strong> 労働者側への合計還元（$\theta_w + \theta_h$）を「賃上げ＋自由時間」の二本柱で制度化（労使シェアリング協定）することで、人口減少下でも「高賃金・短時間労働・高生産性」の好循環が実現する。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：成長会計（潜在成長率分解）＆ TFP配当「賃上げ・時短」シミュレーター</h2>
+      </div>
+
+      <p>TFP上昇率、資本投入の伸び、労働投入の伸び（人口減少によるマイナス含む）を動かして<strong>潜在成長率の成長会計分解</strong>を検証しつつ、生み出されたTFP向上の果実を<strong>「実質賃金上昇」「自由時間（労働時間短縮）」「資本・再投資」</strong>へどう配分するかによって、10年後の暮らし（実質賃金指数と週労働時間）がどう激変するかを体感できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>⚙️ 成長会計（ソロー残差）＆ 10年後の賃金・週労働時間シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「現在の日本（低TFP）」「AI株主総取り」「第5章提言・公正AI＆時短」を切り替えて比べてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('jpNow', this)">🇯🇵 現在の日本（TFP 0.5%・低空飛行）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('aiCap', this)">🚨 AI導入・株主総取り（TFP 2.2%・分配偏重）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('ch5Share', this)">🤝 第5章提言・公正AI＆時短（賃上げ＋週休3日へ）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('era80s', this)">📈 参考：1980年代（人口増＋高資本＋高TFP）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① TFP（全要素生産性）上昇率 $\Delta A/A$</span>
+                <span class="control-val" id="tfpVal">+0.5%</span>
+              </div>
+              <input type="range" id="tfpInput" min="-0.5" max="3.0" step="0.1" value="0.5">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 資本投入の伸び率 $\Delta K/K$（寄与 $\times 0.37$）</span>
+                <span class="control-val" id="capVal">+0.6%</span>
+              </div>
+              <input type="range" id="capInput" min="0.0" max="4.5" step="0.1" value="0.6">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 労働投入の伸び率 $\Delta L/L$（寄与 $\times 0.63$）</span>
+                <span class="control-val" id="labVal">▲0.3%</span>
+              </div>
+              <input type="range" id="labInput" min="-1.5" max="1.5" step="0.1" value="-0.3">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ TFP果実の「実質賃金上昇」配分率 $\theta_w$</span>
+                <span class="control-val" id="twVal">30%</span>
+              </div>
+              <input type="range" id="twInput" min="0" max="80" step="5" value="30">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ TFP果実の「自由時間（時短）」配分率 $\theta_h$</span>
+                <span class="control-val" id="thVal">10%</span>
+              </div>
+              <input type="range" id="thInput" min="0" max="50" step="5" value="10">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">成長会計の寄与度分解（左）＆ TFP果実配分と10年後の暮らし（右）</div>
+              <svg id="tfpSvg" class="svg-chart" viewBox="0 0 480 268" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#0284c7;">■ 青：TFP（ソロー残差）</span>
+                <span style="color:#7c3aed;">■ 紫：資本寄与</span>
+                <span style="color:#059669;">■ 緑：労働寄与／賃金還元</span>
+                <span style="color:#0891b2;">■ 水色：自由時間（時短）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">潜在成長率<br><span style="font-weight:400; font-size:0.68rem;">（年率・成長会計合計）</span></div>
+                <div class="metric-val text-amber" id="resGrowth">+0.53%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">10年後の実質賃金指数<br><span style="font-weight:400; font-size:0.68rem;">（現在＝100）</span></div>
+                <div class="metric-val text-amber" id="resWage10">101.5</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">10年後の週労働時間<br><span style="font-weight:400; font-size:0.68rem;">（現在 40.0時間/週）</span></div>
+                <div class="metric-val text-cyan" id="resHours10">39.8時間</div>
+              </div>
+            </div>
+
+            <div class="status-box status-warn" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――TFP向上と分配改革の好循環を生む3本柱</h2>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="info-card card-emerald">
+          <h4>🎓 1. 人的資本（無形資産）への大規模再投資</h4>
+          <p>非正規の正規化と公的リスキリング支援によって労働者のスキル蓄積（RIETI・JIPデータベースが重視する「労働の質」）を底上げし、現場からTFPを押し上げます。</p>
+        </div>
+        <div class="info-card">
+          <h4>🤖 2. 中小向けオープンAI基盤＆スモールDX</h4>
+          <p>雇用の7割を担う中小企業へ安全な公的オープンAI・業務自動化基盤を提供し、適正価格転嫁とセットで日本経済全体のTFP底上げを実現します。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>⏳ 3. 「賃上げ＋時短」の労使シェアリング協定</h4>
+          <p>AI・DXが生んだTFP向上の果実を株主配当だけに独占させず、実質賃金上昇（$\theta_w$）と賃金維持の時短・週休3日制（$\theta_h$）へ直結させるルールを定着させます。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">💡 結語：高い分配こそが高いTFPを生む「賃金主導の生産性革命」</div>
+        <p style="margin-bottom: 0;">「生産性（TFP）が上がれば自然に賃金が上がる」という受動的な神話は過去30年間で破綻しました。逆に、<strong>公正な賃金フロアと人的資本投資によって「安く使い捨てる経営」を封じ、生産性配当を賃上げと自由時間へ確実に還流させることこそが、人口減少日本のTFPを覚醒させる最大の原動力</strong>なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>内閣府：</strong>『中長期の経済財政に関する試算（2026年）』『日本経済レポート（潜在成長率およびTFP寄与度推計）』
+          <span class="badge-no-link">国内政府一次推計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">コブ＝ダグラス型生産関数に基づく日本の潜在成長率（約0.5%前後）およびTFP上昇率（0.4〜0.6%程度）の公式推計。</span>
+        </li>
+        <li>
+          <strong>独立行政法人 経済産業研究所（RIETI）・一橋大学：</strong>『JIP（Japan Industrial Productivity）データベース』
+          <span class="badge-no-link">産業別生産性統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本の産業別TFP、人的資本の質、IT・無形資産投資の成長寄与を精密に計測する国内標準データベース。</span>
+        </li>
+        <li>
+          <strong>総務省・文部科学省 科学技術・学術政策研究所（NISTEP）：</strong>『情報通信白書』『科学技術指標（全要素生産性・イノベーション分析）』
+          <span class="badge-no-link">公的白書・調査資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">ICT投資・R&amp;D・業務効率化が全要素生産性（TFP）に及ぼす波及メカニズムの解説と統計。</span>
+        </li>
+        <li>
+          <strong>Robert M. Solow (1957)：</strong>"Technical Change and the Aggregate Production Function", <em>The Review of Economics and Statistics</em>, Vol. 39(3), pp. 312–320
+          <span class="badge-no-link">成長会計・ソロー残差原典</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">経済成長から資本・労働投入の寄与を差し引いた残差（ソロー残差＝TFP）によって技術進歩の寄与を定量化したノーベル賞業績。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Growth Accounting & TFP Dividend Simulator -->
+  <script>
+    const BETA = 0.37; // Capital share (1 - BETA = 0.63 Labor share, aligned with 2025 Japan 63.0%)
+
+    const presets = {
+      jpNow:    { tfp: 0.5, cap: 0.6, lab: -0.3, tw: 30, th: 10 },
+      aiCap:    { tfp: 2.2, cap: 1.5, lab: -0.5, tw: 15, th: 0  },
+      ch5Share: { tfp: 2.2, cap: 2.0, lab: -0.5, tw: 45, th: 30 },
+      era80s:   { tfp: 1.5, cap: 4.5, lab:  1.3, tw: 55, th: 10 }
+    };
+
+    const tfpInput = document.getElementById('tfpInput');
+    const capInput = document.getElementById('capInput');
+    const labInput = document.getElementById('labInput');
+    const twInput  = document.getElementById('twInput');
+    const thInput  = document.getElementById('thInput');
+
+    const tfpVal = document.getElementById('tfpVal');
+    const capVal = document.getElementById('capVal');
+    const labVal = document.getElementById('labVal');
+    const twVal  = document.getElementById('twVal');
+    const thVal  = document.getElementById('thVal');
+
+    const resGrowth  = document.getElementById('resGrowth');
+    const resWage10  = document.getElementById('resWage10');
+    const resHours10 = document.getElementById('resHours10');
+    const statusBox  = document.getElementById('statusBox');
+    const svgEl      = document.getElementById('tfpSvg');
+
+    function updateSim(changedEl) {
+      const tfp = parseFloat(tfpInput.value);
+      const cap = parseFloat(capInput.value);
+      const lab = parseFloat(labInput.value);
+      let tw    = parseInt(twInput.value, 10);
+      let th    = parseInt(thInput.value, 10);
+
+      // Ensure tw + th <= 95 so capital/reinvestment gets at least 5%
+      if (tw + th > 95) {
+        if (changedEl === twInput) {
+          th = Math.max(0, 95 - tw);
+          thInput.value = th;
+        } else {
+          tw = Math.max(0, 95 - th);
+          twInput.value = tw;
+        }
+      }
+      const tk = 100 - tw - th;
+
+      tfpVal.textContent = (tfp >= 0 ? '+' : '▲') + Math.abs(tfp).toFixed(1) + '%';
+      capVal.textContent = '+' + cap.toFixed(1) + '%';
+      labVal.textContent = (lab >= 0 ? '+' : '▲') + Math.abs(lab).toFixed(1) + '%';
+      twVal.textContent  = tw + '%';
+      thVal.textContent  = th + '%（資本/投資 ' + tk + '%）';
+
+      // Growth Accounting contributions (% points)
+      const cTFP = tfp;
+      const cCap = BETA * cap;
+      const cLab = (1 - BETA) * lab;
+      const gTot = cTFP + cCap + cLab;
+
+      // 10-year projection of real wage index (base=100) and weekly working hours (base=40.0h)
+      // Positive TFP dividend distributes into real wage growth and leisure (hours reduction)
+      const posTFP = Math.max(0, tfp);
+      const negTFP = Math.min(0, tfp);
+      const annualWageGrowth = (posTFP * (tw / 100) + negTFP * 0.5) / 100;
+      const annualHoursCut   = (posTFP * (th / 100)) / 100;
+
+      const wage10  = 100 * Math.pow(1 + annualWageGrowth, 10);
+      const hours10 = Math.max(24.0, 40.0 * Math.pow(1 - annualHoursCut, 10));
+      const laborShareDir = (tw + th); // >= 63% preserves/lifts labor share
+
+      resGrowth.textContent  = (gTot >= 0 ? '+' : '▲') + Math.abs(gTot).toFixed(2) + '%';
+      resWage10.textContent  = wage10.toFixed(1);
+      resHours10.textContent = hours10.toFixed(1) + '時間';
+
+      resGrowth.className  = 'metric-val ' + (gTot >= 1.5 ? 'text-green' : gTot >= 0.4 ? 'text-amber' : 'text-red');
+      resWage10.className  = 'metric-val ' + (wage10 >= 109 ? 'text-green' : wage10 >= 102 ? 'text-amber' : 'text-red');
+      resHours10.className = 'metric-val ' + (hours10 <= 37.5 ? 'text-green' : 'text-cyan');
+
+      if (tfp >= 1.5 && laborShareDir >= 65) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【高TFP × 公正分配の好循環（賃上げ＋時短を同時達成）】</strong> 人口減少（労働寄与 ' + (cLab >= 0 ? '+' : '▲') + Math.abs(cLab).toFixed(2) + '%）を跳ね返して潜在成長率 <strong>+' + gTot.toFixed(2) + '%</strong> を実現。さらにTFP果実の <strong>' + laborShareDir + '%</strong> を賃上げ（' + tw + '%）と時短（' + th + '%）へ配分するため、10年後に実質賃金は <strong>' + wage10.toFixed(1) + '</strong>、週労働時間は <strong>' + hours10.toFixed(1) + '時間</strong> へ改善します。';
+      } else if (tfp >= 1.5 && laborShareDir < 40) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【AI・TFP向上の「株主総取り」シナリオ（成長なき生活改善）】</strong> 技術革新でTFPは +' + tfp.toFixed(1) + '%・潜在成長率は <strong>+' + gTot.toFixed(2) + '%</strong> へ躍進しますが、果実の <strong>' + tk + '%</strong> が資本・株主へ吸い上げられるため、10年後の実質賃金は <strong>' + wage10.toFixed(1) + '</strong>・労働時間は <strong>' + hours10.toFixed(1) + '時間</strong> にとどまり、労働分配率が急落します。';
+      } else if (gTot < 0.8) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【低TFP・低空飛行の日本型停滞】</strong> TFP上昇率が <strong>' + (tfp >= 0 ? '+' : '▲') + Math.abs(tfp).toFixed(1) + '%</strong> にとどまるため、人口減少のマイナス寄与を吸収しきれず潜在成長率は <strong>' + (gTot >= 0 ? '+' : '▲') + Math.abs(gTot).toFixed(2) + '%</strong> へ低迷。10年経っても実質賃金（' + wage10.toFixed(1) + '）も労働時間もほぼ改善しません。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【中程度の成長・分配バランス移行期】</strong> 潜在成長率は <strong>+' + gTot.toFixed(2) + '%</strong> を確保しています。TFP果実の賃上げ配分（' + tw + '%）と時短配分（' + th + '%）をさらに高める労使シェアリング協定を組み込むことで、生活の豊かさを実感できる成長へ転換できます。';
+      }
+
+      drawSvg(cTFP, cCap, cLab, gTot, tw, th, tk, wage10, hours10);
+    }
+
+    function drawSvg(cTFP, cCap, cLab, gTot, tw, th, tk, wage10, hours10) {
+      let html = '';
+
+      // LEFT PANEL: Growth Accounting Contribution Bars (x: 16..234)
+      const zeroY = 176;
+      const pxPerPct = 34; // 1% = 34px (range -1.5% .. +4.2%)
+      const yMap = v => Math.max(36, Math.min(232, zeroY - v * pxPerPct));
+
+      html += `<text x="124" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">潜在成長率の成長会計分解</text>`;
+
+      // Horizontal guides (-1, 0, 1, 2, 3, 4%)
+      [-1, 0, 1, 2, 3, 4].forEach(v => {
+        const py = yMap(v);
+        html += `<line x1="38" y1="${py.toFixed(1)}" x2="226" y2="${py.toFixed(1)}" stroke="${v === 0 ? '#0f172a' : '#e2e8f0'}" stroke-width="${v === 0 ? '1.6' : '0.8'}" ${v === 0 ? '' : 'stroke-dasharray="3,2"'} />`;
+        html += `<text x="34" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="${v === 0 ? '800' : '600'}" fill="#475569">${v > 0 ? '+' + v : v}%</text>`;
+      });
+
+      const items = [
+        { lbl: 'TFP',  val: cTFP, col: '#0284c7', x: 46 },
+        { lbl: '資本', val: cCap, col: '#7c3aed', x: 90 },
+        { lbl: '労働', val: cLab, col: cLab >= 0 ? '#059669' : '#e11d48', x: 134 },
+        { lbl: '合計', val: gTot, col: '#0f172a', x: 180 }
+      ];
+
+      items.forEach(it => {
+        const yVal = yMap(it.val);
+        const topY = Math.min(zeroY, yVal);
+        const h    = Math.max(2, Math.abs(zeroY - yVal));
+        const bw   = 32;
+        html += `<rect x="${it.x}" y="${topY.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${it.col}" />`;
+        const txtY = it.val >= 0 ? (topY - 5) : (topY + h + 11);
+        const valStr = (it.val >= 0 ? '+' : '▲') + Math.abs(it.val).toFixed(1);
+        html += `<text x="${it.x + bw / 2}" y="${txtY.toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${it.col}">${valStr}</text>`;
+        html += `<text x="${it.x + bw / 2}" y="248" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">${it.lbl}</text>`;
+      });
+
+      // Divider
+      html += `<line x1="242" y1="14" x2="242" y2="254" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />`;
+
+      // RIGHT PANEL: TFP Dividend Split Bar + 10-Year Living Outcomes
+      const rx = 258, rW = 204;
+      html += `<text x="360" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">TFP果実配分 ＆ 10年後の変化</text>`;
+
+      // Stacked horizontal bar for tw / th / tk (total 100%)
+      html += `<text x="${rx}" y="44" font-size="10" font-weight="700" fill="#334155">生産性配当の3方向シェア（合計100%）</text>`;
+      const wW = (tw / 100) * rW;
+      const hW = (th / 100) * rW;
+      const kW = rW - wW - hW;
+      const barY = 52, barH = 26;
+      const kCol = tk >= 60 ? '#e11d48' : '#2563eb';
+
+      html += `<rect x="${rx}" y="${barY}" width="${wW.toFixed(1)}" height="${barH}" fill="#059669" />`;
+      html += `<rect x="${(rx + wW).toFixed(1)}" y="${barY}" width="${hW.toFixed(1)}" height="${barH}" fill="#0891b2" />`;
+      html += `<rect x="${(rx + wW + hW).toFixed(1)}" y="${barY}" width="${kW.toFixed(1)}" height="${barH}" fill="${kCol}" />`;
+
+      if (wW > 30) html += `<text x="${(rx + wW / 2).toFixed(1)}" y="${barY + 16.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">賃${tw}%</text>`;
+      if (hW > 30) html += `<text x="${(rx + wW + hW / 2).toFixed(1)}" y="${barY + 16.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">時${th}%</text>`;
+      if (kW > 30) html += `<text x="${(rx + wW + hW + kW / 2).toFixed(1)}" y="${barY + 16.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">資${tk}%</text>`;
+
+      // 10-Year Real Wage Bar (base 100 -> up to 130)
+      html += `<text x="${rx}" y="106" font-size="10" font-weight="700" fill="#334155">10年後の実質賃金指数（現在＝100）</text>`;
+      html += `<rect x="${rx}" y="114" width="${rW}" height="22" rx="4" fill="#e2e8f0" />`;
+      const wgNorm = Math.max(0.08, Math.min(1, (wage10 - 90) / 40));
+      const wg100X = rx + ((100 - 90) / 40) * rW;
+      const wgCol  = wage10 >= 109 ? '#059669' : (wage10 >= 102 ? '#d97706' : '#e11d48');
+      html += `<rect x="${rx}" y="114" width="${(wgNorm * rW).toFixed(1)}" height="22" rx="4" fill="${wgCol}" />`;
+      html += `<line x1="${wg100X.toFixed(1)}" y1="111" x2="${wg100X.toFixed(1)}" y2="139" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,2" />`;
+      html += `<text x="${rx + rW}" y="149" text-anchor="end" font-size="10.5" font-weight="800" fill="${wgCol}">指数 ${wage10.toFixed(1)}（${wage10 >= 100 ? '+' : '▲'}${Math.abs(wage10 - 100).toFixed(1)}%）</text>`;
+
+      // 10-Year Weekly Working Hours Bar (28h..42h)
+      html += `<text x="${rx}" y="176" font-size="10" font-weight="700" fill="#334155">10年後の週労働時間（現在＝40.0時間）</text>`;
+      html += `<rect x="${rx}" y="184" width="${rW}" height="22" rx="4" fill="#e2e8f0" />`;
+      const hrNorm = Math.max(0.1, Math.min(1, (hours10 - 24) / 18));
+      const hr32X  = rx + ((32 - 24) / 18) * rW; // 32h = 週休3日目安
+      const hrCol  = hours10 <= 36.5 ? '#0891b2' : '#64748b';
+      html += `<rect x="${rx}" y="184" width="${(hrNorm * rW).toFixed(1)}" height="22" rx="4" fill="${hrCol}" />`;
+      html += `<line x1="${hr32X.toFixed(1)}" y1="181" x2="${hr32X.toFixed(1)}" y2="209" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2" />`;
+      html += `<text x="${hr32X.toFixed(1)}" y="220" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">週休3日(32h)</text>`;
+      html += `<text x="${rx + rW}" y="220" text-anchor="end" font-size="10.5" font-weight="800" fill="${hrCol}">${hours10.toFixed(1)}時間/週</text>`;
+
+      // Summary Pill
+      const good = cTFP >= 1.5 && (tw + th) >= 65;
+      const capGrab = cTFP >= 1.5 && (tw + th) < 40;
+      const pBg = good ? '#d1fae5' : (capGrab ? '#ffe4e6' : '#fef3c7');
+      const pBr = good ? '#10b981' : (capGrab ? '#e11d48' : '#f59e0b');
+      const pTx = good ? '#065f46' : (capGrab ? '#9f1239' : '#92400e');
+      const pMsg = good ? '✅ 高生産性 × 賃上げ・時短の好循環' : (capGrab ? '🚨 AI成果を株主総取り・分配悪化' : '🔍 TFP引き上げ＋分配ギアが必須');
+      html += `<rect x="${rx}" y="232" width="${rW}" height="26" rx="6" fill="${pBg}" stroke="${pBr}" stroke-width="1.3" />`;
+      html += `<text x="${rx + rW / 2}" y="249" text-anchor="middle" font-size="9.6" font-weight="800" fill="${pTx}">${pMsg}</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      tfpInput.value = p.tfp;
+      capInput.value = p.cap;
+      labInput.value = p.lab;
+      twInput.value  = p.tw;
+      thInput.value  = p.th;
+      updateSim(null);
+    }
+
+    [tfpInput, capInput, labInput, twInput, thInput].forEach(el => {
+      el.addEventListener('input', () => updateSim(el));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => updateSim(null));
+  </script>
+</body>
+</html>
