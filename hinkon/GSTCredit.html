@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：カナダのGSTクレジット等に学んだ「給付付き消費税還付」の全貌――逆進性の完全反転と段階的ベーシックインカムへの道</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #be123c;
+      --primary-light: #e11d48;
+      --primary-dark: #881337;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #7c3aed;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #fecdd3;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #881337 52%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.26) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(16, 185, 129, 0.34);
+      color: #d1fae5;
+    }
+
+    .badge-navy {
+      background: rgba(59, 130, 246, 0.34);
+      color: #dbeafe;
+    }
+
+    h1 {
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Stat Highlight Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 0.75rem;
+      padding: 1rem 1.05rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Flow Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.55rem;
+    }
+
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-step.step-navy { border-top-color: var(--navy); }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-amber { border-top-color: var(--accent); }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step.step-navy .step-num { background: var(--navy); }
+    .flow-step.step-emerald .step-num { background: var(--emerald); }
+    .flow-step.step-amber .step-num { background: var(--accent); }
+
+    .flow-step h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step p {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Grids & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-rose { border-top-color: var(--primary); }
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-navy {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: var(--accent);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-emerald .callout-title { color: #065f46; }
+    .callout-amber .callout-title { color: #92400e; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #fda4af;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #fda4af;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .btn-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.42rem;
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 560px) {
+      .btn-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      padding: 0.48rem 0.42rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      line-height: 1.3;
+    }
+
+    .opt-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--primary-light); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--navy); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">税制・社会保障一体改革</span>
+        <span class="badge badge-navy">逆進性反転と還付型BI</span>
+      </div>
+      <h1>カナダのGSTクレジット等に学んだ<br>「給付付き消費税還付」の全貌</h1>
+      <p class="lead">「取りっぱなしの消費税」は低所得者を直撃する逆進的悪税だが、生活必需品相当額を現金で自動還付すれば一転して「逃げ場のない累進課税」へ反転する――1991年導入・2026年CGEB拡充に至るカナダモデルの仕組み、日本の軽減税率との決定的な差、そして段階的ベーシックインカムへの昇華を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>カナダ「GST/HSTクレジット（2026年よりCGEBへ拡充）」の仕組み</h2>
+      </div>
+
+      <p><strong>給付付き消費税還付（給付付き税額控除）</strong>とは、所得に占める消費の割合が高い中低所得層ほど負担が重くなる「消費税の逆進性」を解消するため、生活必需品にかかる消費税相当額を国が現金で直接還付（給付）する制度です。</p>
+
+      <p>その世界的モデルが、カナダで1991年の連邦消費税（GST）導入と同時に創設された<strong>「GST/HSTクレジット」</strong>です。カナダでは2026年7月より物価高対策としてさらに拡充され、<strong>「カナダ食品・生活必需品給付金（CGEB：Canada Groceries and Essentials Benefit）」</strong>へと発展・改称されました（2026年6月には年額50%相当の一時上乗せ支給も実施）。</p>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">年4回・非課税</div>
+          <div class="stat-label">7月・10月・1月・4月に<br>現金で自動分割支給</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">最大 CAD 533 / 698</div>
+          <div class="stat-label">2025–26年度上限額（カナダドル）<br>（単身533・夫婦698・子+184）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">5% 逓減ルール</div>
+          <div class="stat-label">AFNI 45,521カナダドル超過分に対し<br>5%ずつ滑らかに減額（崖なし）</div>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">STEP 01</span>
+          <h4>年1回の確定申告（自動判定）</h4>
+          <p>原則19歳以上の居住者が所得税の確定申告（タックスリターン）を行うだけで、カナダ歳入庁（CRA）が世帯所得と子どもの人数から受給資格を自動判定。</p>
+        </div>
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 02</span>
+          <h4>所得ゼロ・非課税でも満額給付</h4>
+          <p>所得税を払っていない低所得・無職・年金世帯でも、申告さえすれば「控除しきれなかった分」ではなく<strong>満額の現金</strong>を受け取れる。</p>
+        </div>
+        <div class="flow-step step-navy">
+          <span class="step-num">STEP 03</span>
+          <h4>年4回の定時現金振込</h4>
+          <p>年間給付額が4分割され、四半期ごとに口座へ非課税で振り込まれる。ひとり親世帯の第1子は大人と同額（349カナダドル）に優遇算定される。</p>
+        </div>
+        <div class="flow-step step-amber">
+          <span class="step-num">STEP 04</span>
+          <h4>5%の滑らかな逓減（フェイズ・アウト）</h4>
+          <p>調整後世帯純所得（AFNI）が基準額（45,521カナダドル）を超えると超過額の5%ずつ徐々に減額。日本の「年収の壁」のような急激な崖を生まない。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>日本の「軽減税率・一律減税」との決定的な違い――モノに着目するか、ヒトに着目するか</h2>
+      </div>
+
+      <p>日本は消費税率引き上げにあたり、給付付き税額控除の導入を見送り、飲食料品を8%に据え置く「軽減税率」とインボイス制度を選択しました。しかし、<strong>「モノ（品目）」に着目する軽減税率</strong>と、<strong>「ヒト（世帯・所得）」に着目する給付付き消費税還付</strong>には、再分配効率と社会コストの面で天地ほどの差があります。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>給付付き消費税還付（カナダ型モデル）</th>
+              <th>軽減税率・一律の消費税減税（日本現行型）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>着目点・アプローチ</strong></td>
+              <td><span class="pill-green">ヒト（世帯・所得）</span>に着目して直接現金を給付</td>
+              <td><span class="pill-rose">モノ（品目）</span>に着目して特定品目の税率を低減</td>
+            </tr>
+            <tr>
+              <td><strong>高所得者への恩恵</strong></td>
+              <td>所得逓減（フェイズ・アウト）により<br><strong>高所得者への無駄な減税を遮断</strong>し中低所得へ集中</td>
+              <td>裕福な層ほど高級食材等への支出総額が大きいため<br><strong>金額ベースでは富裕層ほど減税額が大きい</strong></td>
+            </tr>
+            <tr>
+              <td><strong>財政コスト効率</strong></td>
+              <td>対象を絞るため税収減を抑えつつ、困窮層へ手厚く配分可能</td>
+              <td>消費全体への一律減税となり巨額の減収（代替財源の壁）</td>
+            </tr>
+            <tr>
+              <td><strong>事業者の事務負担</strong></td>
+              <td><span class="pill-green">極めて軽い</span>（単一税率ならレジ区分・煩雑なインボイス不要）</td>
+              <td><span class="pill-rose">極めて重い</span>（複数税率の区分経理・レジ改修・線引き紛争）</td>
+            </tr>
+            <tr>
+              <td><strong>家計への還元速度</strong></td>
+              <td>年4回（または毎月）の定期的現金支給（先行給付で補完可）</td>
+              <td>買い物のたびにその場で支払額が減る即効性</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>数理的解剖：なぜ「還付型消費課税」は消費税の逆進性を180度反転させるのか</h2>
+      </div>
+
+      <p>世帯年収 $Y$ の家計が消費額 $C(Y)$ を行うとき、低所得世帯ほど所得に占める消費の割合（平均消費性向 $C(Y)/Y$）が高いため、単純な消費税率 $t$ では実質負担率 $t \cdot C(Y)/Y$ が低所得ほど跳ね上がる（逆進性）。</p>
+
+      <p>ところが、生活必需品の標準消費額 $C_{\text{ess}}$ に相当する消費税額 $R_{\max} = t \cdot C_{\text{ess}}$ を現金還付する（または定額の基礎所得フロア $R_{\text{BI}}$ として還付する）と、実質消費税負担率 $\tau_{\text{eff}}(Y)$ は次の数式へと変貌します。</p>
+
+      <div class="math-block">
+        $$\tau_{\text{eff}}(Y) = \frac{t \cdot C(Y) - R(Y)}{Y}$$
+        $$R_{\text{Canada}}(Y) = \max\!\Bigl(0,\ R_{\max} - \phi \cdot \max(0,\ Y - Y_{\text{th}})\Bigr) \qquad / \qquad R_{\text{BI}}(Y) = R_{\max}$$
+        <div class="math-caption">
+          $t$：単一消費税率 ／ $C(Y)$：世帯の年間課税消費額 ／ $R(Y)$：年間現金還付額 ／ $\phi$：フェイズ・アウト逓減率（カナダは5%）<br>
+          <strong>逆進性の完全反転：</strong> 生活必需品消費額 $C_{\text{ess}}$ 以下の節約生活層では $t \cdot C(Y) &lt; R(Y)$ となり、<strong>$\tau_{\text{eff}}(Y) &lt; 0$（実質マイナス税率＝純給付）</strong>が生じる。一方、タックス・ヘイヴンへ逃避できない富裕層の国内高額消費（$C(Y) \gg C_{\text{ess}}$）からは、確実に純税収を徴収できる。
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">🚀 本書第5章（5.3.3）のオリジナル構想：段階的「還付型ベーシックインカム」への昇華</div>
+        <p style="margin-bottom: 0;">第1段階として「軽減税率廃止＋単一税率強化＋生活必需品分の給付付き自動還付」で逆進性を完全解消し、さらに第2段階として還付額を「全住民への定額給付（還付型ベーシックインカム）」へ発展させれば、<strong>①無制限の通貨増刷（インフレ懸念）に頼らない盤石な財源裏付け（消費課税＋自社株買い抑止課税＋金融所得総合課税）</strong>を持ちつつ、<strong>②煩雑な所得・資産調査や申請漏れを劇的に削減できる基礎所得フロア</strong>が現実の制度として成立します。</p>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>日本での導入に向けた実務的課題とクリアすべき3つの設計条件</h2>
+      </div>
+
+      <p>理論上の再分配効果が極めて高い給付付き消費税還付ですが、日本の税制・雇用慣行のもとで導入するには、政府税制調査会や経済学者から指摘されてきた以下の実務ハードルを真正面から乗り越える設計が必要です。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-rose">
+          <h4>🔍 1. 所得・資産の正確な把握</h4>
+          <p>給与所得者だけでなく自営業者や年金生活者、さらに「フロー所得は低いが莫大な金融資産を保有する層（低所得・高資産）」をどう扱うかが最大の論点。マイナンバーと金融・公金口座の厳正な紐付け、あるいは第2段階の「定額還付＋金融所得総合課税」による簡素化が鍵となります。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>📋 2. 年末調整文化と申請漏れ防止</h4>
+          <p>全員が確定申告するカナダと異なり、日本は会社の年末調整で完結する給与所得者が大半であり、非課税世帯ほど申請手続きからこぼれ落ちやすい。自治体・国税庁データ連携による<strong>プッシュ型の自動口座振込インフラ</strong>の構築が不可欠です。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>⏱️ 3. 増税前の「先行給付（プリベイト）」</h4>
+          <p>年数回の事後還付だけでは、単一税率強化の直後に低所得家計の資金繰りが詰まり、個人消費が冷え込む副作用がある。したがって、税率改定に先行して毎月自動振込を開始する<strong>「先行給付（プリベイト）」</strong>を必須条件に据えるべきです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：消費税「逆進性 → 累進性」反転シミュレーター</h2>
+      </div>
+
+      <p>標準消費税率 $t$、生活必需品分の年間還付基準額 $R_{\max}$、還付方式（軽減税率／カナダ型5%逓減／一律定額の還付型BI）、フェイズ・アウト開始年収、世帯構成を切り替えると、<strong>年収100万円〜1,500万円の実質消費税負担率カーブが「右下がりの逆進」から「右上がりの累進（低所得はマイナス税率）」へ劇的に反転する様子</strong>を体感できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>📊 軽減税率 vs カナダ型GST還付 vs 還付型BI 実質負担率シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「現行・日本（軽減税率）」と「第5章提言（還付型消費課税・段階的BI）」のカーブの傾きを比較してみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('japanNow', this)">🇯🇵 日本現行（軽減税率8/10%・還付なし）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('canada', this)">🇨🇦 カナダ型GST還付（5%逓減・単一10%）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('ch5Step1', this)">✨ 第5章・第1段階（単一15%＋必需品全額還付）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('ch5BI', this)">🚀 第5章・第2段階（単一15%＋全員定額BI）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 標準消費税率 $t$</span>
+                <span class="control-val" id="taxVal">10%</span>
+              </div>
+              <input type="range" id="taxInput" min="5" max="20" step="1" value="10">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 年間還付基準額 $R_{\max}$（単身ベース）</span>
+                <span class="control-val" id="rebVal">0万円（還付なし）</span>
+              </div>
+              <input type="range" id="rebInput" min="0" max="30" step="1" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 逆進性対策・還付方式</span>
+                <span class="control-val" id="modeVal">軽減税率のみ</span>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="opt-btn active" id="btnModeRed" onclick="setMode('reduced')">現行方式<br>（軽減税率）</button>
+                <button type="button" class="opt-btn" id="btnModeCan" onclick="setMode('canada')">🇨🇦 カナダ型<br>（5%逓減還付）</button>
+                <button type="button" class="opt-btn" id="btnModeBI" onclick="setMode('bi')">🚀 還付型BI<br>（全員一律定額）</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 逓減開始年収 $Y_{\text{th}}$（カナダ型のみ）</span>
+                <span class="control-val" id="thVal">450万円</span>
+              </div>
+              <input type="range" id="thInput" min="300" max="700" step="50" value="450">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 世帯構成（CRA世帯調整モデル）</span>
+                <span class="control-val" id="hhVal">単身世帯</span>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="opt-btn active" id="btnHhSingle" onclick="setHH('single')">単身世帯<br>（×1.00）</button>
+                <button type="button" class="opt-btn" id="btnHhCouple" onclick="setHH('couple')">夫婦世帯<br>（×1.31）</button>
+                <button type="button" class="opt-btn" id="btnHhParent" onclick="setHH('parent')">ひとり親＋子1<br>（×1.31優遇）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Chart & Metrics -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">世帯年収別「実質消費税負担率」カーブ（0%未満＝純給付ゾーン）</div>
+              <svg id="gstSvg" class="svg-chart" viewBox="0 0 480 265" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#94a3b8;">╌ 灰破線：現行軽減税率（逆進）</span>
+                <span style="color:#059669;">■ 緑：実質マイナス税率（純給付）</span>
+                <span style="color:#1e3a8a;">■ 紺/赤：実質純負担ゾーン</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">年収200万円（低所得）<br>実質負担率</div>
+                <div class="metric-val text-red" id="resLow">+7.7%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">年収500万円（中所得）<br>実質負担率</div>
+                <div class="metric-val text-amber" id="resMid">+6.2%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">年収1,200万円（高所得）<br>実質負担率</div>
+                <div class="metric-val text-navy" id="resHigh">+4.6%</div>
+              </div>
+            </div>
+
+            <div class="status-box status-red" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――「消費課税＝悪」の二元論を超えて</h2>
+      </div>
+
+      <p>単純な「消費税増税」は貧困層を苦しめる最悪の政策ですが、だからといって「一律の軽減税率や減税」に逃げてしまえば、富裕層へ巨額の減税恩恵をばらまきつつ、中小事業者にインボイス事務負担を押し付ける非効率が続きます。</p>
+
+      <div class="callout">
+        <div class="callout-title">💡 21世紀の税制設計が目指す「3つの同時達成」</div>
+        <p style="margin-bottom: 0;"><strong>① タックス・ヘイヴンへ逃げられない富裕層・インバウンドの高額消費から単一税率で確実に徴収する</strong>、<strong>② 生活必需品相当分をマイナンバー連携口座へ自動還付（→段階的BI化）して低所得層の逆進性を完全反転（実質マイナス税率）させる</strong>、<strong>③ 複数税率と煩雑な区分経理を廃止して事業者の事務負担を解放する</strong>――カナダのGSTクレジット（2026年CGEB拡充）が35年間実証してきたこの設計思想こそ、日本の社会保障と税の一体改革を切り拓く最強の突破口なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>カナダ歳入庁（CRA：Canada Revenue Agency）：</strong><em>GST/HST Credit Calculation Sheets (2025–2026 Benefit Year)</em> ／ <em>Canada Groceries and Essentials Benefit (CGEB, 2026)</em>
+          <span class="badge-no-link">カナダ政府一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">単身最大533カナダドル・夫婦698カナダドル・子184カナダドル、AFNI 45,521カナダドル超過分5%フェイズ・アウト、2026年7月CGEB拡充・改称の公式基準。</span>
+        </li>
+        <li>
+          <strong>政府税制調査会・財務省・内閣官房（国民会議資料）：</strong>『給付付き税額控除の検討経緯および主要国制度比較資料』
+          <span class="badge-no-link">国内政府公的資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">日本の軽減税率とカナダ型給付付き税額控除の比較、年末調整・所得資産把握等の実務課題整理。</span>
+        </li>
+        <li>
+          <strong>東京財団政策研究所（森信茂樹 ほか）：</strong>『給付付き税額控除とカナダのGSTクレジット』『消費税の逆進性対策としての還付制度』
+          <span class="badge-no-link">政策シンクタンク研究</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">カナダ型給付付き消費税還付の日本導入モデルと、軽減税率の非効率性（高所得者優遇）の実証分析。</span>
+        </li>
+        <li>
+          <strong>野村総合研究所（NRI）ほか：</strong>『物価高対策・消費税議論と給付付き税額控除の経済効果（2026年）』
+          <span class="badge-no-link">国内経済研究所分析</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">軽減税率・食料品減税と給付付き消費税還付の財政コスト・再分配効果の定量的比較。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Consumption Tax Regressivity-to-Progressivity Simulator -->
+  <script>
+    const presets = {
+      japanNow: { tax: 10, reb: 0,  mode: 'reduced', th: 450, hh: 'single' },
+      canada:   { tax: 10, reb: 10, mode: 'canada',  th: 450, hh: 'single' },
+      ch5Step1: { tax: 15, reb: 18, mode: 'canada',  th: 500, hh: 'single' },
+      ch5BI:    { tax: 15, reb: 24, mode: 'bi',      th: 500, hh: 'single' }
+    };
+
+    let currentMode = 'reduced';
+    let currentHH   = 'single';
+
+    const taxInput = document.getElementById('taxInput');
+    const rebInput = document.getElementById('rebInput');
+    const thInput  = document.getElementById('thInput');
+
+    const taxVal  = document.getElementById('taxVal');
+    const rebVal  = document.getElementById('rebVal');
+    const modeVal = document.getElementById('modeVal');
+    const thVal   = document.getElementById('thVal');
+    const hhVal   = document.getElementById('hhVal');
+
+    const btnModeRed = document.getElementById('btnModeRed');
+    const btnModeCan = document.getElementById('btnModeCan');
+    const btnModeBI  = document.getElementById('btnModeBI');
+
+    const btnHhSingle = document.getElementById('btnHhSingle');
+    const btnHhCouple = document.getElementById('btnHhCouple');
+    const btnHhParent = document.getElementById('btnHhParent');
+
+    const resLow    = document.getElementById('resLow');
+    const resMid    = document.getElementById('resMid');
+    const resHigh   = document.getElementById('resHigh');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('gstSvg');
+
+    function setMode(m) {
+      currentMode = m;
+      btnModeRed.classList.toggle('active', m === 'reduced');
+      btnModeCan.classList.toggle('active', m === 'canada');
+      btnModeBI.classList.toggle('active', m === 'bi');
+      if (m === 'reduced') rebInput.value = 0;
+      else if (parseInt(rebInput.value, 10) === 0) rebInput.value = 15;
+      updateSim();
+    }
+
+    function setHH(h) {
+      currentHH = h;
+      btnHhSingle.classList.toggle('active', h === 'single');
+      btnHhCouple.classList.toggle('active', h === 'couple');
+      btnHhParent.classList.toggle('active', h === 'parent');
+      updateSim();
+    }
+
+    // Realistic Average Propensity to Consume (taxable consumption share of gross income Y in 万円)
+    // Lower-income households spend a higher fraction of income on consumption (Engel / Family Income & Expenditure Survey shape)
+    function taxableConsumption(Y, hh) {
+      const hhFactor = hh === 'single' ? 1.0 : 1.08;
+      // APC declines smoothly from ~88% at Y=100 to ~46% at Y=1500
+      const apc = Math.min(0.95, (0.36 + 0.56 / Math.pow(Y / 100, 0.36)) * hhFactor);
+      return Y * apc;
+    }
+
+    // Current Japan Reduced Tax Rate baseline (10% standard, 8% on food ~28% of consumption at low Y, ~16% at high Y)
+    function baselineReducedRate(Y, hh) {
+      const C = taxableConsumption(Y, hh);
+      const foodShare = Math.max(0.14, 0.34 - (Y / 1500) * 0.18);
+      const effTaxRate = 0.08 * foodShare + 0.10 * (1 - foodShare);
+      return ((C * effTaxRate) / Y) * 100;
+    }
+
+    // Selected Policy Effective Burden Rate (%) at income Y (in 万円)
+    function policyBurdenRate(Y, taxPct, rebBase, mode, thY, hh) {
+      const C = taxableConsumption(Y, hh);
+      const hhRebMult = hh === 'single' ? 1.0 : 1.31; // CRA ratio 698/533 ≈ 1.31 (same for single parent + 1st child!)
+      const Rmax = rebBase * hhRebMult;
+
+      let grossTax;
+      if (mode === 'reduced') {
+        const foodShare = Math.max(0.14, 0.34 - (Y / 1500) * 0.18);
+        const lowRate = Math.max(0, (taxPct - 2) / 100);
+        grossTax = C * (lowRate * foodShare + (taxPct / 100) * (1 - foodShare));
+      } else {
+        grossTax = C * (taxPct / 100);
+      }
+
+      let rebate = 0;
+      if (mode === 'canada') {
+        // CRA 5% phase-out above threshold thY
+        const excess = Math.max(0, Y - thY);
+        rebate = Math.max(0, Rmax - 0.05 * excess);
+      } else if (mode === 'bi') {
+        rebate = Rmax;
+      }
+
+      return ((grossTax - rebate) / Y) * 100;
+    }
+
+    function updateSim() {
+      const taxPct  = parseInt(taxInput.value, 10);
+      const rebBase = parseInt(rebInput.value, 10);
+      const thY     = parseInt(thInput.value, 10);
+
+      taxVal.textContent = taxPct + '%';
+      rebVal.textContent = currentMode === 'reduced' ? '0万円（軽減税率のみ）' : rebBase + '万円/年';
+      modeVal.textContent = currentMode === 'reduced' ? '軽減税率（還付なし）' : (currentMode === 'canada' ? 'カナダ型（5%逓減）' : '還付型BI（全員定額）');
+      thVal.textContent  = currentMode === 'canada' ? thY + '万円超で逓減' : '適用なし';
+      hhVal.textContent  = currentHH === 'single' ? '単身世帯（×1.00）' : (currentHH === 'couple' ? '夫婦世帯（×1.31）' : 'ひとり親＋子1（×1.31）');
+
+      const rLow  = policyBurdenRate(200,  taxPct, rebBase, currentMode, thY, currentHH);
+      const rMid  = policyBurdenRate(500,  taxPct, rebBase, currentMode, thY, currentHH);
+      const rHigh = policyBurdenRate(1200, taxPct, rebBase, currentMode, thY, currentHH);
+
+      resLow.textContent  = (rLow >= 0 ? '+' : '▲') + Math.abs(rLow).toFixed(1) + '%';
+      resMid.textContent  = (rMid >= 0 ? '+' : '▲') + Math.abs(rMid).toFixed(1) + '%';
+      resHigh.textContent = (rHigh >= 0 ? '+' : '▲') + Math.abs(rHigh).toFixed(1) + '%';
+
+      resLow.className  = 'metric-val ' + (rLow <= 0.5 ? 'text-green' : rLow <= 4.0 ? 'text-amber' : 'text-red');
+      resMid.className  = 'metric-val ' + (rMid <= 5.5 ? 'text-green' : rMid <= 8.5 ? 'text-amber' : 'text-red');
+      resHigh.className = 'metric-val text-navy';
+
+      const isProgressive = rHigh > rLow + 0.5;
+      const lowNetYen = Math.round(-(rLow / 100) * 200); // positive = net cash gain in 万円
+
+      if (currentMode === 'reduced' || rebBase === 0) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【強い逆進性（低所得ほど重い負担）】</strong> 軽減税率があっても、年収200万円層の実質負担率は <strong>+' + rLow.toFixed(1) + '%</strong> と、年収1,200万円層（<strong>+' + rHigh.toFixed(1) + '%</strong>）より遥かに重い逆進構造のままです。しかも減税額自体は食費支出の大きい高所得層ほど大きくなります。';
+      } else if (isProgressive && rLow <= 0.5) {
+        statusBox.className = 'status-box status-green';
+        const gainStr = lowNetYen >= 0 ? ('実質マイナス税率＝年間約 ' + lowNetYen + '万円の純給付') : ('実質負担ほぼゼロ');
+        statusBox.innerHTML = '<strong>【逆進性の完全反転に成功！（累進的・還付型消費課税）】</strong> 年収200万円層の実質負担率は <strong>' + (rLow >= 0 ? '+' : '▲') + Math.abs(rLow).toFixed(1) + '%（' + gainStr + '）</strong> へと劇的に反転し、年収1,200万円層（<strong>+' + rHigh.toFixed(1) + '%</strong>）ほど負担率が高まる健全な累進カーブを描いています。' + (currentMode === 'bi' ? ' 全員一律の還付型BI方式のため、所得制限による「崖」も審査コストもゼロです。' : ' カナダ型の5%フェイズ・アウトにより中所得帯でも滑らかに逓減します。');
+      } else if (isProgressive) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【逆進性は大きく緩和（累進方向へ改善）】</strong> 還付制度により、低所得層（+' + rLow.toFixed(1) + '%）が高所得層（+' + rHigh.toFixed(1) + '%）より軽い負担率へ逆転しました。さらに②の還付基準額を生活必需品相当（単身15〜20万円目安）へ引き上げると、低所得層の実質負担をゼロ以下にできます。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【還付額が税率に対して不足（一部逆進性が残存）】</strong> 消費税率（' + taxPct + '%）に対して還付基準額（' + rebBase + '万円）が小さいため、低所得層の負担（+' + rLow.toFixed(1) + '%）が依然として高めです。税率強化と還付基準額の引き上げを必ずセットで設計する必要があります。';
+      }
+
+      drawSvg(taxPct, rebBase, currentMode, thY, currentHH, rLow, rMid, rHigh);
+    }
+
+    function drawSvg(taxPct, rebBase, mode, thY, hh, rLow, rMid, rHigh) {
+      const W = 480, H = 265;
+      const padL = 46, padR = 20, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xMin = 100, xMax = 1500;
+      const yMin = -15, yMax = 15;
+
+      const xScale = y => padL + ((y - xMin) / (xMax - xMin)) * plotW;
+      const yScale = v => padT + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * plotH;
+      const zeroY  = yScale(0);
+
+      let html = '';
+
+      // Horizontal Grid & Y Labels (-15, -10, -5, 0, +5, +10, +15)
+      [-15, -10, -5, 0, 5, 10, 15].forEach(val => {
+        const py = yScale(val);
+        const isZero = val === 0;
+        html += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="${isZero ? '#0f172a' : '#e2e8f0'}" stroke-width="${isZero ? '1.8' : '0.9'}" ${isZero ? '' : 'stroke-dasharray="3,3"'} />`;
+        const lbl = val === 0 ? '0%' : (val > 0 ? '+' + val + '%' : '▲' + Math.abs(val) + '%');
+        html += `<text x="${padL - 6}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="${isZero ? '800' : '600'}" fill="${val < 0 ? '#059669' : '#475569'}">${lbl}</text>`;
+      });
+
+      // Shaded hint labels for Positive vs Negative zone
+      html += `<text x="${W - padR - 4}" y="${padT + 12}" text-anchor="end" font-size="9" font-weight="700" fill="#94a3b8">純負担ゾーン（＋）</text>`;
+      html += `<text x="${W - padR - 4}" y="${H - padB - 6}" text-anchor="end" font-size="9" font-weight="800" fill="#059669">実質マイナス税率・純給付ゾーン（▲）</text>`;
+
+      // Vertical Grid & X Labels (200, 500, 800, 1100, 1400 万円)
+      [200, 500, 800, 1100, 1400].forEach(inc => {
+        const px = xScale(inc);
+        html += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="3,3" />`;
+        html += `<text x="${px.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${inc}万</text>`;
+      });
+      html += `<text x="${padL + plotW / 2}" y="${H - 2}" text-anchor="middle" font-size="9" fill="#64748b">世帯年収（万円）</text>`;
+
+      // Build curves (step = 20 万円)
+      const basePts = [];
+      const polPts  = [];
+      const negPoly = [];
+      const posPoly = [];
+
+      for (let inc = xMin; inc <= xMax; inc += 20) {
+        const px = xScale(inc);
+        const bv = baselineReducedRate(inc, hh);
+        const pv = policyBurdenRate(inc, taxPct, rebBase, mode, thY, hh);
+        const bpy = yScale(bv);
+        const ppy = yScale(pv);
+        basePts.push(`${px.toFixed(1)},${bpy.toFixed(1)}`);
+        polPts.push(`${px.toFixed(1)},${ppy.toFixed(1)}`);
+
+        if (pv < 0) {
+          negPoly.push([px, ppy]);
+        } else {
+          posPoly.push([px, ppy]);
+        }
+      }
+
+      // Fill green under zero line where pv < 0
+      if (negPoly.length > 1) {
+        const firstX = negPoly[0][0];
+        const lastX  = negPoly[negPoly.length - 1][0];
+        const pts = [`${firstX.toFixed(1)},${zeroY.toFixed(1)}`]
+          .concat(negPoly.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`))
+          .concat([`${lastX.toFixed(1)},${zeroY.toFixed(1)}`])
+          .join(' ');
+        html += `<polygon points="${pts}" fill="#34d399" opacity="0.38" />`;
+      }
+
+      // Fill light navy/rose above zero line where pv >= 0
+      if (posPoly.length > 1) {
+        const firstX = posPoly[0][0];
+        const lastX  = posPoly[posPoly.length - 1][0];
+        const fillCol = (mode === 'reduced' || rebBase === 0) ? '#fda4af' : '#93c5fd';
+        const pts = [`${firstX.toFixed(1)},${zeroY.toFixed(1)}`]
+          .concat(posPoly.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`))
+          .concat([`${lastX.toFixed(1)},${zeroY.toFixed(1)}`])
+          .join(' ');
+        html += `<polygon points="${pts}" fill="${fillCol}" opacity="0.32" />`;
+      }
+
+      // Baseline dashed line (Current Japan reduced tax rate)
+      html += `<polyline points="${basePts.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />`;
+
+      // Policy main curve
+      const mainStroke = (mode === 'reduced' || rebBase === 0) ? '#e11d48' : '#1e3a8a';
+      html += `<polyline points="${polPts.join(' ')}" fill="none" stroke="${mainStroke}" stroke-width="2.8" />`;
+
+      // Highlight markers at 200万, 500万, 1200万
+      [
+        { inc: 200,  val: rLow,  col: rLow <= 0 ? '#059669' : '#e11d48' },
+        { inc: 500,  val: rMid,  col: rMid <= 0 ? '#059669' : '#d97706' },
+        { inc: 1200, val: rHigh, col: '#1e3a8a' }
+      ].forEach(m => {
+        const mx = xScale(m.inc);
+        const my = yScale(m.val);
+        html += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.8" fill="${m.col}" stroke="#ffffff" stroke-width="1.6" />`;
+        const lbl = (m.val >= 0 ? '+' : '▲') + Math.abs(m.val).toFixed(1) + '%';
+        const dy = m.val >= 0 ? -9 : 14;
+        html += `<text x="${mx.toFixed(1)}" y="${(my + dy).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${m.col}">${lbl}</text>`;
+      });
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      taxInput.value = p.tax;
+      rebInput.value = p.reb;
+      thInput.value  = p.th;
+      currentMode    = p.mode;
+      currentHH      = p.hh;
+      btnModeRed.classList.toggle('active', currentMode === 'reduced');
+      btnModeCan.classList.toggle('active', currentMode === 'canada');
+      btnModeBI.classList.toggle('active', currentMode === 'bi');
+      btnHhSingle.classList.toggle('active', currentHH === 'single');
+      btnHhCouple.classList.toggle('active', currentHH === 'couple');
+      btnHhParent.classList.toggle('active', currentHH === 'parent');
+      updateSim();
+    }
+
+    [taxInput, rebInput, thInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
