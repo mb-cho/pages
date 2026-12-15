@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：授業目的公衆送信補償金等管理協会（SARTRAS）の仕組みと「AI学習補償金」への応用――個別許諾不要・一括徴収分配モデルの全貌</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 50%, #3730a3 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(20, 184, 166, 0.35);
+      color: #ccfbf1;
+    }
+
+    .badge-purple {
+      background: rgba(139, 92, 246, 0.35);
+      color: #ede9fe;
+    }
+
+    h1 {
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Flow Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.55rem;
+    }
+
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-step.step-navy { border-top-color: var(--navy); }
+    .flow-step.step-amber { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step.step-navy .step-num { background: var(--navy); }
+    .flow-step.step-amber .step-num { background: var(--accent); }
+    .flow-step.step-purple .step-num { background: var(--purple); }
+
+    .flow-step h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step p {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-navy { border-top-color: var(--navy); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-teal {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #115e59;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-navy {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.79rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-purple {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      border-left-color: var(--purple);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-purple .callout-title { color: #4c1d95; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #99f6e4;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .mode-switch {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-btn {
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.65rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .mode-btn.active-ai {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .school-btns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 560px) {
+      .school-btns {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .opt-btn {
+      padding: 0.45rem 0.25rem;
+      border-radius: 0.45rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s;
+      line-height: 1.3;
+    }
+
+    .opt-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-navy { color: var(--navy); }
+    .text-amber { color: var(--accent); }
+    .text-purple { color: var(--purple); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-purple {
+      background: #f5f3ff;
+      color: #4c1d95;
+      border-left: 4px solid var(--purple);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">著作権法35条・指定管理団体</span>
+        <span class="badge badge-purple">集合的ライセンスとAI学習補償金</span>
+      </div>
+      <h1>授業目的公衆送信補償金等管理協会（SARTRAS）の仕組みと<br>「商用AI学習補償金」への制度的応用</h1>
+      <p class="lead">「個別許諾は膨大すぎて不可能だが、無償野放しでは創作者が潰れる」というデジタル時代のジレンマを、日本の現行法（著作権法第35条）で現実に解決している唯一の指定管理団体SARTRAS――学校種別の補償金基準と、第5章で提言した「AI学習補償金機構」への発展モデルを完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>SARTRAS（サートラス）とは何か？――日本の著作権法が実装した「一括徴収・分配」モデル</h2>
+      </div>
+
+      <p><strong>一般社団法人 授業目的公衆送信補償金等管理協会（略称：SARTRAS／サートラス）</strong>は、日本の<strong>著作権法第35条</strong>に基づく「授業目的公衆送信補償金制度」において、文化庁長官から指定された<strong>国内唯一の指定管理団体</strong>です。</p>
+
+      <p>2018年の著作権法改正により創設され、コロナ禍のオンライン授業急増を受け2020年度は特例で「無償」施行された後、文化庁長官の認可を経て<strong>2021年4月1日より有償での本格運用</strong>が開始されました。教育現場のICT化を支えつつ、音楽・書籍・写真・美術など幅広い権利者へ適正な対価を還流させる実務インフラとして定着しています。</p>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">役割 01</span>
+          <h4>個別許諾手続きの不要化</h4>
+          <p>非営利の教育機関が授業や予習・復習のために著作物をネット送信（同時配信・オンデマンド等）する際、著作者1人ひとりへの個別許諾を不要化。</p>
+        </div>
+        <div class="flow-step step-navy">
+          <span class="step-num">役割 02</span>
+          <h4>設置者からの補償金一括徴収</h4>
+          <p>自治体（教育委員会）や学校法人などの教育機関設置者から、文化庁認可の基準に基づき補償金を一括して徴収（包括払いまたは都度払い）。</p>
+        </div>
+        <div class="flow-step step-amber">
+          <span class="step-num">役割 03</span>
+          <h4>各分野の権利者団体へ分配</h4>
+          <p>教育現場からの利用状況報告・サンプル調査等に基づき、書籍・新聞・音楽・写真・美術・映像など各分野の権利者団体を通じて創作者へ分配。</p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">役割 04</span>
+          <h4>共通目的事業の推進</h4>
+          <p>徴収した補償金の一部を、著作権保護の普及啓発・調査研究・教育利用環境の整備といった社会全体の「共通目的事業」へ還元。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>文化庁認可の補償金基準（年間包括料金 vs 都度払い）</h2>
+      </div>
+
+      <p>2021年度の本格有償化以降、文化庁長官の認可を受けて運用されている補償金額の基準（2024〜2025年時点も基本単価据え置き）は以下の通りです。年間包括料金を納付すれば、授業の過程で必要な公衆送信を回数無制限で行えます。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>教育機関の種別・区分</th>
+              <th>年間包括料金<br>（児童・生徒・学生1人あたり）</th>
+              <th>月額換算の目安</th>
+              <th>都度払い（1回10円）との<br>損益分岐回数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>大学</strong>（大学院・短期大学等含む）</td>
+              <td><span class="pill-navy">720円 / 年</span></td>
+              <td>月 60円</td>
+              <td>年 72回以上の送信で包括が有利</td>
+            </tr>
+            <tr>
+              <td><strong>高等学校</strong>（中等教育学校後期・高専4〜5年等）</td>
+              <td><span class="pill-teal">420円 / 年</span></td>
+              <td>月 35円</td>
+              <td>年 42回以上の送信で包括が有利</td>
+            </tr>
+            <tr>
+              <td><strong>中学校</strong>（義務教育学校後期等）</td>
+              <td><span class="pill-teal">180円 / 年</span></td>
+              <td>月 15円</td>
+              <td>年 18回以上の送信で包括が有利</td>
+            </tr>
+            <tr>
+              <td><strong>小学校</strong>（義務教育学校前期等）</td>
+              <td><span class="pill-teal">120円 / 年</span></td>
+              <td>月 10円</td>
+              <td>年 12回以上の送信で包括が有利</td>
+            </tr>
+            <tr>
+              <td><strong>幼稚園</strong></td>
+              <td><span class="pill-teal">60円 / 年</span></td>
+              <td>月 5円</td>
+              <td>年 6回以上の送信で包括が有利</td>
+            </tr>
+            <tr>
+              <td><strong>社会教育施設等</strong>（公民館・博物館等の講座）</td>
+              <td><span class="pill-amber">1講座あたり 300円</span></td>
+              <td>―</td>
+              <td>講座単位の定額包括</td>
+            </tr>
+            <tr>
+              <td><strong>都度払い方式</strong>（スポット利用）</td>
+              <td><span class="pill-amber">1回・1人あたり 10円</span></td>
+              <td>―</td>
+              <td>利用回数が極めて少ない施設向け</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>なぜ本書第5章（5.3.4）は「商用AI学習補償金」のモデルとしてSARTRASを挙げたのか？</h2>
+      </div>
+
+      <p>生成AIによる膨大な日本語データ・著作物の学習をめぐっては、①「1件ごとに著作者の個別許諾を取る」のは事実上不可能（取引コストの爆発）である一方、②「現行著作権法第30条の4のまま大規模商用AIまで完全無償」にしてしまえば、報道機関・作家・イラストレーター・研究者といった知識の生産基盤が枯渇する、という深刻なジレンマが生じています。</p>
+
+      <p>このジレンマは、実は<strong>オンライン教育における「個別許諾の壁 vs 創作者の権利保護」と構造が全く同じ</strong>です。だからこそ本書第5章では、空想の制度ではなく、すでに日本で実績を積んでいるSARTRASの構造を大規模商用AIへ応用する<strong>「SARTRAS型・法定指定管理機構」</strong>を提言したのです。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>制度設計の要素</th>
+              <th>現行 SARTRAS<br>（著作権法第35条・教育分野）</th>
+              <th>第5章提言：SARTRAS型<br>「商用AI学習補償金」機構</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>個別許諾の扱い</strong></td>
+              <td>不要（授業目的の公衆送信を円滑化）</td>
+              <td>不要（研究・中小開発の学習自由は維持しつつ、大規模商用提供へ補償義務を課す）</td>
+            </tr>
+            <tr>
+              <td><strong>徴収主体</strong></td>
+              <td>文化庁長官指定の唯一の管理団体（SARTRAS）</td>
+              <td>法律で指定された独立の公的・準公的管理機構（透明監査付）</td>
+            </tr>
+            <tr>
+              <td><strong>納付義務者と基準</strong></td>
+              <td>教育機関の設置者（生徒1人あたり年60〜720円）</td>
+              <td>一定規模以上の<strong>大規模商用AI事業者</strong>（日本国内売上連動の法定補償率＋EU AI法型学習データ概要開示）</td>
+            </tr>
+            <tr>
+              <td><strong>分配と共通目的事業</strong></td>
+              <td>各分野の権利者団体へ分配 ＋ 共通目的事業</td>
+              <td>クリエイター・報道・出版団体へ還元 ＋ <strong>デジタル・コモンズ基金（リスキリング・基礎所得フロア財源）</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="math-block">
+        $$\text{個別許諾の取引コスト：} \quad C_{\text{indiv}} = N_{\text{works}} \times c_{\text{nego}} \longrightarrow \infty \quad (\text{市場の失敗})$$
+        $$\text{SARTRAS型一括補償：} \quad R_{\text{total}} = \underbrace{(1 - \gamma - \delta) R_{\text{total}}}_{\text{権利者団体への直接分配}} + \underbrace{\gamma\, R_{\text{total}}}_{\text{共通目的事業（公益還元）}} + \underbrace{\delta\, R_{\text{total}}}_{\text{管理運営事務費}}$$
+        <div class="math-caption">
+          $N_{\text{works}}$：利用される著作物・データ件数（AI学習では数億〜数兆件） ／ $c_{\text{nego}}$：1件あたりの個別交渉・契約コスト<br>
+          $\gamma$：共通目的事業（公益・コモンズ基盤）への充当比率（現行SARTRASでは法令に基づき2割以内等の枠内で運用） ／ $\delta$：一括徴収・分配の管理事務費率
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>インタラクティブ図解：SARTRAS一括徴収・分配フロー ＆ 商用AI応用シミュレーター</h2>
+      </div>
+
+      <p><strong>①「現行SARTRAS（教育機関モード）」</strong>と<strong>②「第5章応用（商用AI学習補償金モード）」</strong>を切り替え、人数・利用回数や国内AI売上高・補償金率を動かすことで、法定指定管理団体を通じた資金循環と取引コスト削減・分配規模をリアルタイムに検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🔄 SARTRAS 一括補償金フロー ＆ 商用AI学習補償金シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">上部の2つのモードを切り替えて、教育現場の実務（著作権法35条）とAI時代への応用（第5章提言）の構造的共通性を体感してください。</p>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="btnModeEdu" onclick="switchMode('edu')">🏫 現行SARTRAS（教育機関・著作権法35条）</button>
+          <button type="button" class="mode-btn" id="btnModeAi" onclick="switchMode('ai')">🤖 第5章応用：SARTRAS型「商用AI学習補償金」</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls: Education Mode -->
+          <div id="eduControls">
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 学校種別（文化庁認可単価）</span>
+                <span class="control-val" id="eduTypeVal">大学（720円/年）</span>
+              </div>
+              <div class="school-btns">
+                <button type="button" class="opt-btn" id="scKind" onclick="setSchool('kind')">幼稚園<br>60円</button>
+                <button type="button" class="opt-btn" id="scElem" onclick="setSchool('elem')">小学校<br>120円</button>
+                <button type="button" class="opt-btn" id="scMid" onclick="setSchool('mid')">中学校<br>180円</button>
+                <button type="button" class="opt-btn" id="scHigh" onclick="setSchool('high')">高校<br>420円</button>
+                <button type="button" class="opt-btn active" id="scUniv" onclick="setSchool('univ')">大学<br>720円</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 在籍児童・生徒・学生数</span>
+                <span class="control-val" id="stuVal">10,000人</span>
+              </div>
+              <input type="range" id="stuInput" min="200" max="50000" step="200" value="10000">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 1人あたり年間公衆送信回数（都度払い比較用）</span>
+                <span class="control-val" id="cntVal">100回/年</span>
+              </div>
+              <input type="range" id="cntInput" min="5" max="150" step="5" value="100">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 共通目的事業への充当比率 $\gamma$</span>
+                <span class="control-val" id="gamEduVal">20%</span>
+              </div>
+              <input type="range" id="gamEduInput" min="5" max="20" step="1" value="20">
+            </div>
+          </div>
+
+          <!-- Controls: AI Mode -->
+          <div id="aiControls" style="display:none;">
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 大規模商用AI事業者の日本国内年間売上合計</span>
+                <span class="control-val" id="aiRevVal">3.0兆円</span>
+              </div>
+              <input type="range" id="aiRevInput" min="0.5" max="10.0" step="0.5" value="3.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② 法定・商用AI学習補償金率（国内売上連動）</span>
+                <span class="control-val" id="aiRateVal">2.0%</span>
+              </div>
+              <input type="range" id="aiRateInput" min="0.5" max="5.0" step="0.5" value="2.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 共通目的事業（デジタル・コモンズ＆リスキリング）配分 $\gamma$</span>
+                <span class="control-val" id="gamAiVal">40%</span>
+              </div>
+              <input type="range" id="gamAiInput" min="10" max="60" step="5" value="40">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 管理運営事務費率 $\delta$（自動化・統計サンプリング）</span>
+                <span class="control-val" id="delAiVal">5%</span>
+              </div>
+              <input type="range" id="delAiInput" min="2" max="12" step="1" value="5">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title" id="chartTitle">法定指定管理団体（SARTRAS）の資金循環フロー ＆ 料金構造</div>
+              <svg id="sartrasSvg" class="svg-chart" viewBox="0 0 480 272" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label" id="m1Lbl">年間包括補償金総額</div>
+                <div class="metric-val text-navy" id="m1Val">720万円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label" id="m2Lbl">権利者団体への分配額</div>
+                <div class="metric-val text-green" id="m2Val">504万円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label" id="m3Lbl">共通目的事業への還元</div>
+                <div class="metric-val text-amber" id="m3Val">144万円</div>
+              </div>
+            </div>
+
+            <div class="status-box status-green" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>政策的インプリケーション――「自由な利用」と「創作者への公正な対価」を両立する鍵</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>📚 1. 教育現場での定着と透明な分配</h4>
+          <p>SARTRASは教育のデジタル化と著作権保護を両立した画期的制度です。今後は利用状況報告の自動化・省力化を進め、小規模な個人著作者や写真家・翻訳家へも漏れなく分配が届く透明性を高めることが課題です。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>🤖 2. 生成AI時代への法定補償金スキーム拡張</h4>
+          <p>SARTRASが実証した「個別許諾の不要化 × 法定指定管理団体による一括徴収 × 権利者分配＆共通目的事業」の枠組みは、大規模商用AIの学習対価を回収・還流する上で、日本が最も迅速に実装できる現実的な制度資産です。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>⚖️ 3. スタートアップ・研究の自由との両立</h4>
+          <p>教育分野で非営利授業を守ったように、AI分野でも大学・研究機関・中小スタートアップの開発は引き続き著作権法第30条の4で免除し、一定売上を超える巨大商用AI事業者のみを納付対象とする線引きが不可欠です。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-purple">
+        <div class="callout-title">💡 結語：すでに稼働している日本の制度こそが、21世紀「デジタル・コモンズ」の設計図になる</div>
+        <p style="margin-bottom: 0;">「AIから対価を徴収するなんて夢物語だ」という懐疑論に対し、SARTRASは最も雄弁な反証です。日本はすでに、膨大な著作物利用から個別交渉コストを取り除き、一括徴収して権利者と社会へ還元する法的インフラを動かしているのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>文化庁：</strong>『授業目的公衆送信補償金制度について（著作権法第35条改正・指定管理団体・補償金額認可資料）』
+          <span class="badge-no-link">所管官庁一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">2018年著作権法改正、2020年度特例無償措置、2021年4月本格有償化および学校種別補償金額の公式認可基準。</span>
+        </li>
+        <li>
+          <strong>一般社団法人 授業目的公衆送信補償金等管理協会（SARTRAS）：</strong>『制度概要』『授業目的公衆送信補償金規程（2021年施行・2025年8月一部変更）』『分配・共通目的事業報告』
+          <span class="badge-no-link">指定管理団体公式資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">年間包括料金（大学720円・高校420円・中学180円・小学120円・幼稚園60円）、社会教育施設300円/講座、都度払い10円/回・人の規定。</span>
+        </li>
+        <li>
+          <strong>文化庁 文化審議会著作権分科会法制度小委員会：</strong>『AIと著作権に関する考え方について（2024年公表）』
+          <span class="badge-no-link">AI著作権政策指針</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">著作権法第30条の4の解釈整理およびAI学習に対する権利者還元・集合的ライセンス議論の動向。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive SARTRAS Flow & AI Analogy Simulator -->
+  <script>
+    const SCHOOLS = {
+      kind: { name: '幼稚園', fee: 60,  btnId: 'scKind' },
+      elem: { name: '小学校', fee: 120, btnId: 'scElem' },
+      mid:  { name: '中学校', fee: 180, btnId: 'scMid'  },
+      high: { name: '高校',   fee: 420, btnId: 'scHigh' },
+      univ: { name: '大学',   fee: 720, btnId: 'scUniv' }
+    };
+
+    let mode = 'edu';
+    let schoolKey = 'univ';
+
+    const btnModeEdu  = document.getElementById('btnModeEdu');
+    const btnModeAi   = document.getElementById('btnModeAi');
+    const eduControls = document.getElementById('eduControls');
+    const aiControls  = document.getElementById('aiControls');
+
+    const eduTypeVal  = document.getElementById('eduTypeVal');
+    const stuInput    = document.getElementById('stuInput');
+    const cntInput    = document.getElementById('cntInput');
+    const gamEduInput = document.getElementById('gamEduInput');
+    const stuVal      = document.getElementById('stuVal');
+    const cntVal      = document.getElementById('cntVal');
+    const gamEduVal   = document.getElementById('gamEduVal');
+
+    const aiRevInput  = document.getElementById('aiRevInput');
+    const aiRateInput = document.getElementById('aiRateInput');
+    const gamAiInput  = document.getElementById('gamAiInput');
+    const delAiInput  = document.getElementById('delAiInput');
+    const aiRevVal    = document.getElementById('aiRevVal');
+    const aiRateVal   = document.getElementById('aiRateVal');
+    const gamAiVal    = document.getElementById('gamAiVal');
+    const delAiVal    = document.getElementById('delAiVal');
+
+    const chartTitle = document.getElementById('chartTitle');
+    const m1Lbl      = document.getElementById('m1Lbl');
+    const m2Lbl      = document.getElementById('m2Lbl');
+    const m3Lbl      = document.getElementById('m3Lbl');
+    const m1Val      = document.getElementById('m1Val');
+    const m2Val      = document.getElementById('m2Val');
+    const m3Val      = document.getElementById('m3Val');
+    const statusBox  = document.getElementById('statusBox');
+    const svgEl      = document.getElementById('sartrasSvg');
+
+    function switchMode(m) {
+      mode = m;
+      btnModeEdu.className = 'mode-btn' + (m === 'edu' ? ' active' : '');
+      btnModeAi.className  = 'mode-btn' + (m === 'ai' ? ' active-ai' : '');
+      eduControls.style.display = m === 'edu' ? 'block' : 'none';
+      aiControls.style.display  = m === 'ai'  ? 'block' : 'none';
+      updateSim();
+    }
+
+    function setSchool(k) {
+      schoolKey = k;
+      Object.keys(SCHOOLS).forEach(key => {
+        document.getElementById(SCHOOLS[key].btnId).classList.toggle('active', key === k);
+      });
+      updateSim();
+    }
+
+    function fmtYenMan(yen) {
+      if (yen >= 1e8) return (yen / 1e8).toFixed(2) + '億円';
+      if (yen >= 1e4) return Math.round(yen / 1e4).toLocaleString() + '万円';
+      return Math.round(yen).toLocaleString() + '円';
+    }
+
+    function updateSim() {
+      if (mode === 'edu') {
+        const sc  = SCHOOLS[schoolKey];
+        const stu = parseInt(stuInput.value, 10);
+        const cnt = parseInt(cntInput.value, 10);
+        const gam = parseInt(gamEduInput.value, 10); // % common purpose
+        const del = 10; // illustrative 10% admin cost
+        const rht = 100 - gam - del;
+
+        eduTypeVal.textContent = sc.name + '（' + sc.fee + '円/年）';
+        stuVal.textContent     = stu.toLocaleString() + '人';
+        cntVal.textContent     = cnt + '回/年';
+        gamEduVal.textContent  = gam + '%';
+
+        const totalYen   = stu * sc.fee;
+        const rightsYen  = totalYen * (rht / 100);
+        const commonYen  = totalYen * (gam / 100);
+        const spotYen    = stu * cnt * 10; // 都度払い 10円/回・人
+        const breakEven  = sc.fee / 10;
+
+        chartTitle.textContent = '現行SARTRAS 資金循環フロー ＆ 校種別年額単価（包括 vs 都度払い）';
+        m1Lbl.textContent = '年間包括補償金総額';
+        m2Lbl.textContent = '権利者団体への分配（' + rht + '%）';
+        m3Lbl.textContent = '共通目的事業還元（' + gam + '%）';
+        m1Val.textContent = fmtYenMan(totalYen);
+        m2Val.textContent = fmtYenMan(rightsYen);
+        m3Val.textContent = fmtYenMan(commonYen);
+        m1Val.className = 'metric-val text-navy';
+        m2Val.className = 'metric-val text-green';
+        m3Val.className = 'metric-val text-amber';
+
+        statusBox.className = 'status-box status-green';
+        const cmpMsg = cnt >= breakEven
+          ? ('都度払い（1回10円＝計 ' + fmtYenMan(spotYen) + '）より年間 <strong>' + fmtYenMan(spotYen - totalYen) + '</strong> も割安かつ手続き不要です。')
+          : ('送信回数が年 ' + breakEven + '回未満のため、計算上は都度払い（' + fmtYenMan(spotYen) + '）の方が安価ですが、包括払いなら回数管理の事務負担がゼロになります。');
+        statusBox.innerHTML = '<strong>【現行SARTRASモデル：' + sc.name + '・' + stu.toLocaleString() + '人】</strong> 設置者が一括納付する年間包括補償金は <strong>' + fmtYenMan(totalYen) + '</strong>（1人年' + sc.fee + '円）。' + cmpMsg;
+
+        drawEduSvg(sc, totalYen, rightsYen, commonYen, rht, gam, del, cnt, breakEven);
+      } else {
+        const revTril = parseFloat(aiRevInput.value);  // 兆円
+        const ratePct = parseFloat(aiRateInput.value); // %
+        const gam     = parseInt(gamAiInput.value, 10);
+        const del     = parseInt(delAiInput.value, 10);
+        const rht     = Math.max(10, 100 - gam - del);
+
+        aiRevVal.textContent  = revTril.toFixed(1) + '兆円';
+        aiRateVal.textContent = ratePct.toFixed(1) + '%';
+        gamAiVal.textContent  = gam + '%';
+        delAiVal.textContent  = del + '%';
+
+        // Total compensation in 億円 (1兆円 = 10,000億円)
+        const totalOku  = revTril * 10000 * (ratePct / 100);
+        const rightsOku = totalOku * (rht / 100);
+        const commonOku = totalOku * (gam / 100);
+
+        chartTitle.textContent = '第5章応用：SARTRAS型「商用AI学習補償金」一括徴収・分配フロー';
+        m1Lbl.textContent = '年間AI補償金 徴収総額';
+        m2Lbl.textContent = 'クリエイター・報道還元（' + rht + '%）';
+        m3Lbl.textContent = 'デジタル・コモンズ基金（' + gam + '%）';
+        m1Val.textContent = Math.round(totalOku).toLocaleString() + '億円';
+        m2Val.textContent = Math.round(rightsOku).toLocaleString() + '億円';
+        m3Val.textContent = Math.round(commonOku).toLocaleString() + '億円';
+        m1Val.className = 'metric-val text-purple';
+        m2Val.className = 'metric-val text-green';
+        m3Val.className = 'metric-val text-amber';
+
+        statusBox.className = 'status-box status-purple';
+        statusBox.innerHTML = '<strong>【SARTRAS型・商用AI学習補償金モデル（第5章 5.3.4）】</strong> 日本国内の商用AI市場（' + revTril.toFixed(1) + '兆円）に対し法定補償率 <strong>' + ratePct.toFixed(1) + '%</strong> を指定管理機構が一括徴収すると、年間 <strong>' + Math.round(totalOku).toLocaleString() + '億円</strong> を捕捉可能。うち <strong>' + Math.round(rightsOku).toLocaleString() + '億円</strong> を報道・出版・クリエイターへ還元しつつ、<strong>' + Math.round(commonOku).toLocaleString() + '億円</strong> をリスキリング・日本語コーパス・基礎所得フロア財源へ還流できます（研究・中小開発は免除）。';
+
+        drawAiSvg(revTril, ratePct, totalOku, rightsOku, commonOku, rht, gam, del);
+      }
+    }
+
+    function drawFlowTop(leftTitle, leftSub, centerTitle, centerSub, right1Title, right1Sub, right2Title, right2Sub, accentCol) {
+      let h = '';
+      // Left Box (Payer)
+      h += `<rect x="12" y="24" width="126" height="68" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" />`;
+      h += `<text x="75" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${leftTitle}</text>`;
+      h += `<text x="75" y="65" text-anchor="middle" font-size="9.5" font-weight="800" fill="${accentCol}">${leftSub}</text>`;
+      h += `<text x="75" y="81" text-anchor="middle" font-size="8.2" fill="#64748b">個別許諾不要・一括納付</text>`;
+
+      // Arrow 1
+      h += `<line x1="138" y1="58" x2="168" y2="58" stroke="${accentCol}" stroke-width="2.4" />`;
+      h += `<polygon points="168,53 176,58 168,63" fill="${accentCol}" />`;
+
+      // Center Box (Designated Organization)
+      h += `<rect x="176" y="18" width="132" height="80" rx="9" fill="${accentCol}" />`;
+      h += `<text x="242" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">${centerTitle}</text>`;
+      h += `<text x="242" y="63" text-anchor="middle" font-size="8.8" fill="#fef08a">${centerSub}</text>`;
+      h += `<text x="242" y="82" text-anchor="middle" font-size="8.2" fill="#e2e8f0">法定の唯一の指定管理機構</text>`;
+
+      // Split Arrows
+      h += `<path d="M 308 46 L 326 46 L 326 36 L 340 36" fill="none" stroke="#059669" stroke-width="2.2" />`;
+      h += `<polygon points="340,31.5 347,36 340,40.5" fill="#059669" />`;
+      h += `<path d="M 308 70 L 326 70 L 326 84 L 340 84" fill="none" stroke="#d97706" stroke-width="2.2" />`;
+      h += `<polygon points="340,79.5 347,84 340,88.5" fill="#d97706" />`;
+
+      // Top-Right Box (Rights Holders)
+      h += `<rect x="348" y="14" width="120" height="44" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />`;
+      h += `<text x="408" y="32" text-anchor="middle" font-size="9.2" font-weight="800" fill="#065f46">${right1Title}</text>`;
+      h += `<text x="408" y="48" text-anchor="middle" font-size="9.8" font-weight="800" fill="#059669">${right1Sub}</text>`;
+
+      // Bottom-Right Box (Common Purpose)
+      h += `<rect x="348" y="64" width="120" height="44" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />`;
+      h += `<text x="408" y="82" text-anchor="middle" font-size="9.2" font-weight="800" fill="#92400e">${right2Title}</text>`;
+      h += `<text x="408" y="98" text-anchor="middle" font-size="9.8" font-weight="800" fill="#d97706">${right2Sub}</text>`;
+
+      return h;
+    }
+
+    function drawEduSvg(sc, totY, rhtY, comY, rht, gam, del, cnt, breakEven) {
+      let html = drawFlowTop(
+        '教育機関設置者',
+        fmtYenMan(totY) + '/年',
+        'SARTRAS',
+        '著作権法第35条 指定団体',
+        `権利者団体(${rht}%)`,
+        fmtYenMan(rhtY),
+        `共通目的事業(${gam}%)`,
+        fmtYenMan(comY),
+        '#0f766e'
+      );
+
+      // Divider
+      html += `<line x1="16" y1="124" x2="464" y2="124" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />`;
+
+      // Bottom Panel: 5 School Types Annual Fee Bars (highlighting selected)
+      html += `<text x="20" y="144" font-size="10.5" font-weight="800" fill="#0f172a">文化庁認可・1人あたり年間包括料金（選択中：${sc.name} ${sc.fee}円）</text>`;
+
+      const keys = ['kind', 'elem', 'mid', 'high', 'univ'];
+      const baseLineY = 236, maxFee = 760, maxBarH = 74;
+      html += `<line x1="28" y1="${baseLineY}" x2="452" y2="${baseLineY}" stroke="#475569" stroke-width="1.2" />`;
+
+      keys.forEach((k, idx) => {
+        const item = SCHOOLS[k];
+        const isSel = k === schoolKey;
+        const bx = 46 + idx * 82;
+        const bw = 50;
+        const bh = Math.max(8, (item.fee / maxFee) * maxBarH);
+        const by = baseLineY - bh;
+        const fill = isSel ? '#0f766e' : '#94a3b8';
+        html += `<rect x="${bx}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" />`;
+        html += `<text x="${bx + bw / 2}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="${isSel ? '#0f766e' : '#475569'}">${item.fee}円</text>`;
+        html += `<text x="${bx + bw / 2}" y="${baseLineY + 15}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? '#0f172a' : '#64748b'}">${item.name}</text>`;
+      });
+
+      html += `<text x="240" y="266" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">※都度払い（1回10円）との損益分岐：${sc.name}は年 ${breakEven}回以上の送信で年間包括料金が有利（現在 ${cnt}回/年）</text>`;
+      svgEl.innerHTML = html;
+    }
+
+    function drawAiSvg(revTril, ratePct, totOku, rhtOku, comOku, rht, gam, del) {
+      let html = drawFlowTop(
+        '大規模商用AI事業者',
+        `年 ${Math.round(totOku).toLocaleString()}億円`,
+        'AI学習補償金機構',
+        'SARTRAS型・法定指定機構',
+        `創作者・報道(${rht}%)`,
+        `${Math.round(rhtOku).toLocaleString()}億円`,
+        `コモンズ基金(${gam}%)`,
+        `${Math.round(comOku).toLocaleString()}億円`,
+        '#6d28d9'
+      );
+
+      // Divider
+      html += `<line x1="16" y1="124" x2="464" y2="124" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />`;
+
+      // Bottom Panel: Allocation Stacked Bar + Transaction Cost Insight
+      const rx = 24, rW = 432;
+      html += `<text x="${rx}" y="146" font-size="10.5" font-weight="800" fill="#0f172a">徴収総額（${Math.round(totOku).toLocaleString()}億円＝国内AI売上${revTril.toFixed(1)}兆円 × ${ratePct.toFixed(1)}%）の配分構成</text>`;
+
+      const wRht = (rht / 100) * rW;
+      const wGam = (gam / 100) * rW;
+      const wDel = rW - wRht - wGam;
+      const by = 158, bh = 32;
+
+      html += `<rect x="${rx}" y="${by}" width="${wRht.toFixed(1)}" height="${bh}" fill="#059669" />`;
+      html += `<rect x="${(rx + wRht).toFixed(1)}" y="${by}" width="${wGam.toFixed(1)}" height="${bh}" fill="#d97706" />`;
+      html += `<rect x="${(rx + wRht + wGam).toFixed(1)}" y="${by}" width="${wDel.toFixed(1)}" height="${bh}" fill="#64748b" />`;
+
+      if (wRht > 55) html += `<text x="${(rx + wRht / 2).toFixed(1)}" y="${by + 20}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">権利者直接分配 ${rht}%</text>`;
+      if (wGam > 55) html += `<text x="${(rx + wRht + wGam / 2).toFixed(1)}" y="${by + 20}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">コモンズ基金 ${gam}%</text>`;
+      if (wDel > 28) html += `<text x="${(rx + wRht + wGam + wDel / 2).toFixed(1)}" y="${by + 20}" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">${del}%</text>`;
+
+      // Comparison boxes below
+      html += `<rect x="24" y="206" width="208" height="52" rx="7" fill="#fff1f2" stroke="#fda4af" />`;
+      html += `<text x="128" y="225" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239">❌ 個別許諾交渉（オプトイン）</text>`;
+      html += `<text x="128" y="242" text-anchor="middle" font-size="8.6" fill="#881337">数億件の個別交渉コストが爆発し</text>`;
+      html += `<text x="128" y="253" text-anchor="middle" font-size="8.6" fill="#881337">中小クリエイターは交渉力ゼロ</text>`;
+
+      html += `<rect x="248" y="206" width="208" height="52" rx="7" fill="#ecfdf5" stroke="#6ee7b7" />`;
+      html += `<text x="352" y="225" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">✅ SARTRAS型・法定一括徴収</text>`;
+      html += `<text x="352" y="242" text-anchor="middle" font-size="8.6" fill="#065f46">研究・中小開発の学習自由を守りつつ</text>`;
+      html += `<text x="352" y="253" text-anchor="middle" font-size="8.6" fill="#065f46">巨大商用AIから売上連動で確実に還元</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    [stuInput, cntInput, gamEduInput, aiRevInput, aiRateInput, gamAiInput, delAiInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
