@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：OECD「第1の柱（Pillar One）」の全貌と国際デジタル課税の攻防――利益A・利益Bの数理、MLCの壁と独自DSTとの比較</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --teal: #0f766e;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(139, 92, 246, 0.35);
+      color: #ede9fe;
+    }
+
+    .badge-teal {
+      background: rgba(20, 184, 166, 0.34);
+      color: #ccfbf1;
+    }
+
+    h1 {
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 1rem 1.05rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-purple { border-top-color: var(--purple); }
+    .info-card.card-emerald { border-top-color: var(--emerald); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.35rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .math-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.65;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.65rem;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #c4b5fd;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #a78bfa;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    .preset-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--primary); }
+    .text-purple { color: var(--purple); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章 補論</span>
+        <span class="badge badge-sub">国際課税・BEPS 2.0</span>
+        <span class="badge badge-teal">市場国課税権とデジタル課税</span>
+      </div>
+      <h1>OECD「第1の柱（Pillar One）」の全貌と国際デジタル課税の攻防<br>――利益A・利益Bの数理、MLCの壁と独自DSTとの比較</h1>
+      <p class="lead">「物理的拠点（PE）なければ課税なし」という100年来の国際課税原則を覆し、巨大デジタル多国籍企業の利益を市場国へ再配分する歴史的枠組み――利益A（200億ユーロ超・利益率10%超・残余利益25%）と利益B（2025年選択導入）の構造、米国批准難航による停滞、そして欧州DSTや日本のAIデータ配当構想との接点を完全解剖</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>OECD「第1の柱（Pillar One）」とは何か？――100年原則「PEなければ課税なし」の限界</h2>
+      </div>
+
+      <p>1920年代に確立された従来の国際課税ルールでは、外国企業がその国に工場・支店・営業所といった<strong>物理的拠点（PE：恒久的施設）</strong>を持たない限り、その国は法人税を課すことができないという大原則（<strong>「PEなければ課税なし」</strong>）が貫かれてきました。</p>
+
+      <p>ところがデジタル経済・生成AI時代の到来により、米国系の巨大プラットフォーム企業は、日本や欧州に物理的拠点を持たずともインターネット経由で膨大な広告収入・クラウド利用料・AIサブスクリプション収益を稼ぎ出し、知的財産権を低税率国（タックス・ヘイヴン等）へ移すことで法人税を合法的に回避できるようになりました。この構造的歪みを是正するためにOECD/G20の「BEPS 2.0」で設計されたのが、<strong>「利益A（Amount A）」と「利益B（Amount B）」</strong>の2つから成る<strong>第1の柱（Pillar One）</strong>です。</p>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">200億ユーロ超</div>
+          <div class="stat-label">利益Aの対象売上閾値<br>（導入7年後に100億ユーロへ拡大予定）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">利益率 10%超</div>
+          <div class="stat-label">超過分を「残余利益」と定義<br>（通常利益10%は従来通り拠点国課税）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">残余利益の 25%</div>
+          <div class="stat-label">物理的拠点（PE）がなくても<br>市場国へ売上比率で課税権を再配分</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>利益A（Amount A）の数理と多数国間条約（MLC）の政治的ハードル</h2>
+      </div>
+
+      <p><strong>利益A（Amount A）</strong>は、グローバル売上高が200億ユーロ超（約3.3兆円超）かつ税引前利益率が10%を超える超巨大多国籍企業グループ（採掘業・規制金融サービスは除外）を対象に、物理的拠点がなくても顧客と売上が存在する「市場国」へ課税権を再配分する仕組みです。</p>
+
+      <div class="math-block">
+        $$\Pi_{\text{res}} = \max\!\bigl(0,\ \Pi_{\text{global}} - 0.10 \cdot R_{\text{global}}\bigr)$$
+        $$A_{\text{pool}} = 0.25 \cdot \Pi_{\text{res}}, \qquad A_{\text{Japan}} = A_{\text{pool}} \cdot \frac{R_{\text{Japan}}}{R_{\text{global}}}$$
+        <div class="math-caption">
+          $R_{\text{global}}$：グローバル連結売上高（適用要件：200億ユーロ超） ／ $\Pi_{\text{global}}$：連結税引前利益（利益率10%超）<br>
+          $\Pi_{\text{res}}$：利益率10%を超える<strong>残余利益</strong> ／ $A_{\text{pool}}$：市場国全体へ再配分される課税ベース（残余利益の25%）<br>
+          $A_{\text{Japan}}$：日本の売上シェア（$R_{\text{Japan}} / R_{\text{global}}$）に応じて日本へ再配分される課税ベース（これに日本の法人税率を掛けて課税）
+        </div>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-title">⚠️ 利益Aの現在地：多数国間条約（MLC）の停滞と米国の壁</div>
+        <p style="margin-bottom: 0;">利益Aを実施するには、各国が独自に導入しているデジタルサービス税（DST）を撤廃する代わりに共通ルールへ一本化する<strong>多数国間条約（MLC：Multilateral Convention）</strong>の署名・批准が必要です。しかし、対象となる超巨大企業の多くを占める<strong>米国において議会批准の見通しが立たず、国際協調の足並みも乱れているため、利益Aの発効と運用には依然として深い不透明感</strong>が残っています。</p>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>利益B（Amount B）の仕組みと、利益Aとの決定的な違い（2025〜2026年動向）</h2>
+      </div>
+
+      <p>利益Aが超巨大企業向けの「課税権の再配分」であるのに対し、<strong>利益B（Amount B）</strong>は、海外の卸売子会社や販売代理店などが担う<strong>「基礎的なマーケティング・販売活動（ルーティン販売）」</strong>について、移転価格税制上の独立企業間価格（売上高営業利益率：ROS）を<strong>価格決定マトリックス</strong>で簡素化・標準化するルールです。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>利益A（Amount A）</th>
+              <th>利益B（Amount B）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>主たる目的</strong></td>
+              <td>物理的拠点（PE）なしでも<strong>市場国へ課税権を再配分</strong></td>
+              <td>基礎的販売活動の<strong>移転価格算定を簡素化</strong>し税務紛争を削減</td>
+            </tr>
+            <tr>
+              <td><strong>対象企業の規模要件</strong></td>
+              <td><span class="pill-rose">超巨大企業限定</span><br>売上200億ユーロ超 ＆ 利益率10%超</td>
+              <td><span class="pill-blue">売上閾値なし</span><br>一般の多国籍企業の販売子会社等にも広く関わる</td>
+            </tr>
+            <tr>
+              <td><strong>算定アプローチ</strong></td>
+              <td>残余利益（利益率10%超部分）の25%を売上比率で配分</td>
+              <td>業種・純資産比率・営業費用比率による価格決定マトリックスで一定ROSを算定</td>
+            </tr>
+            <tr>
+              <td><strong>2025〜2026年の状況</strong></td>
+              <td><span class="pill-amber">MLC発効が難航・停滞</span><br>米国批准の壁・各国DSTとの対立が継続</td>
+              <td><span class="pill-green">2025年1月より選択導入開始</span><br>OECDが統合報告書・自動化ツール・2026年FAQを公表。国税庁も2025年6月にFAQ公表（日本国内導入は当面見送りだが、導入国子会社への実務影響あり）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>独自デジタルサービス税（DST）・第2の柱（15%最低税率）との三角関係</h2>
+      </div>
+
+      <p>本書第5章（5.2.2 および 5.3.4）で論じた「タックス・ヘイヴンへの法人税逃避」と「巨大テックからのAIデータ配当徴収」を理解する上で、BEPS 2.0の<strong>第1の柱・第2の柱</strong>、そして欧州の<strong>独自DST</strong>の3者を比較整理しておくことが極めて重要です。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>制度</th>
+              <th>課税対象（ベース）</th>
+              <th>狙いと長所</th>
+              <th>限界・国際摩擦リスク</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OECD 第1の柱<br>（利益A）</strong></td>
+              <td>超巨大企業の<strong>残余利益の25%</strong></td>
+              <td>二重課税を防ぎ、国際協調で市場国へ課税権を戻す理想枠組み</td>
+              <td>米国の批准がなければ発効不能。対象が200億ユーロ超・利益率10%超に限られ課税ベースも狭い</td>
+            </tr>
+            <tr>
+              <td><strong>各国独自DST<br>（仏3%・英2%等）</strong></td>
+              <td>巨大デジタル事業者の<strong>国内売上高</strong></td>
+              <td>利益移転（タックス・ヘイヴン）を無効化し、単独かつ即座に徴収可能</td>
+              <td>米国が「米企業狙い撃ち」と反発し報復関税の火種になりやすい。赤字企業にも課税される</td>
+            </tr>
+            <tr>
+              <td><strong>OECD 第2の柱<br>（最低法人税率15%）</strong></td>
+              <td>売上7.5億ユーロ超企業の<strong>低税率国利益</strong></td>
+              <td>日欧等で2024年から順次法制化が進み、法人税引き下げ競争に下限を設定</td>
+              <td>市場国への配分ではなく主に親会社国での上乗せ課税。15%までの底上げにとどまる</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：利益A（Amount A）課税権再配分 vs 独自DST 比較シミュレーター</h2>
+      </div>
+
+      <p>多国籍企業のグローバル売上高、税引前利益率、日本市場の売上シェア、日本の実効法人税率、および比較用の独自DST税率を動かすと、<strong>①利益Aの対象判定（200億ユーロ＆10%の壁）、②利益スライス構造（通常利益10%・拠点国残余75%・市場国配分25%）、③日本が得られる推定税収（従来PEなし vs 利益A vs 独自DST）</strong>の差をリアルタイムに検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🌍 OECD第1の柱「利益A」vs 独自DST 日本税収シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「超巨大AIテック」「伝統的製造業（利益率8%）」「急成長中堅クラウド（売上120億€）」を切り替えてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('bigTech', this)">💻 超巨大AIテック（1,000億€・利益率32%）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('brand', this)">🛍️ 高収益ブランド（300億€・利益率22%）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('auto', this)">🚗 巨大製造業（800億€・利益率8%→対象外）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('midAi', this)">🚀 中堅AIクラウド（120億€・利益率28%→対象外）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① グローバル連結売上高 $R_{\text{global}}$</span>
+                <span class="control-val" id="revVal">1,000億€</span>
+              </div>
+              <input type="range" id="revInput" min="50" max="1500" step="10" value="1000">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② グローバル税引前利益率 $m$</span>
+                <span class="control-val" id="marVal">32%</span>
+              </div>
+              <input type="range" id="marInput" min="4" max="45" step="1" value="32">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 日本市場の売上シェア $s_{\text{Japan}}$</span>
+                <span class="control-val" id="jpVal">8%（80億€）</span>
+              </div>
+              <input type="range" id="jpInput" min="2" max="25" step="1" value="8">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 日本の実効法人税率（利益A課税時）</span>
+                <span class="control-val" id="citVal">30%</span>
+              </div>
+              <input type="range" id="citInput" min="15" max="35" step="1" value="30">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 比較用：独自DST税率（国内売上課税）</span>
+                <span class="control-val" id="dstVal">3.0%（仏水準）</span>
+              </div>
+              <input type="range" id="dstInput" min="1.0" max="5.0" step="0.5" value="3.0">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">利益Aの利益スライス構造（左）＆ 日本の推定税収比較（右・1€＝165円換算）</div>
+              <svg id="p1Svg" class="svg-chart" viewBox="0 0 480 268" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="legend-row">
+                <span style="color:#64748b;">■ 灰：通常利益10%</span>
+                <span style="color:#7c3aed;">■ 紫：拠点国残余75%</span>
+                <span style="color:#059669;">■ 緑：利益A（市場国25%）</span>
+                <span style="color:#d97706;">■ 橙：独自DST（売上課税）</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">利益A 対象判定<br><span style="font-weight:400; font-size:0.68rem;">（200億€超＆10%超）</span></div>
+                <div class="metric-val text-green" id="resElig">適用対象</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">利益Aによる日本税収<br><span style="font-weight:400; font-size:0.68rem;">（推定・1€=165円）</span></div>
+                <div class="metric-val text-green" id="resP1Tax">218億円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">独自DST時の日本税収<br><span style="font-weight:400; font-size:0.68rem;">（国内売上×DST率）</span></div>
+                <div class="metric-val text-amber" id="resDstTax">396億円</div>
+              </div>
+            </div>
+
+            <div class="status-box status-green" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>政策的インプリケーション――第1の柱の限界を踏まえた日本の戦略設計（第5章連動）</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>🤝 1. 国際協調（MLC発効）の粘り強い推進</h4>
+          <p>各国バラバラのDST導入による報復関税や二重課税の泥沼を避けるため、日本はOECD/G20における第1の柱（Amount A）および第2の柱の国際協調枠組みを粘り強く主導し続ける必要があります。</p>
+        </div>
+        <div class="info-card card-purple">
+          <h4>🛡️ 2. 停滞リスクに備えた「国内売上捕捉」設計</h4>
+          <p>一方で、米国の批准遅延によって利益Aが長年棚上げされた場合、日本のデジタル・AI市場から巨額の富が非課税のまま流出し続けます。第5章（5.3.4）で提起した通り、2025年導入のプラットフォーム課税インフラを土台に、国際動向を睨んだ<strong>国内売上ベースのAIデータ配当・法定補償金スキーム</strong>を複線準備することが不可欠です。</p>
+        </div>
+        <div class="info-card card-emerald">
+          <h4>📑 3. 利益B（Amount B）への日本企業の実務対応</h4>
+          <p>日本国内での直接導入は当面見送られても、海外（導入国）に販売子会社を持つ日本企業には利益Bが適用され得ます。国税庁2025年FAQを踏まえ、二重課税防止（相互協議・事前確認）の体制整備が急務です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>OECD/G20 BEPS包摂的枠組（Inclusive Framework）：</strong><em>Multilateral Convention to Implement Amount A of Pillar One (MLC)</em> ／ <em>Pillar One – Amount B Consolidated Report &amp; 2026 Pricing Automation Tool / FAQs</em>
+          <span class="badge-no-link">国際機関一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">利益A（200億ユーロ超・利益率10%超・残余利益25%再配分）および利益B（2025年1月以降選択導入・価格決定マトリックス）の国際合意文書。</span>
+        </li>
+        <li>
+          <strong>財務省：</strong>『BEPS研究会資料（第1の柱：利益A・利益Bの最新動向）』『令和6年度税制改正（プラットフォーム課税の導入：2025年4月施行）』
+          <span class="badge-no-link">国内財政所管資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">国際課税改革の日本における検討経緯および海外デジタル事業者に対する国内売上捕捉インフラの整備。</span>
+        </li>
+        <li>
+          <strong>国税庁：</strong>『移転価格税制の適用に係る簡素化・合理化アプローチ（利益B）に関するFAQ（2025年6月公表）』
+          <span class="badge-no-link">国内税務当局指針</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">利益Bの2025年選択導入開始に伴う日本の取扱い（国内未導入方針と海外導入国子会社に対する二重課税対応実務）。</span>
+        </li>
+        <li>
+          <strong>PwC Japan・EY Japan・Deloitte・BDO 税務解説レポート（2024〜2026年）：</strong>『OECDデジタル経済課税（第1の柱・利益A/B）の最新動向とMLC・DSTの課題』
+          <span class="badge-no-link">国際税務専門解説</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">米国議会批准・DST撤廃交渉の停滞要因と、日本企業にとっての利益B実務対応ポイント。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive OECD Pillar One Amount A vs DST Simulator -->
+  <script>
+    const EUR_JPY = 165; // 1ユーロ = 165円換算（億ユーロ × 165 = 億円）
+
+    const presets = {
+      bigTech: { rev: 1000, mar: 32, jp: 8,  cit: 30, dst: 3.0 },
+      brand:   { rev: 300,  mar: 22, jp: 10, cit: 30, dst: 3.0 },
+      auto:    { rev: 800,  mar: 8,  jp: 12, cit: 30, dst: 3.0 },
+      midAi:   { rev: 120,  mar: 28, jp: 10, cit: 30, dst: 3.0 }
+    };
+
+    const revInput = document.getElementById('revInput');
+    const marInput = document.getElementById('marInput');
+    const jpInput  = document.getElementById('jpInput');
+    const citInput = document.getElementById('citInput');
+    const dstInput = document.getElementById('dstInput');
+
+    const revVal = document.getElementById('revVal');
+    const marVal = document.getElementById('marVal');
+    const jpVal  = document.getElementById('jpVal');
+    const citVal = document.getElementById('citVal');
+    const dstVal = document.getElementById('dstVal');
+
+    const resElig   = document.getElementById('resElig');
+    const resP1Tax  = document.getElementById('resP1Tax');
+    const resDstTax = document.getElementById('resDstTax');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('p1Svg');
+
+    function updateSim() {
+      const rev = parseFloat(revInput.value); // 億ユーロ
+      const mar = parseFloat(marInput.value); // %
+      const jpS = parseFloat(jpInput.value);  // %
+      const cit = parseFloat(citInput.value); // %
+      const dst = parseFloat(dstInput.value); // %
+
+      const jpRev = rev * (jpS / 100); // 億ユーロ
+      revVal.textContent = rev.toLocaleString() + '億€';
+      marVal.textContent = mar.toFixed(0) + '%';
+      jpVal.textContent  = jpS.toFixed(0) + '%（' + jpRev.toFixed(1) + '億€）';
+      citVal.textContent = cit.toFixed(0) + '%';
+      dstVal.textContent = dst.toFixed(1) + '%';
+
+      // Pillar One Amount A eligibility: Global Revenue > 200億€ AND Profit Margin > 10%
+      const passRev = rev > 200;
+      const passMar = mar > 10;
+      const eligible = passRev && passMar;
+
+      const globalProfit  = rev * (mar / 100);          // 億ユーロ
+      const routineProfit = Math.min(globalProfit, rev * 0.10);
+      const residualProfit = eligible ? Math.max(0, globalProfit - rev * 0.10) : 0;
+      const amountAPool   = residualProfit * 0.25;      // 25% of residual profit
+      const keepResProfit = residualProfit * 0.75;
+
+      const jpBaseEur = amountAPool * (jpS / 100);      // 億ユーロ
+      const p1TaxEur  = jpBaseEur * (cit / 100);        // 億ユーロ
+      const p1TaxOku  = p1TaxEur * EUR_JPY;             // 億円
+
+      const dstTaxEur = jpRev * (dst / 100);            // 億ユーロ
+      const dstTaxOku = dstTaxEur * EUR_JPY;            // 億円
+
+      if (eligible) {
+        resElig.textContent = '適用対象 ✓';
+        resElig.className = 'metric-val text-green';
+      } else if (!passRev && passMar) {
+        resElig.textContent = '対象外(売上不足)';
+        resElig.className = 'metric-val text-amber';
+      } else if (passRev && !passMar) {
+        resElig.textContent = '対象外(利益率≦10%)';
+        resElig.className = 'metric-val text-red';
+      } else {
+        resElig.textContent = '対象外(両要件未達)';
+        resElig.className = 'metric-val text-red';
+      }
+
+      resP1Tax.textContent  = Math.round(p1TaxOku).toLocaleString() + '億円';
+      resDstTax.textContent = Math.round(dstTaxOku).toLocaleString() + '億円';
+      resP1Tax.className    = 'metric-val ' + (eligible ? 'text-green' : 'text-red');
+
+      if (eligible) {
+        const ratio = p1TaxOku > 0 ? (dstTaxOku / p1TaxOku) : 0;
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【利益A適用対象：市場国へ残余利益の25%を再配分】</strong> 連結利益 ' + globalProfit.toFixed(1) + '億€のうち、10%超過分（残余利益 ' + residualProfit.toFixed(1) + '億€）の25%（<strong>' + amountAPool.toFixed(1) + '億€</strong>）が市場国へ配分されます。日本の取り分は課税ベース <strong>' + jpBaseEur.toFixed(2) + '億€</strong>（推定税収 <strong>' + Math.round(p1TaxOku).toLocaleString() + '億円</strong>）となり、従来「PEなし＝ゼロ」だった課税権を回復します。一方、独自DST（' + dst.toFixed(1) + '%）は売上高に直接課すため税収は <strong>' + Math.round(dstTaxOku).toLocaleString() + '億円</strong>（利益Aの約' + ratio.toFixed(1) + '倍）に上りますが、米国との通商摩擦リスクを伴います。';
+      } else if (!passRev && passMar) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【高収益だが「売上200億ユーロ超」の壁で利益Aは対象外】</strong> 利益率 ' + mar + '% という極めて高い収益力を持つ企業ですが、現行の売上閾値（200億€）に届かないため利益Aの配分は <strong>0円</strong> です（※導入7年後の「100億€基準引き下げ」が実現すれば対象化）。一方、国内売上ベースのDSTなら <strong>' + Math.round(dstTaxOku).toLocaleString() + '億円</strong> を捕捉できます。';
+      } else {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【利益率10%以下のため利益Aは完全対象外】</strong> 売上規模が大きくても、製造業や薄利多売モデルのように税引前利益率が10%以下（現在 ' + mar + '%）の企業には残余利益が発生せず、利益Aによる再配分は <strong>0円</strong> となります（超巨大デジタル独占企業を狙い撃ちにする設計のため）。';
+      }
+
+      drawSvg(eligible, globalProfit, routineProfit, keepResProfit, amountAPool, p1TaxOku, dstTaxOku, rev, mar);
+    }
+
+    function drawSvg(eligible, totP, routP, keepRes, amtA, p1Oku, dstOku, rev, mar) {
+      let html = '';
+
+      // LEFT PANEL: Profit Slice Breakdown (Stacked vertical bar)
+      html += `<text x="116" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">連結利益の配分スライス</text>`;
+      const baseLineY = 224, maxH = 166;
+      const barX = 72, barW = 88;
+
+      html += `<line x1="28" y1="${baseLineY}" x2="208" y2="${baseLineY}" stroke="#475569" stroke-width="1.3" />`;
+
+      if (totP > 0) {
+        const hRout = (routP / totP) * maxH;
+        const hKeep = eligible ? (keepRes / totP) * maxH : ((totP - routP) / totP) * maxH;
+        const hAmtA = eligible ? (amtA / totP) * maxH : 0;
+
+        // Bottom: Routine 10%
+        html += `<rect x="${barX}" y="${(baseLineY - hRout).toFixed(1)}" width="${barW}" height="${hRout.toFixed(1)}" fill="#64748b" />`;
+        if (hRout > 18) {
+          html += `<text x="${barX + barW / 2}" y="${(baseLineY - hRout / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">通常10%</text>`;
+        }
+
+        // Middle: Retained Residual (75% or 100% if ineligible)
+        if (hKeep > 1) {
+          const yKeep = baseLineY - hRout - hKeep;
+          html += `<rect x="${barX}" y="${yKeep.toFixed(1)}" width="${barW}" height="${hKeep.toFixed(1)}" fill="#7c3aed" />`;
+          if (hKeep > 18) {
+            html += `<text x="${barX + barW / 2}" y="${(yKeep + hKeep / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${eligible ? '残余75%' : '全額拠点国'}</text>`;
+          }
+        }
+
+        // Top: Amount A (25% of residual)
+        if (hAmtA > 1) {
+          const yAmtA = baseLineY - hRout - hKeep - hAmtA;
+          html += `<rect x="${barX}" y="${yAmtA.toFixed(1)}" width="${barW}" height="${hAmtA.toFixed(1)}" fill="#059669" />`;
+          if (hAmtA > 16) {
+            html += `<text x="${barX + barW / 2}" y="${(yAmtA + hAmtA / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">利益A 25%</text>`;
+          }
+        }
+
+        // Top total label
+        html += `<text x="${barX + barW / 2}" y="${(baseLineY - maxH - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">連結利益 ${totP.toFixed(0)}億€</text>`;
+      }
+
+      // Eligibility badge under bar
+      const eBg = eligible ? '#d1fae5' : '#ffe4e6';
+      const eTx = eligible ? '#065f46' : '#9f1239';
+      const eMsg = eligible ? `✅ 利益Aプール：${amtA.toFixed(1)}億€` : `❌ 利益A対象外（0億€）`;
+      html += `<rect x="28" y="234" width="176" height="24" rx="5" fill="${eBg}" />`;
+      html += `<text x="116" y="250" text-anchor="middle" font-size="9.5" font-weight="800" fill="${eTx}">${eMsg}</text>`;
+
+      // Divider
+      html += `<line x1="226" y1="14" x2="226" y2="256" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />`;
+
+      // RIGHT PANEL: Japan Estimated Tax Revenue Comparison (Horizontal bars)
+      const rx = 242, rW = 216;
+      html += `<text x="350" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">日本の推定税収比較（億円）</text>`;
+
+      const maxTax = Math.max(50, p1Oku, dstOku) * 1.15;
+
+      // Bar 1: Traditional (PEなし = 0)
+      html += `<text x="${rx}" y="52" font-size="10" font-weight="700" fill="#475569">① 従来原則（PEなし・租税回避）</text>`;
+      html += `<rect x="${rx}" y="60" width="${rW}" height="22" rx="4" fill="#e2e8f0" />`;
+      html += `<rect x="${rx}" y="60" width="4" height="22" rx="2" fill="#94a3b8" />`;
+      html += `<text x="${rx + 12}" y="75" font-size="10" font-weight="800" fill="#64748b">ほぼ 0億円（課税権なし）</text>`;
+
+      // Bar 2: Pillar One Amount A
+      const p1W = Math.max(eligible ? 8 : 4, (p1Oku / maxTax) * rW);
+      html += `<text x="${rx}" y="112" font-size="10" font-weight="800" fill="#065f46">② OECD第1の柱「利益A」（国際協調）</text>`;
+      html += `<rect x="${rx}" y="120" width="${rW}" height="24" rx="4" fill="#e2e8f0" />`;
+      html += `<rect x="${rx}" y="120" width="${p1W.toFixed(1)}" height="24" rx="4" fill="${eligible ? '#059669' : '#e11d48'}" />`;
+      html += `<text x="${rx + rW}" y="157" text-anchor="end" font-size="10.5" font-weight="800" fill="${eligible ? '#059669' : '#e11d48'}">${Math.round(p1Oku).toLocaleString()}億円</text>`;
+
+      // Bar 3: Unilateral DST
+      const dstW = Math.max(8, (dstOku / maxTax) * rW);
+      html += `<text x="${rx}" y="182" font-size="10" font-weight="800" fill="#b45309">③ 独自DST課税（国内売上直接課税）</text>`;
+      html += `<rect x="${rx}" y="190" width="${rW}" height="24" rx="4" fill="#e2e8f0" />`;
+      html += `<rect x="${rx}" y="190" width="${dstW.toFixed(1)}" height="24" rx="4" fill="#d97706" />`;
+      html += `<text x="${rx + rW}" y="227" text-anchor="end" font-size="10.5" font-weight="800" fill="#b45309">${Math.round(dstOku).toLocaleString()}億円</text>`;
+
+      // Bottom Note
+      html += `<rect x="${rx}" y="236" width="${rW}" height="22" rx="5" fill="#eff6ff" stroke="#bfdbfe" />`;
+      html += `<text x="${rx + rW / 2}" y="250.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">※利益Bは売上閾値なし（販売子会社ROS標準化）</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      revInput.value = p.rev;
+      marInput.value = p.mar;
+      jpInput.value  = p.jp;
+      citInput.value = p.cit;
+      dstInput.value = p.dst;
+      updateSim();
+    }
+
+    [revInput, marInput, jpInput, citInput, dstInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
