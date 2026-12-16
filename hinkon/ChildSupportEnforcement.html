@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：諸外国における「養育費の公的立替払い・行政による強制徴収制度」の実例――北欧・独仏・米・韓の比較と日本（2026年民法改正後）の課題</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --crimson: #881337;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--crimson);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #fecdd3;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #881337 48%, #0f766e 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+    }
+
+    .badge-rose {
+      background: rgba(244, 63, 94, 0.36);
+      color: #ffe4e6;
+    }
+
+    h1 {
+      font-size: 1.86rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: var(--rose);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 1.3rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 0.75rem;
+      padding: 1rem 1.05rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--crimson);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 2-Step Banner */
+    .step2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .step2-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step2-card {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border: 2px solid #6ee7b7;
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+    }
+
+    .step2-card.step-enforce {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-color: #93c5fd;
+    }
+
+    .step2-tag {
+      display: inline-block;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.16rem 0.62rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .step2-card.step-enforce .step2-tag {
+      background: var(--navy);
+    }
+
+    .step2-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .step2-card p {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Country Cards & Tables */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.card-navy { border-top-color: var(--navy); }
+    .info-card.card-amber { border-top-color: var(--accent); }
+    .info-card.card-purple { border-top-color: var(--purple); }
+    .info-card.card-rose { border-top-color: var(--rose); }
+
+    .info-card h4 {
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 0.95rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 9999px;
+    }
+
+    .pill-navy {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 9999px;
+    }
+
+    .pill-rose {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 9999px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 9999px;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-crimson {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .callout-crimson .callout-title { color: var(--crimson); }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    /* Interactive Simulator */
+    .sim-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #fda4af;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-header {
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--crimson);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #fda4af;
+      color: var(--crimson);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--rose);
+      color: #ffffff;
+      border-color: var(--rose);
+    }
+
+    .preset-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+      gap: 0.5rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--crimson);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--rose);
+    }
+
+    .btn-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.42rem;
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 560px) {
+      .btn-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      padding: 0.48rem 0.4rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      line-height: 1.3;
+    }
+
+    .opt-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green { color: var(--emerald); }
+    .text-red { color: var(--rose); }
+    .text-amber { color: var(--accent); }
+    .text-navy { color: var(--navy); }
+
+    .status-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第4・5章 補論</span>
+        <span class="badge badge-sub">子どもの貧困・比較家族法</span>
+        <span class="badge badge-rose">公的立替払い ＆ 行政強制徴収</span>
+      </div>
+      <h1>諸外国における「養育費の公的立替払い・行政による強制徴収制度」の実例</h1>
+      <p class="lead">日本の母子世帯は就業率86.3%（世界最高水準）でありながら、養育費受給率わずか28.1%・相対的貧困率44.5〜44.7%というOECD最悪水準に沈む――スウェーデン・ドイツ・フランス・アメリカ・韓国（2025年先支給制）が実装した「行政介入モデル」と、2026年4月改正民法後も残る日本の構造的課題を完全比較</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>「公的立替払い」と「行政による強制徴収」の2段階セットとは何か？</h2>
+      </div>
+
+      <p>欧米先進国や韓国では、養育費の不払いは単なる「元夫婦間の私的トラブル」ではなく、<strong>「子どもの生存権と発達権を侵害する重大な社会問題」</strong>と位置づけられています。そのため、ひとり親本人に回収の苦労を背負わせるのではなく、行政が前面に立つ以下の<strong>2段階セット</strong>が標準となっています。</p>
+
+      <div class="step2-grid">
+        <div class="step2-card">
+          <span class="step2-tag">第1段階：子どもの生活防衛</span>
+          <h4>① 公的立替払い（先支給）</h4>
+          <p>非同居親が養育費を支払わない場合、まず国・自治体などの公的機関が子どもへ一定額の養育費を<strong>確実に立て替えて支給</strong>する。これにより、元配偶者が行方不明や不払いでも、子どもの生活費が1ヶ月も途切れない。</p>
+        </div>
+        <div class="step2-card step-enforce">
+          <span class="step2-tag">第2段階：公権力による回収</span>
+          <h4>② 行政による強制徴収（求償・天引き）</h4>
+          <p>立替払いと同時に取り立てる権利（求償権）が行政へ移転。国税や社会保険料の徴収と同様に、<strong>社会保障番号・マイナンバー・税務情報と連動</strong>して行政が勤務先から給与を自動天引き・還付金差押え・免許停止等で強制回収する。</p>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">44.5〜44.7%</div>
+          <div class="stat-label">日本のひとり親世帯の相対的貧困率<br>（OECD加盟国で最悪水準）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">86.3%</div>
+          <div class="stat-label">日本の母子世帯の就業率<br>（世界最高水準で働いている）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">わずか 28.1%</div>
+          <div class="stat-label">日本の母子世帯の養育費受給率<br>（約7割以上が不払い・未取決め）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>主要5カ国の実施例マトリクス（スウェーデン・ドイツ・フランス・アメリカ・韓国）vs 日本</h2>
+      </div>
+
+      <p>海外の先進事例は、大きく<strong>「欧州・韓国の公的立替払い＋行政強制徴収型」</strong>と、<strong>「アメリカの専門強制庁による給与自動天引き＋強力行政制裁型」</strong>に分かれます。とりわけ同じ東アジア圏の韓国は、2025年7月から国による「養育費先支給制」を本格導入し、日本を大きく先行しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>国名・担当機関</th>
+              <th>制度類型</th>
+              <th>公的立替払い<br>（先支給）</th>
+              <th>行政による強制徴収・制裁の具体手法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🇸🇪 スウェーデン</strong><br>社会保険庁<br><span style="font-size:0.78rem; color:#64748b;">(Försäkringskassan)</span></td>
+              <td><span class="pill-green">立替＋行政徴収</span></td>
+              <td>あり（Underhållsstöd：社会保険庁が子どもへ定額支給）</td>
+              <td>立替と同時に求償権が国へ移転。執行庁を通じて国税同様に給与差押え等で強制回収。</td>
+            </tr>
+            <tr>
+              <td><strong>🇩🇪 ドイツ</strong><br>青年局<br><span style="font-size:0.78rem; color:#64748b;">(Jugendamt)</span></td>
+              <td><span class="pill-green">立替＋行政徴収</span></td>
+              <td>あり（Unterhaltsvorschuss：最低扶養料を公的立替）</td>
+              <td>子どもの権利専門機関である青年局が資産調査・求償権行使・法的強制回収を一貫代行。</td>
+            </tr>
+            <tr>
+              <td><strong>🇫🇷 フランス</strong><br>家族給付金庫内 <strong>ARIPA</strong><br><span style="font-size:0.78rem; color:#64748b;">(CAF / ARIPA)</span></td>
+              <td><span class="pill-green">仲介＋立替＋徴収</span></td>
+              <td>あり（未払い発生時に即座に家族支援手当として立替）</td>
+              <td><strong>行政が元夫婦の間に入って毎月の受払いを自動仲介</strong>（DV被害者保護に絶大な効果）。未払い時は給与・口座から直接強制徴収。</td>
+            </tr>
+            <tr>
+              <td><strong>🇺🇸 アメリカ</strong><br>各州 養育費強制庁<br><span style="font-size:0.78rem; color:#64748b;">(Child Support Enforcement)</span></td>
+              <td><span class="pill-navy">自動天引き＋制裁</span></td>
+              <td>原則なし（連邦・州の強力徴収に特化）</td>
+              <td>SSNと全国新規雇用者登録DBで転職先を自動追跡し<strong>裁判所不要で給与自動天引き</strong>。所得税還付金差押え・<strong>運転免許停止・パスポート発給拒否</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>🇰🇷 韓国</strong><br>養育費履行管理院<br><span style="font-size:0.78rem; color:#64748b;">（2025年7月 先支給制開始）</span></td>
+              <td><span class="pill-green">立替＋行政制裁</span></td>
+              <td>あり（2025年7月より子1人<strong>月20万ウォン</strong>を国が先支給）</td>
+              <td>債務者同意不要の財産照会、国税徴収例による強制回収に加え、<strong>運転免許停止・出国禁止・名簿公開・刑事罰</strong>をパッケージ運用。</td>
+            </tr>
+            <tr>
+              <td><strong>🇯🇵 日本（現行）</strong><br>専門の徴収行政機関なし<br><span style="font-size:0.78rem; color:#64748b;">（2026年4月 改正民法施行）</span></td>
+              <td><span class="pill-rose">民事・自己責任型</span></td>
+              <td><span class="pill-rose">なし（見送り）</span><br>※一部自治体の保証料補助のみ</td>
+              <td>2026年4月に法定養育費（月2万円）・先取特権（上限月8万円）を創設したものの、<strong>ひとり親本人が自力で裁判所へ強制執行を申し立てる構造</strong>のまま。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>2026年4月施行の改正民法（法定養育費・先取特権）の前進と「それでも残る3つの壁」</h2>
+      </div>
+
+      <p>日本でも2024年成立・<strong>2026年4月1日施行の改正民法</strong>により、①離婚時に取り決めがなくても子1人あたり月額2万円を請求できる<strong>「法定養育費」</strong>、②公正証書がなくても合意書面等で給与等を優先差押えできる<strong>「先取特権（上限月8万円）」</strong>が創設されました。しかし、諸外国の行政介入モデルと比較すると、依然として以下の3つの構造的限界が残っています。</p>
+
+      <div class="card-grid">
+        <div class="info-card card-rose">
+          <h4>🧱 1.「自力回収・自己責任」の壁</h4>
+          <p>先取特権が認められても、行政が代行してくれるわけではありません。日々の仕事とワンオペ育児に追われるひとり親本人が、弁護士費用や時間を工面し、裁判所へ情報取得や強制執行を申し立てる心理的・経済的負担は極めて重いままです。</p>
+        </div>
+        <div class="info-card card-amber">
+          <h4>🚨 2. DV被害・転職逃亡・無資力の壁</h4>
+          <p>DV（家庭内暴力）で離婚した場合、元配偶者と直接交渉・請求すること自体が生命の危険に直結します。また、相手が転職や無職・資産隠しで逃げた場合、公的立替払いがなければ子どもの手元には1円も届きません。</p>
+        </div>
+        <div class="info-card card-navy">
+          <h4>📉 3. 法定養育費「月2万円」の水準限界</h4>
+          <p>法定養育費の月2万円は、あくまで暫定的な最低ラインに過ぎず、現実の育児・教育費には到底足りません。フランスのARIPAや韓国の先支給制のように、行政が標準額の仲介・立替と強力な徴収を一体運用して初めて貧困率は下がります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Interactive Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>インタラクティブ図解：「民事自己責任型 vs 行政立替・強制徴収型」ひとり親貧困脱出シミュレーター</h2>
+      </div>
+
+      <p>制度モデル（日本現行／米国型行政徴収／北欧・独仏・韓の公的立替＋行政強制徴収）、ひとり親の年間就労収入、子どもの人数、適正養育費、そして非同居親の不払いリスクを操作することで、<strong>行政の介入構造の違いが「ひとり親世帯の年間可処分所得と相対的貧困ライン突破」をどう決定づけるか</strong>を視覚的に検証できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🛡️ 養育費制度モデル ＆ ひとり親世帯・相対的貧困ライン脱出シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">プリセットで「日本現行（不払い放置）」と「第5章提言・公的立替＋行政強制徴収」を切り替えて比べてみてください。</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="loadPreset('jpFail', this)">🇯🇵 日本現行（平均就労236万・不払い発生）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('usEnforce', this)">🇺🇸 米国型（行政給与天引き・回収率大幅増）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('nordicKr', this)">🇸🇪🇰🇷 北欧・独仏・韓型（公的立替＋強制徴収）</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('lowPart', this)">🚨 非正規パート母子・子2人（立替あり vs なし）</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>① 養育費の回収・保障制度モデル</span>
+                <span class="control-val" id="sysVal">日本現行（民事）</span>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="opt-btn active" id="btnSysJp" onclick="setSys('jp')">🇯🇵 日本現行<br>（民事・立替なし）</button>
+                <button type="button" class="opt-btn" id="btnSysUs" onclick="setSys('us')">🇺🇸 米国型<br>（給与自動天引き）</button>
+                <button type="button" class="opt-btn" id="btnSysAdv" onclick="setSys('adv')">🇸🇪🇰🇷 立替＋強制徴収<br>（第5章提言）</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>② ひとり親の年間就労収入（母子平均236万円）</span>
+                <span class="control-val" id="incVal">236万円</span>
+              </div>
+              <input type="range" id="incInput" min="120" max="360" step="4" value="236">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>③ 子どもの人数（等価貧困ラインに連動）</span>
+                <span class="control-val" id="kidVal">2人（世帯3人）</span>
+              </div>
+              <input type="range" id="kidInput" min="1" max="3" step="1" value="2">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>④ 本来の適正養育費（子1人あたり月額）</span>
+                <span class="control-val" id="feeVal">4.0万円/月</span>
+              </div>
+              <input type="range" id="feeInput" min="2.0" max="8.0" step="0.5" value="4.0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>⑤ 非同居親の逃亡・不払いリスク</span>
+                <span class="control-val" id="defVal">80%（ほぼ不払い）</span>
+              </div>
+              <input type="range" id="defInput" min="0" max="100" step="10" value="80">
+            </div>
+          </div>
+
+          <!-- SVG Chart & Outputs -->
+          <div>
+            <div class="chart-panel">
+              <div class="chart-title">養育費の行政介入フロー（上）＆ 世帯可処分所得 vs 相対的貧困ライン（下）</div>
+              <svg id="csSvg" class="svg-chart" viewBox="0 0 480 272" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">実質受取・年間養育費</div>
+                <div class="metric-val text-red" id="resCs">19万円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">世帯の年間可処分所得<br><span style="font-weight:400; font-size:0.68rem;">（税・社保控除後＋手当＋養育費）</span></div>
+                <div class="metric-val text-red" id="resDisp">222万円</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">相対的貧困ラインとの差<br><span style="font-weight:400; font-size:0.68rem;">（世帯規模調整後）</span></div>
+                <div class="metric-val text-red" id="resGap">▲18万円</div>
+              </div>
+            </div>
+
+            <div class="status-box status-red" id="statusBox">
+              診断メッセージを読み込み中...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>政策的インプリケーション――日本版「子ども養育費庁（仮称）」の設計</h2>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">🌱 2026年民法改正を「通過点」とし、日本でも2段階セットを実装せよ</div>
+        <p style="margin-bottom: 0;">日本のひとり親世帯（母子世帯）は世界最高水準の86.3%が働いているにもかかわらず、約半数が相対的貧困に沈んでいます。フランスのARIPA、スウェーデンの社会保険庁、ドイツの青年局、アメリカの養育費強制庁、そして2025年に先支給制へ踏み切った韓国の経験が教える結論は明確です。<strong>①マイナンバー・税務情報と連動した行政専門機関による「公的立替払い＋給与自動天引き・還付金差押え」の2段階セット</strong>を確立し、養育費の不払いから子どもの生存権を完全に切り離すことこそ、日本の子どもの貧困を断ち切る最も即効性の高い改革なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>出典・参考文献・公的資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>こども家庭庁・厚生労働省：</strong>『令和3年度全国ひとり親世帯等調査』『国民生活基礎調査』
+          <span class="badge-no-link">国内公的統計</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">母子世帯の就業率86.3%、平均年間就労収入236万円、養育費受給率28.1%、ひとり親世帯相対的貧困率44.5〜44.7%の一次統計。</span>
+        </li>
+        <li>
+          <strong>法務省：</strong>『民法等の一部を改正する法律（令和6年法律第33号・2026年4月1日施行）』概要資料・法務省令
+          <span class="badge-no-link">国内現行法令</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">法定養育費（子1人あたり月額2万円）および養育費債権への先取特権付与（上限月額8万円）の法制詳細。</span>
+        </li>
+        <li>
+          <strong>国立国会図書館 調査及び立法考査局・法務省調査研究：</strong>『諸外国における養育費の確保・立替払い・行政徴収制度に関する調査研究』
+          <span class="badge-no-link">比較法公的調査</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">スウェーデン社会保険庁（Försäkringskassan）、ドイツ青年局（Jugendamt）、フランスCAF/ARIPA、米国州養育費強制庁の制度比較。</span>
+        </li>
+        <li>
+          <strong>韓国女性家族部・韓国養育費履行管理院：</strong>『養育費履行確保及び支援に関する法律改正・養育費先支給制（2025年7月施行）案内資料』
+          <span class="badge-no-link">韓国政府一次資料</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">子1人月20万ウォンの国による先支給（立替払い）と、債務者同意不要の財産照会・国税徴収例による強制回収・行政制裁の概要。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Child Support & Single-Parent Poverty Simulator -->
+  <script>
+    const BASE_POVERTY_1 = 127; // 万円（日本の単身等価可処分所得中央値50%の目安）
+
+    const presets = {
+      jpFail:    { sys: 'jp',  inc: 236, kid: 2, fee: 4.0, def: 80 },
+      usEnforce: { sys: 'us',  inc: 236, kid: 2, fee: 4.0, def: 80 },
+      nordicKr:  { sys: 'adv', inc: 236, kid: 2, fee: 4.0, def: 80 },
+      lowPart:   { sys: 'adv', inc: 168, kid: 2, fee: 4.0, def: 90 }
+    };
+
+    let sys = 'jp';
+
+    const incInput = document.getElementById('incInput');
+    const kidInput = document.getElementById('kidInput');
+    const feeInput = document.getElementById('feeInput');
+    const defInput = document.getElementById('defInput');
+
+    const sysVal = document.getElementById('sysVal');
+    const incVal = document.getElementById('incVal');
+    const kidVal = document.getElementById('kidVal');
+    const feeVal = document.getElementById('feeVal');
+    const defVal = document.getElementById('defVal');
+
+    const btnSysJp  = document.getElementById('btnSysJp');
+    const btnSysUs  = document.getElementById('btnSysUs');
+    const btnSysAdv = document.getElementById('btnSysAdv');
+
+    const resCs     = document.getElementById('resCs');
+    const resDisp   = document.getElementById('resDisp');
+    const resGap    = document.getElementById('resGap');
+    const statusBox = document.getElementById('statusBox');
+    const svgEl     = document.getElementById('csSvg');
+
+    function setSys(s) {
+      sys = s;
+      btnSysJp.classList.toggle('active', s === 'jp');
+      btnSysUs.classList.toggle('active', s === 'us');
+      btnSysAdv.classList.toggle('active', s === 'adv');
+      updateSim();
+    }
+
+    function updateSim() {
+      const inc = parseInt(incInput.value, 10);    // 万円
+      const kid = parseInt(kidInput.value, 10);    // 1..3
+      const fee = parseFloat(feeInput.value);      // 万円/月/子
+      const def = parseInt(defInput.value, 10);    // % default risk
+
+      sysVal.textContent = sys === 'jp' ? '日本現行（民事）' : (sys === 'us' ? '米国型（行政天引き）' : '公的立替＋強制徴収');
+      incVal.textContent = inc + '万円';
+      kidVal.textContent = kid + '人（世帯' + (kid + 1) + '人）';
+      feeVal.textContent = fee.toFixed(1) + '万円/月';
+      defVal.textContent = def + '%' + (def >= 70 ? '（高リスク）' : def >= 30 ? '（中リスク）' : '（低リスク）');
+
+      // OECD square-root equivalence scale poverty line (万円): 127 * sqrt(1 + kid)
+      const povLine = BASE_POVERTY_1 * Math.sqrt(1 + kid);
+
+      // Net disposable wage + standard child allowance/welfare estimate (approx 0.78*inc + child allowances ~ 28*kid*factor)
+      const netWork = inc * 0.79;
+      const allowance = (kid * 12) + Math.max(0, (280 - inc) * 0.22); // child allowance + partial single-parent allowance
+
+      // Annual full child support due (万円)
+      const fullCS = fee * 12 * kid;
+
+      // Actual annual child support received by household depending on system
+      let receivedCS = 0;
+      let publicAdv  = 0;
+      let recoveredRate = 0;
+      if (sys === 'jp') {
+        // Civil self-enforcement: only voluntary payers + tiny fraction of enforced defaulters (~15% of defaulters)
+        const paidFrac = (1 - def / 100) + (def / 100) * 0.15;
+        receivedCS = fullCS * paidFrac;
+        recoveredRate = paidFrac * 100;
+      } else if (sys === 'us') {
+        // Administrative wage withholding & sanctions recover ~72% of defaulters automatically
+        const paidFrac = (1 - def / 100) + (def / 100) * 0.72;
+        receivedCS = fullCS * paidFrac;
+        recoveredRate = paidFrac * 100;
+      } else {
+        // Public advance payment (guarantees up to 4.0万円/月/子 ceiling or fullCS) + admin enforcement recovers ~75% for treasury
+        const floorPerKid = Math.min(fee, 4.0) * 12 * kid;
+        const voluntary = fullCS * (1 - def / 100);
+        const enforced  = fullCS * (def / 100) * 0.75;
+        receivedCS = Math.max(floorPerKid, voluntary + enforced);
+        publicAdv  = Math.max(0, receivedCS - voluntary);
+        recoveredRate = ((voluntary + enforced) / Math.max(1, fullCS)) * 100;
+      }
+
+      const totalDisp = netWork + allowance + receivedCS;
+      const gap = totalDisp - povLine;
+
+      resCs.textContent   = Math.round(receivedCS) + '万円/年';
+      resDisp.textContent = Math.round(totalDisp) + '万円/年';
+      resGap.textContent  = (gap >= 0 ? '+' : '▲') + Math.abs(Math.round(gap)) + '万円';
+
+      resCs.className   = 'metric-val ' + (receivedCS >= fullCS * 0.75 ? 'text-green' : receivedCS >= fullCS * 0.4 ? 'text-amber' : 'text-red');
+      resDisp.className = 'metric-val ' + (gap >= 20 ? 'text-green' : gap >= 0 ? 'text-amber' : 'text-red');
+      resGap.className  = 'metric-val ' + (gap >= 20 ? 'text-green' : gap >= 0 ? 'text-amber' : 'text-red');
+
+      if (sys === 'adv' && gap >= 0) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【公的立替払い＋行政強制徴収で貧困ラインを確実に突破！】</strong> 非同居親の不払いリスクが ' + def + '% あっても、行政が子どもへ年間 <strong>' + Math.round(receivedCS) + '万円</strong> を途切れなく保障し、元配偶者との直接対立も回避できます。世帯可処分所得は <strong>' + Math.round(totalDisp) + '万円</strong>（貧困ライン ' + Math.round(povLine) + '万円に対し <strong>+' + Math.round(gap) + '万円</strong>）へ到達し、行政が事後に給与天引き等で約 ' + Math.round(recoveredRate) + '% を回収します。';
+      } else if (sys === 'us' && gap >= 0) {
+        statusBox.className = 'status-box status-green';
+        statusBox.innerHTML = '<strong>【米国型・行政給与天引きで回収率が大幅改善】</strong> 裁判所を通さない自動天引きと行政制裁により、実質受取養育費は年間 <strong>' + Math.round(receivedCS) + '万円</strong>（回収率約 ' + Math.round(recoveredRate) + '%）へ急増し、貧困ライン（' + Math.round(povLine) + '万円）を上回りました。ただし相手が無資力の場合は立替がないため途切れるリスクが残ります。';
+      } else if (gap < 0) {
+        statusBox.className = 'status-box status-red';
+        statusBox.innerHTML = '<strong>【相対的貧困ライン割れ（▲' + Math.abs(Math.round(gap)) + '万円の生活赤字）】</strong> 親が必死に働いて年収 ' + inc + '万円を稼いでも、' + (sys === 'jp' ? '養育費が民事自己責任に放置されて年間わずか <strong>' + Math.round(receivedCS) + '万円</strong> しか届かず、' : '低賃金と子育て負担が重なり、') + '世帯可処分所得（<strong>' + Math.round(totalDisp) + '万円</strong>）は相対的貧困ライン（<strong>' + Math.round(povLine) + '万円</strong>）を下回ります。公的立替払いと最低賃金・住宅支援の併用が急務です。';
+      } else {
+        statusBox.className = 'status-box status-warn';
+        statusBox.innerHTML = '<strong>【ギリギリ貧困ライン上だが極めて不安定】</strong> 世帯可処分所得（' + Math.round(totalDisp) + '万円）は貧困ライン（' + Math.round(povLine) + '万円）をかろうじて超えていますが、養育費の不払いや親の体調不良が起きれば即座に貧困へ転落する脆弱な状態です。';
+      }
+
+      drawSvg(sys, netWork, allowance, receivedCS, totalDisp, povLine, def, recoveredRate);
+    }
+
+    function drawSvg(sys, netWork, allow, rCS, totD, povL, def, recRate) {
+      let html = '';
+
+      // TOP HALF: 3-Party Institutional Flow (y: 12..118)
+      const isAdv = sys === 'adv';
+      const isUs  = sys === 'us';
+      const isJp  = sys === 'jp';
+
+      // Left Node: Non-custodial Parent
+      html += `<rect x="14" y="26" width="114" height="68" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" />`;
+      html += `<text x="71" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">非同居親（義務者）</text>`;
+      html += `<text x="71" y="65" text-anchor="middle" font-size="9" font-weight="700" fill="#e11d48">不払いリスク ${def}%</text>`;
+      html += `<text x="71" y="81" text-anchor="middle" font-size="8" fill="#64748b">${isJp ? '転職・逃亡で回避容易' : '税務・給与情報で追跡'}</text>`;
+
+      // Center Node: Administrative Agency
+      const agBg = isJp ? '#f1f5f9' : (isAdv ? '#0f766e' : '#1e3a8a');
+      const agBr = isJp ? '#cbd5e1' : agBg;
+      const agTx = isJp ? '#94a3b8' : '#ffffff';
+      html += `<rect x="174" y="18" width="132" height="84" rx="9" fill="${agBg}" stroke="${agBr}" stroke-width="1.6" />`;
+      html += `<text x="240" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="${agTx}">${isJp ? '行政機関（不介入）' : (isAdv ? '専門行政機関' : '養育費強制庁')}</text>`;
+      html += `<text x="240" y="59" text-anchor="middle" font-size="8.6" font-weight="700" fill="${isJp ? '#94a3b8' : '#fef08a'}">${isJp ? '民事自己責任モデル' : (isAdv ? '①公的立替＋②強制徴収' : '給与自動天引き＋制裁')}</text>`;
+      html += `<text x="240" y="76" text-anchor="middle" font-size="8" fill="${isJp ? '#94a3b8' : '#e2e8f0'}">${isJp ? '立替なし・天引きなし' : '回収率 約' + Math.round(recRate) + '%'}</text>`;
+      html += `<text x="240" y="92" text-anchor="middle" font-size="7.8" fill="${isJp ? '#94a3b8' : '#ccfbf1'}">${isAdv ? '北欧・独仏・韓国型' : (isUs ? 'アメリカ型' : '2026年改正後も自力執行')}</text>`;
+
+      // Right Node: Single Parent & Child
+      const spBr = totD >= povL ? '#059669' : '#e11d48';
+      const spBg = totD >= povL ? '#ecfdf5' : '#fff1f2';
+      html += `<rect x="352" y="26" width="114" height="68" rx="8" fill="${spBg}" stroke="${spBr}" stroke-width="1.8" />`;
+      html += `<text x="409" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">ひとり親・子ども</text>`;
+      html += `<text x="409" y="66" text-anchor="middle" font-size="9.8" font-weight="800" fill="${spBr}">受取 ${Math.round(rCS)}万円/年</text>`;
+      html += `<text x="409" y="82" text-anchor="middle" font-size="8" fill="#475569">${isAdv ? '直接交渉不要・DV保護' : (isJp ? '自力で差押え申立て' : '行政が天引き送金')}</text>`;
+
+      // Arrows
+      if (isJp) {
+        // Direct dashed weak red arrow bypassing agency
+        html += `<path d="M 71 94 Q 240 124 409 94" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4" />`;
+        html += `<polygon points="404,90 412,94 406,100" fill="#e11d48" />`;
+        html += `<text x="240" y="116" text-anchor="middle" font-size="8.6" font-weight="800" fill="#be123c">元配偶者へ直接請求（不払い放置・DVリスク・法的負担）</text>`;
+      } else {
+        // Left -> Center (Enforcement)
+        html += `<line x1="128" y1="60" x2="167" y2="60" stroke="#1e3a8a" stroke-width="2.5" />`;
+        html += `<polygon points="166,55 174,60 166,65" fill="#1e3a8a" />`;
+        html += `<text x="150" y="51" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a8a">②強制徴収</text>`;
+
+        // Center -> Right (Advance Payment / Transfer)
+        html += `<line x1="306" y1="60" x2="345" y2="60" stroke="#059669" stroke-width="2.5" />`;
+        html += `<polygon points="344,55 352,60 344,65" fill="#059669" />`;
+        html += `<text x="329" y="51" text-anchor="middle" font-size="8" font-weight="800" fill="#059669">${isAdv ? '①公的立替' : '自動送金'}</text>`;
+      }
+
+      // Divider
+      html += `<line x1="16" y1="130" x2="464" y2="130" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />`;
+
+      // BOTTOM HALF: Disposable Income Stacked Bar vs Relative Poverty Line (y: 144..262)
+      const bx = 24, bW = 432, maxInc = 420;
+      const xMap = v => bx + Math.min(1, v / maxInc) * bW;
+
+      html += `<text x="${bx}" y="150" font-size="10.5" font-weight="800" fill="#0f172a">世帯年間可処分所得の構成 vs 相対的貧困ライン（${Math.round(povL)}万円）</text>`;
+
+      const wWork = (netWork / maxInc) * bW;
+      const wAllw = (allow / maxInc) * bW;
+      const wCS   = (rCS / maxInc) * bW;
+      const barY = 166, barH = 34;
+
+      const workDrawW = Math.max(0, Math.min(bW, wWork));
+      const allwDrawW = Math.max(0, Math.min(bW - workDrawW, wAllw));
+      const csStart   = bx + workDrawW + allwDrawW;
+      const csDrawW   = Math.max(0, Math.min(bW - workDrawW - allwDrawW, wCS));
+
+      html += `<rect x="${bx}" y="${barY}" width="${bW}" height="${barH}" rx="5" fill="#e2e8f0" />`;
+      html += `<rect x="${bx}" y="${barY}" width="${workDrawW.toFixed(1)}" height="${barH}" fill="#3b82f6" />`;
+      html += `<rect x="${(bx + workDrawW).toFixed(1)}" y="${barY}" width="${allwDrawW.toFixed(1)}" height="${barH}" fill="#94a3b8" />`;
+      if (csDrawW > 1) {
+        html += `<rect x="${csStart.toFixed(1)}" y="${barY}" width="${csDrawW.toFixed(1)}" height="${barH}" fill="${isAdv ? '#059669' : '#0d9488'}" />`;
+      }
+
+      // Segment labels
+      if (workDrawW > 68) html += `<text x="${(bx + workDrawW / 2).toFixed(1)}" y="${barY + 21}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">就労手取 ${Math.round(netWork)}万</text>`;
+      if (csDrawW > 52)   html += `<text x="${(csStart + csDrawW / 2).toFixed(1)}" y="${barY + 21}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">養育費 ${Math.round(rCS)}万</text>`;
+
+      // Poverty line vertical marker
+      const povX = xMap(povL);
+      html += `<line x1="${povX.toFixed(1)}" y1="${barY - 8}" x2="${povX.toFixed(1)}" y2="${barY + barH + 10}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="4,2" />`;
+      html += `<text x="${povX.toFixed(1)}" y="${barY + barH + 22}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">相対的貧困ライン (${Math.round(povL)}万)</text>`;
+
+      // Result Pill at bottom
+      const ok = totD >= povL;
+      html += `<rect x="${bx}" y="234" width="${bW}" height="26" rx="6" fill="${ok ? '#d1fae5' : '#ffe4e6'}" stroke="${ok ? '#10b981' : '#e11d48'}" stroke-width="1.3" />`;
+      html += `<text x="240" y="251" text-anchor="middle" font-size="10" font-weight="800" fill="${ok ? '#065f46' : '#9f1239'}">${ok ? '✅ 相対的貧困ラインを突破（世帯可処分所得 ' + Math.round(totD) + '万円／余裕 +' + Math.round(totD - povL) + '万円）' : '🚨 相対的貧困に陥る（世帯可処分所得 ' + Math.round(totD) + '万円／不足 ▲' + Math.round(povL - totD) + '万円）'}</text>`;
+
+      svgEl.innerHTML = html;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presets[key];
+      sys            = p.sys;
+      incInput.value = p.inc;
+      kidInput.value = p.kid;
+      feeInput.value = p.fee;
+      defInput.value = p.def;
+      btnSysJp.classList.toggle('active', sys === 'jp');
+      btnSysUs.classList.toggle('active', sys === 'us');
+      btnSysAdv.classList.toggle('active', sys === 'adv');
+      updateSim();
+    }
+
+    [incInput, kidInput, feeInput, defInput].forEach(el => {
+      el.addEventListener('input', updateSim);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateSim);
+  </script>
+</body>
+</html>
