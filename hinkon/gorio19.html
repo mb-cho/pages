@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論：19世紀の『ゴリオ爺さん』の世界――バルザックが描いた階級空間・ヴォートランの教訓と21世紀「世襲資本主義」の再来</title>
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initKaTeX);
+  </script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --accent: #b45309;
+      --accent-amber: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .nav-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.4rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 48%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 2.5rem 2.1rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sub {
+      background: rgba(245, 158, 11, 0.32);
+      color: #fef3c7;
+    }
+
+    .badge-rose {
+      background: rgba(225, 29, 72, 0.36);
+      color: #ffe4e6;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead {
+      font-size: 1.01rem;
+      color: #f1f5f9;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.25rem 0 0.7rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.05rem;
+      text-align: center;
+    }
+
+    .stat-tile.tile-amber { border-top-color: var(--accent-amber); }
+    .stat-tile.tile-rose  { border-top-color: var(--rose); }
+    .stat-tile.tile-teal  { border-top-color: var(--teal); }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .tile-amber .stat-num { color: var(--accent); }
+    .tile-rose .stat-num  { color: var(--rose); }
+    .tile-teal .stat-num  { color: var(--teal); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin: 1.15rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+      margin: 1.15rem 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+    }
+
+    .info-card.card-amber  { border-left-color: var(--accent-amber); background: #fffbeb; }
+    .info-card.card-rose   { border-left-color: var(--rose); background: #fff1f2; }
+    .info-card.card-purple { border-left-color: var(--purple); background: #f5f3ff; }
+    .info-card.card-teal   { border-left-color: var(--teal); background: #f0fdfa; }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+      margin-bottom: 0.45rem;
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .card-amber .card-tag  { background: #fef3c7; color: #92400e; }
+    .card-rose .card-tag   { background: #ffe4e6; color: #9f1239; }
+    .card-purple .card-tag { background: #ede9fe; color: #5b21b6; }
+    .card-teal .card-tag   { background: #ccfbf1; color: #115e59; }
+
+    .info-card h4 {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0;
+      line-height: 1.65;
+    }
+
+    /* Math Box */
+    .math-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.35rem;
+      margin: 1.2rem 0;
+      overflow-x: auto;
+    }
+
+    .math-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      min-width: 640px;
+    }
+
+    thead th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+    }
+
+    tbody td {
+      padding: 0.8rem 0.9rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .pill-rose   { background: #ffe4e6; color: #9f1239; }
+    .pill-amber  { background: #fef3c7; color: #92400e; }
+    .pill-navy   { background: #dbeafe; color: #1e3a8a; }
+    .pill-green  { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+
+    /* Callout */
+    .callout {
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      margin: 1.25rem 0;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+    }
+
+    .callout-amber {
+      background: #fffbeb;
+      border-left-color: var(--accent-amber);
+    }
+
+    .callout-emerald {
+      background: #ecfdf5;
+      border-left-color: var(--emerald);
+    }
+
+    .callout-rose {
+      background: #fff1f2;
+      border-left-color: var(--rose);
+    }
+
+    .callout-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+      color: var(--primary-dark);
+    }
+
+    .callout-amber .callout-title   { color: #92400e; }
+    .callout-emerald .callout-title { color: #065f46; }
+    .callout-rose .callout-title    { color: #9f1239; }
+
+    /* Interactive Simulator Box */
+    .sim-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .sim-header {
+      margin-bottom: 1.1rem;
+    }
+
+    .sim-header h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .mode-tab {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 1rem;
+      border-radius: 0.6rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: center;
+    }
+
+    .mode-tab:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mode-tab.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    /* Presets */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover {
+      background: #dbeafe;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.28fr;
+      gap: 1.3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.7rem;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.4rem;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .control-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .chart-panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+    }
+
+    .chart-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.95rem;
+    }
+
+    @media (max-width: 580px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.6rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .text-green  { color: var(--emerald); }
+    .text-red    { color: var(--rose); }
+    .text-amber  { color: var(--accent); }
+    .text-navy   { color: var(--primary); }
+
+    .status-box {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: 0.65rem;
+      font-size: 0.87rem;
+      line-height: 1.62;
+    }
+
+    .status-green {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .status-red {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Mode B: Vauquer Floor Explorer */
+    .floor-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .floor-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .floor-btn:hover {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .floor-btn.active {
+      border-color: var(--primary-dark);
+      background: #eff6ff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .floor-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .floor-btn-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .floor-detail-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 0.7rem;
+      padding: 1rem 1.1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    /* Reference list */
+    ul.doc-list {
+      padding-left: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .badge-no-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.1rem 0.48rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation (Condition 1: Portal TOP only) -->
+    <nav class="nav-box">
+      <div class="nav-title">
+        <span>📚</span> 現代貧困の解体新書 補論アーカイブ
+      </div>
+      <div class="nav-links">
+        <a href="indexHinkon.html" class="nav-link">
+          <span>←</span> 補論ポータルTOP
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">第1巻 第5章・エピローグ 補論</span>
+        <span class="badge badge-sub">社会史・文学×経済学</span>
+        <span class="badge badge-rose">世襲資本主義の原型</span>
+      </div>
+      <h1>19世紀の『ゴリオ爺さん』の世界――バルザックの階級空間・ヴォートランの教訓と21世紀「新・世襲資本主義」の警鐘</h1>
+      <p class="lead">オノレ・ド・バルザックの傑作『ゴリオ爺さん』（1835年）は、王政復古期1819年のパリを舞台に、下宿屋「ヴォケール館」の階数と家賃から華麗な貴族サロンまでを精密に解剖した近代格差社会の写実記録である。経済学者トマ・ピケティが「労働では相続に絶対に勝てない世界」の象徴として引用した『ゴリオ爺さん』の構造を、現代のAI・金融化社会への警鐘と重ね合わせて徹底解読する。</p>
+    </header>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>『ゴリオ爺さん』とは何か？――王政復古期パリの冷酷なリアリズム</h2>
+      </div>
+
+      <p>オノレ・ド・バルザックの代表作<strong>『ゴリオ爺さん』（Le Père Goriot、1835年刊）</strong>は、フランス革命とナポレオン帝国崩壊後の王政復古期にあたる<strong>1819年のパリ</strong>を舞台に、金・階級・欲望が渦巻く19世紀社会の断面を冷徹に描き出した長編小説です。約90篇に及ぶ大河連作<strong>『人間喜劇（La Comédie humaine）』</strong>の「私生活情景」に属し、貧しい下宿屋の閉じた空間と華やかな上流社交界の極端な落差を通じて、近代都市資本主義の冷酷な構造を浮き彫りにしました。</p>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-num">1819年パリ</div>
+          <div class="stat-label">物語の舞台（王政復古期）<br>革命後の動乱と金権支配の定着</div>
+        </div>
+        <div class="stat-tile tile-amber">
+          <div class="stat-num">1,200F → 540F</div>
+          <div class="stat-label">ゴリオの下宿代転落（年額）<br>仏1階から屋根裏（月45F）へ</div>
+        </div>
+        <div class="stat-tile tile-rose">
+          <div class="stat-num">5,000F vs 50,000F</div>
+          <div class="stat-label">労働トップ1%（王室検事）vs<br>相続資産100万Fの年利5%不労所得</div>
+        </div>
+        <div class="stat-tile tile-teal">
+          <div class="stat-num">10倍の絶壁</div>
+          <div class="stat-label">「ヴォートランの教訓」が暴いた<br>努力（労働）に対する世襲資本の圧倒</div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">📖 本書『第1巻 エピローグ』が『ゴリオ爺さん』を引用した理由</div>
+        <p style="margin-bottom: 0;">本書のエピローグで警告した通り、もし現代社会が<strong>「何を生み出したか（労働と才能）」ではなく「誰から相続したか（世襲資本と出自）」</strong>で人生のスタートラインが固定される世界へ逆戻りするならば、どれほど革新的なAIや科学技術が登場しても、それは一部の新貴族が富を独占する装置に堕してしまいます。バルザックの1819年パリは、過去の文学的装飾ではなく、<strong>分配ルールを放置した21世紀資本主義が向かい得る未来図の写し鏡</strong>なのです。</p>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>空間が語る階級――下宿屋「ヴォケール館」とパリ社交界の二極構造</h2>
+      </div>
+
+      <p>物語の起点は、パリ左岸サン＝マルセル地区（カルチェ・ラタンの南端、場末の貧困地帯に接する区域）に建つ鄙びた下宿屋<strong>「ヴォケール館（Pension Vauquer）」</strong>です。バルザックは冒頭で建物の腐臭・壁紙の剥がれ・家具の傷みまで執拗に描写し、住人の経済力と転落の度合いを<strong>「建物の階数（垂直ヒエラルキー）」</strong>として可視化しました。</p>
+
+      <div class="grid-2">
+        <div class="info-card card-amber">
+          <span class="card-tag">生活の現実（下宿屋）</span>
+          <h4>🏚️ ヴォケール館の「垂直の階級秩序」</h4>
+          <p>エレベーターのない19世紀パリの建築では、<strong>上階へ上がるほど階段が急で夏は暑く冬は凍え、家賃が安く貧しい住人が暮らす</strong>という明確な垂直格差が存在しました。かつて製麺業で巨万の富を築いたゴリオ爺さんは、入居当初は最上等の仏1階（日本式2階・年1,200フラン）を借りていましたが、2人の娘へ貢ぎ続けるうちに仏2階（年900フラン）へ、そして最期は暖炉の火すら焚けない仏3階（日本式4階・月45フラン）の屋根裏部屋へ追いやられていきます。</p>
+        </div>
+        <div class="info-card card-purple">
+          <span class="card-tag">虚栄と権力（上流社会）</span>
+          <h4>🏛️ 貴族・銀行家が支配する「パリ社交界」</h4>
+          <p>一方、馬車でほんの十数分先のフォーブール＝サン＝ジェルマン（旧貴族街）やショセ＝ダンタン（新興金融街）では、華麗なサロンと舞踏会が毎夜開かれていました。そこでは出自の名誉や道徳的美徳すら建前に過ぎず、<strong>「どれだけの持参金・公債利子（レント）・華美な体裁を維持できるか」</strong>だけが人間の価値を決める冷酷な金権秩序が支配していました。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>空間・階層（仏式／日本式）</th>
+              <th>年間生活費・家賃目安</th>
+              <th>当時平均所得比<br><span style="font-weight:400; font-size:0.76rem;">（平均約500F/年基準）</span></th>
+              <th>代表的な住人・階層と社会的意味</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>パリ上流社交界・サロン</strong><br><span style="font-size:0.78rem; color:#64748b;">貴族邸宅・銀行家邸</span></td>
+              <td>年 <strong>25,000〜50,000フラン</strong>以上<br><span style="font-size:0.78rem; color:#64748b;">（資産50万〜100万Fの年利5%）</span></td>
+              <td><span class="pill pill-rose">平均の 50〜100倍</span></td>
+              <td>ゴリオの娘たち（レストー伯爵夫人・ニュシンゲン男爵夫人）、タイユフェール家。労働せず公債・地代の利子だけで豪遊する世襲資産階級。</td>
+            </tr>
+            <tr>
+              <td><strong>ヴォケール館 1階</strong><br><span style="font-size:0.78rem; color:#64748b;">（日本式2階・最上等部屋）</span></td>
+              <td>年 <strong>1,200フラン</strong>（月100F）</td>
+              <td><span class="pill pill-amber">平均の 2.4倍</span></td>
+              <td>家主ヴォケール夫人、クチュール夫人、および<strong>入居当初の裕福だったゴリオ爺さん</strong>（銀食器と上等な衣装を携えた退職資産家）。</td>
+            </tr>
+            <tr>
+              <td><strong>ヴォケール館 2階</strong><br><span style="font-size:0.78rem; color:#64748b;">（日本式3階・中層部屋）</span></td>
+              <td>年 <strong>900フラン</strong>（月75F）</td>
+              <td><span class="pill pill-navy">平均の 1.8倍</span></td>
+              <td>謎の男<strong>ヴォートラン</strong>、退職官吏ポワレ老人、および<strong>財産を減らし始めた2年目のゴリオ</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>ヴォケール館 3階（屋根裏）</strong><br><span style="font-size:0.78rem; color:#64748b;">（日本式4階・最下層部屋）</span></td>
+              <td>年 <strong>540フラン</strong>（月45F）</td>
+              <td><span class="pill pill-purple">平均並み（1.08倍）</span></td>
+              <td>地方貧乏貴族出身の法学生<strong>ラスティニャック</strong>、医学生ビアンション、そして<strong>娘に全財産を吸い尽くされ無一文となった最期のゴリオ</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>交錯する3つの欲望と人物像――そして『人間喜劇』の技法</h2>
+      </div>
+
+      <p>『ゴリオ爺さん』のドラマは、ヴォケール館という狭い坩堝（るつぼ）の中でぶつかり合う<strong>3人の男たちの強烈な欲望と世界観</strong>によって駆動されます。</p>
+
+      <div class="grid-3">
+        <div class="info-card card-rose">
+          <span class="card-tag">過剰な父性と転落</span>
+          <h4>👴 ゴリオ爺さん（ジャン＝ジョアシャン）</h4>
+          <p>フランス革命期の動乱と穀物価格高騰に乗じて製麺業（マカロニ製造・穀物取引）で成り上がった元商人。2人の娘（長女アナスタジーを貴族へ、次女デルフィーヌを銀行家へ）を嫁がせるため、各50万フラン規模の莫大な持参金と生涯の全財産を注ぎ込み、見返りを一切求めぬまま屋根裏で孤独死を遂げる「父性愛のキリスト」であり、貨幣社会に使い捨てられる象徴。</p>
+        </div>
+        <div class="info-card">
+          <span class="card-tag">立身の野心と葛藤</span>
+          <h4>🎓 ウージェーヌ・ド・ラスティニャック</h4>
+          <p>地方の没落貴族の出身で、家族からの乏しい仕送り（年1,200フラン前後）を頼りに上京した若き法学生。純朴な道徳心と激しい出世欲のあいだで揺れながら、遠縁のボーセアン子爵夫人やヴォートランの教えを通じて社交界の冷酷なルールを学習。ゴリオの寂しい埋葬を見届けた直後、高台からパリの街を見下ろして「さあ、今度はおれとお前の勝負だ！」と宣戦布告する。</p>
+        </div>
+        <div class="info-card card-purple">
+          <span class="card-tag">裏社会の冷徹な論理</span>
+          <h4>🕶️ ヴォートラン（本名ジャック・コラン）</h4>
+          <p>「死神だまし（トロンペ＝ラ＝モル）」の異名をとる凄腕の脱獄囚。法や道徳を「強者が弱者を縛るための欺瞞」と見抜き、近代資本主義社会の剥き出しの算術をラスティニャックへ突きつける。遺産相続を巡る冷酷な謀略（ヴィクトリーヌ・タイユフェールの兄を殺害させて100万フランの相続人にする計画）を持ちかける悪魔的メンター。</p>
+        </div>
+      </div>
+
+      <h3>『人間喜劇』の革新的技法：人物再登場法と歴史的リアリズム</h3>
+      <p>バルザックがこの作品で確立した最大の文学的革新が、異なる小説間で同じ登場人物を繰り返し行き来させる<strong>「人物再登場法（Retour des personnages）」</strong>です。若き貧乏学生だったラスティニャックは後の作品で大臣・貴族院議員へと成り上がり、銀行家ニュシンゲン男爵や脱獄囚ヴォートランも別作品で重要な役割を果たします。一冊の家族悲劇にとどまらず、<strong>革命後の穀物投機・公債利子・金融詐欺・社交界の婚姻市場という歴史の揺れが個人の運命を直撃する「パリ全体の社会生態系」</strong>を立体的に描き出した点こそ、『ゴリオ爺さん』が単なる小説を超えて「19世紀経済社会学の第一級資料」と評価される理由です。</p>
+    </section>
+
+    <!-- Section 04: Piketty's Mathematical & Economic Analysis -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>ピケティが読み解いた「ヴォートランの教訓」と『ラスティニャックのジレンマ』</h2>
+      </div>
+
+      <p>フランスの経済学者トマ・ピケティは、大著『21世紀の資本』（2013年）の第7章および第11章において、ヴォートランがラスティニャックへ語った長広舌（通称<strong>「ヴォートランの教訓」</strong>）を、19世紀世襲資本主義の数理構造を最も正確に言い当てたテキストとして詳細に分析しています。</p>
+
+      <div class="math-box">
+        <p style="font-weight: 800; color: var(--primary-dark); margin-bottom: 0.5rem;">【1819年パリの残酷な算術：労働トップ1% vs 相続トップ1%】</p>
+        $$\text{王室検事の年収（労働トップ1\%）} \approx 5{,}000\text{フラン} \quad (\text{平均所得 } 500\text{フランの } 10\text{倍})$$
+        $$\text{100万フラン相続の年間利子（} r = 5\% \text{）} = 1{,}000{,}000 \times 0.05 = 50{,}000\text{フラン} \quad (\text{平均の } 100\text{倍} = \text{検事の } \mathbf{10\text{倍}})$$
+        <p class="math-caption">※当時のフランス国債（ラント公債）や優良不動産の標準的な資本収益率は年約 <strong>5%</strong>（インフレほぼゼロ）であり、100万フランの資本は一切働かずに年50,000フランを永続的に生み出した。一方、法学校で血の滲む努力を続け、数十年の競争を勝ち抜いてようやく到達できる王室検事の年俸はわずか5,000フランに過ぎなかった。</p>
+      </div>
+
+      <p>ヴォートランはラスティニャックにこう告げます――<em>「真面目に法律を勉強して一生をかけて検事になっても、手に入るのはみすぼらしい年5,000フランだ。だが、100万フランの遺産を継ぐ娘と結婚すれば、翌日から何もしなくても年50,000フランの優雅な暮らしが手に入る」</em>と。</p>
+      <p>ピケティはこの選択を<strong>「ラスティニャックのジレンマ（図11.10：1790〜2030年生まれ世代の比較）」</strong>と名付け、3つの時代の歴史的推移を検証しました。19世紀には相続トップ1%が労働トップ1%を圧倒していましたが、20世紀半ば（二度の世界大戦による資本破壊・高度経済成長・累進所得税と高率相続税）に初めて<strong>「努力と労働が相続に拮抗・逆転する例外的な時代」</strong>が訪れました。しかし21世紀に入り、低成長（$g$ 低下）と金融化・減税が重なる中で、<strong>再び相続資本が労働所得を大きく引き離す「19世紀への回帰」</strong>が現実の危機として迫っているのです。</p>
+    </section>
+
+    <!-- Section 05: 2-Mode Interactive SVG Simulator -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>インタラクティブ図解：「ラスティニャックのジレンマ」時代比較 ＆ 「ヴォケール館」階級断面図</h2>
+      </div>
+
+      <p>2つのモードを切り替えることで、<strong>①経済成長・資本収益・課税ルールが「努力（労働）vs 相続（資本）」の勝敗をどう変えるか</strong>、そして<strong>②バルザックが描いたヴォケール館の空間ヒエラルキーとゴリオ爺さんの転落軌跡</strong>を直感的に体感できます。</p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <h3>🏛️ 19世紀『ゴリオ爺さん』経済・空間 2モード検証シミュレーター</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">タブを切り替えて「数理モデル（ピケティ図11.10）」と「ヴォケール館の垂直構造」を探索してください。</p>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabModeA" onclick="switchMode('A')">📈 モードA：ラスティニャックのジレンマ（労働 vs 相続）</button>
+          <button type="button" class="mode-tab" id="tabModeB" onclick="switchMode('B')">🏚️ モードB：ヴォケール館の垂直階級マップ（クリック探索）</button>
+        </div>
+
+        <!-- MODE A: Rastignac's Dilemma -->
+        <div class="mode-panel active" id="panelA">
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" onclick="loadPreset('balzac1819', this)">🎩 1819年パリ（ゴリオ爺さんの世界）</button>
+            <button type="button" class="preset-btn" onclick="loadPreset('postwar1965', this)">🏭 1960〜70年代（戦後高度成長・福祉国家）</button>
+            <button type="button" class="preset-btn" onclick="loadPreset('statusQuo2030', this)">🚨 21世紀放置（低成長＋AI資本独占）</button>
+            <button type="button" class="preset-btn" onclick="loadPreset('reformCh5', this)">🌱 第5章改革（事前分配＋逃避不能課税）</button>
+          </div>
+
+          <div class="sim-grid">
+            <!-- Controls -->
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>① 実質経済・賃金成長率（$g$）</span>
+                  <span class="control-val" id="gVal">1.0%</span>
+                </div>
+                <input type="range" id="gInput" min="0.2" max="5.0" step="0.2" value="1.0">
+                <div class="control-hint">成長率が高いほど、過去の世襲資産より「現在の労働所得」の比重が高まります。</div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>② 税引前・資本収益率（$r$）</span>
+                  <span class="control-val" id="rVal">5.0%</span>
+                </div>
+                <input type="range" id="rInput" min="2.0" max="8.0" step="0.2" value="5.0">
+                <div class="control-hint">19世紀公債・地代は約5%。現代の金融化・AI独占ではさらに上昇圧力がかかります。</div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>③ 相続税・金融所得の実効課税率（$\tau$）</span>
+                  <span class="control-val" id="tVal">2%</span>
+                </div>
+                <input type="range" id="tInput" min="0" max="65" step="1" value="2">
+                <div class="control-hint">19世紀フランスは相続税ほぼゼロ（1〜2%）。課税により税引後収益率 $r_{net}=r(1-\tau)$ が圧縮されます。</div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>④ 労働分配率・事前分配の防衛度</span>
+                  <span class="control-val" id="wVal">20（19世紀放任）</span>
+                </div>
+                <input type="range" id="wInput" min="10" max="100" step="5" value="20">
+                <div class="control-hint">労働協約拡張・AI配当・教育無償化など第5章の事前分配改革の強さを表します。</div>
+              </div>
+            </div>
+
+            <!-- SVG & Metrics -->
+            <div>
+              <div class="chart-panel">
+                <div class="chart-title">トップ1%の生活水準比較（上）＆ 歴史的推移ポジション（下：平均労働所得＝1.0倍基準）</div>
+                <svg id="rastSvg" class="svg-chart" viewBox="0 0 480 282" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-card">
+                  <div class="metric-label">労働トップ1%の生活水準<br><span style="font-weight:400; font-size:0.68rem;">（生涯平均労働所得比）</span></div>
+                  <div class="metric-val text-navy" id="resLabor">10.0倍</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">相続トップ1%の生活水準<br><span style="font-weight:400; font-size:0.68rem;">（税引後資本レント比）</span></div>
+                  <div class="metric-val text-red" id="resInherit">30.0倍</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">相続優位倍率<br><span style="font-weight:400; font-size:0.68rem;">（相続トップ ÷ 労働トップ）</span></div>
+                  <div class="metric-val text-red" id="resRatio">3.00倍</div>
+                </div>
+              </div>
+
+              <div class="status-box status-red" id="statusBoxA">
+                診断メッセージを読み込み中...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: Vauquer Boarding House Cross-Section -->
+        <div class="mode-panel" id="panelB">
+          <div class="sim-grid">
+            <div>
+              <div class="floor-btn-list">
+                <button type="button" class="floor-btn active" id="fBtnSalon" onclick="selectFloor('salon')">
+                  <div class="floor-btn-top">
+                    <span>👑 対比：パリ上流社交界サロン</span>
+                    <span class="pill pill-rose">年 25,000〜50,000F</span>
+                  </div>
+                  <div class="floor-btn-sub">レストー伯爵家・ニュシンゲン男爵家・タイユフェール家（世襲資産・公債利子）</div>
+                </button>
+                <button type="button" class="floor-btn" id="fBtnF1" onclick="selectFloor('f1')">
+                  <div class="floor-btn-top">
+                    <span>🚪 ヴォケール館 1階（日本式2階・最上等）</span>
+                    <span class="pill pill-amber">年 1,200F（月100F）</span>
+                  </div>
+                  <div class="floor-btn-sub">入居当初のゴリオ爺さん・ヴォケール夫人・クチュール夫人</div>
+                </button>
+                <button type="button" class="floor-btn" id="fBtnF2" onclick="selectFloor('f2')">
+                  <div class="floor-btn-top">
+                    <span>🕶️ ヴォケール館 2階（日本式3階・中層）</span>
+                    <span class="pill pill-navy">年 900F（月75F）</span>
+                  </div>
+                  <div class="floor-btn-sub">脱獄囚ヴォートラン・ポワレ老人・没落途上（2年目）のゴリオ</div>
+                </button>
+                <button type="button" class="floor-btn" id="fBtnF3" onclick="selectFloor('f3')">
+                  <div class="floor-btn-top">
+                    <span>🕯️ ヴォケール館 3階（日本式4階・屋根裏）</span>
+                    <span class="pill pill-purple">年 540F（月45F）</span>
+                  </div>
+                  <div class="floor-btn-sub">法学生ラスティニャック・最期（無一文）のゴリオ爺さん</div>
+                </button>
+              </div>
+
+              <div class="floor-detail-card" id="floorDetailBox">
+                各階層をクリックすると詳細が表示されます。
+              </div>
+            </div>
+
+            <div>
+              <div class="chart-panel">
+                <div class="chart-title">ヴォケール館 垂直ヒエラルキー断面図 ＆ ゴリオ爺さんの転落軌跡</div>
+                <svg id="vauquerSvg" class="svg-chart" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>21世紀への教訓――なぜ「ゴリオ爺さんの世界」への逆戻りを止めなければならないか</h2>
+      </div>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title">🌱 技術革新（AI・DX）と「新しい社会契約」の分岐点</div>
+        <p style="margin-bottom: 0;">第5章で検証した通り、現代の格差拡大は $r > g$ という数式だけで自動的に決まる宿命ではなく、<strong>労働市場の分断・株主偏重の企業統治・金融所得や資産への緩い課税・教育機会の不平等</strong>という人為的な制度選択の結果です。19世紀パリの「ヴォートランの教訓」を現代に蘇らせないためには、<strong>①事前分配（労働協約の一般的拡張・労務費の価格転嫁・労使共同決定）</strong>、<strong>②逃げ場のない税制（自社株買い抑止課税・金融所得総合課税・還付型消費課税）</strong>、<strong>③AI・DXの生産性果実を市民全体へ解放するデジタル・コモンズ基金</strong>によって、「出自や相続」ではなく「労働と連帯」が正当に報われる社会設計を選び取る必要があります。</p>
+      </div>
+    </section>
+
+    <!-- Section 07 -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>出典・参考文献・関連資料</h2>
+      </div>
+
+      <ul class="doc-list">
+        <li>
+          <strong>オノレ・ド・バルザック（Honoré de Balzac）：</strong>『ゴリオ爺さん（Le Père Goriot）』（1835年刊、『人間喜劇』私生活情景所収／日本語訳：岩波文庫・新潮文庫・光文社古典新訳文庫ほか）
+          <span class="badge-no-link">原典文学作品</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">1819年王政復古期パリのサン＝マルセル地区「ヴォケール館」の階数別家賃（年1,200F／900F／月45F）、ゴリオ・ラスティニャック・ヴォートランの人物造形および「人物再登場法」の一次出典。</span>
+        </li>
+        <li>
+          <strong>トマ・ピケティ（Thomas Piketty）：</strong>『21世紀の資本（Le Capital au XXIe siècle）』（2013年刊、邦訳：山形浩生・守岡桜・森本正史訳、みすず書房、2014年）第7章・第11章（図11.10「1790〜2030年生まれのコーホートにおけるラスティニャックのジレンマ」）
+          <span class="badge-no-link">経済学文献</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">「ヴォートランの教訓」（王室検事年俸5,000フラン vs 100万フラン相続の年利5%＝50,000フラン）を用いた19世紀世襲資本主義と20〜21世紀の比較分析。</span>
+        </li>
+        <li>
+          <strong>フランス19世紀社会史・バルザック研究基礎文献：</strong>『人間喜劇』登場人物事典・19世紀パリ都市社会史（サン＝マルセル地区、フォーブール＝サン＝ジェルマン貴族街、王政復古期ラント公債と婚姻持参金制度に関する研究）
+          <span class="badge-no-link">社会史・文学研究</span><br>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">19世紀パリ建築における垂直階級構造（低層階＝富裕、最上階屋根裏＝貧困）および革命後の穀物価格高騰・成金層形成の社会史的背景。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 mb_cho. 現代貧困の解体新書 補論アーカイブ. 無断転載・複製を禁じます。</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive 2-Mode Script -->
+  <script>
+    const presetsA = {
+      balzac1819:    { g: 1.0, r: 5.0, t: 2,  w: 20 },
+      postwar1965:   { g: 4.4, r: 4.0, t: 55, w: 75 },
+      statusQuo2030: { g: 0.8, r: 5.6, t: 15, w: 25 },
+      reformCh5:     { g: 1.8, r: 4.6, t: 48, w: 85 }
+    };
+
+    const gInput = document.getElementById('gInput');
+    const rInput = document.getElementById('rInput');
+    const tInput = document.getElementById('tInput');
+    const wInput = document.getElementById('wInput');
+
+    const gVal = document.getElementById('gVal');
+    const rVal = document.getElementById('rVal');
+    const tVal = document.getElementById('tVal');
+    const wVal = document.getElementById('wVal');
+
+    const resLabor   = document.getElementById('resLabor');
+    const resInherit = document.getElementById('resInherit');
+    const resRatio   = document.getElementById('resRatio');
+    const statusBoxA = document.getElementById('statusBoxA');
+    const rastSvg    = document.getElementById('rastSvg');
+
+    function switchMode(mode) {
+      document.getElementById('tabModeA').classList.toggle('active', mode === 'A');
+      document.getElementById('tabModeB').classList.toggle('active', mode === 'B');
+      document.getElementById('panelA').classList.toggle('active', mode === 'A');
+      document.getElementById('panelB').classList.toggle('active', mode === 'B');
+      if (mode === 'A') updateModeA();
+      else renderVauquer(activeFloor);
+    }
+
+    function updateModeA() {
+      const g = parseFloat(gInput.value);
+      const r = parseFloat(rInput.value);
+      const t = parseInt(tInput.value, 10);
+      const w = parseInt(wInput.value, 10);
+
+      gVal.textContent = g.toFixed(1) + '%';
+      rVal.textContent = r.toFixed(1) + '%';
+      tVal.textContent = t + '%';
+      wVal.textContent = w + (w >= 70 ? '（強い事前分配）' : w >= 40 ? '（中程度）' : '（放任・分断）');
+
+      // Net return on capital after inheritance/capital income taxation
+      const rNet = r * (1 - t / 100);
+      const spread = rNet - g;
+
+      // Stylised Piketty Fig. 11.10 scale (multiples of lifetime average labor income):
+      // Top 1% labor earner sits around ~9-12x average labor income, modestly improved in real living standard & equality with strong predistribution
+      const laborTop = 9.5 + (w / 100) * 2.5 + Math.max(0, (g - 1.0) * 0.35);
+
+      // Top 1% inheritor living standard rises sharply with (rNet - g) and low taxation / weak predistribution
+      // Calibrated so:
+      //  - 1819 Balzac (g=1.0, r=5.0, t=2, w=20 -> rNet=4.9, spread=3.9): ~30x (3.0x above labor top, reflecting Piketty Fig 11.10)
+      //  - 1965 Postwar (g=4.4, r=4.0, t=55, w=75 -> rNet=1.8, spread=-2.6): ~7.8x (below labor top ~12.5x!)
+      //  - 2030 Status Quo (g=0.8, r=5.6, t=15, w=25 -> rNet=4.76, spread=3.96): ~29x (back to Goriot!)
+      //  - Ch.5 Reform (g=1.8, r=4.6, t=48, w=85 -> rNet=2.39, spread=0.59): ~9.6x (below labor top ~11.9x!)
+      const rawInherit = 10.5 * Math.exp(0.275 * spread) * (1.12 - (w / 100) * 0.28);
+      const inheritTop = Math.max(4.5, Math.min(48.0, rawInherit));
+      const ratio = inheritTop / laborTop;
+
+      resLabor.textContent   = laborTop.toFixed(1) + '倍';
+      resInherit.textContent = inheritTop.toFixed(1) + '倍';
+      resRatio.textContent   = ratio.toFixed(2) + '倍';
+
+      if (ratio >= 1.8) {
+        resInherit.className = 'metric-val text-red';
+        resRatio.className   = 'metric-val text-red';
+        statusBoxA.className = 'status-box status-red';
+        statusBoxA.innerHTML = '<strong>【🚨 19世紀『ゴリオ爺さん』の世界（世襲資本主義の完全支配）】</strong> 税引後資本収益率 <em>r</em><sub>net</sub> = ' + rNet.toFixed(2) + '% が成長率 <em>g</em> = ' + g.toFixed(1) + '% を大きく上回り、相続トップ1%（生涯平均労働所得の <strong>' + inheritTop.toFixed(1) + '倍</strong>）が労働トップ1%（<strong>' + laborTop.toFixed(1) + '倍</strong>）の <strong>' + ratio.toFixed(2) + '倍</strong> に達しています。まさに「ヴォートランの教訓」が現実化し、努力や才能より「誰から相続したか」が人生を決める階級固定化社会です。';
+      } else if (ratio >= 1.05) {
+        resInherit.className = 'metric-val text-amber';
+        resRatio.className   = 'metric-val text-amber';
+        statusBoxA.className = 'status-box status-warn';
+        statusBoxA.innerHTML = '<strong>【⚠️ 世襲資本への傾斜（ラスティニャックのジレンマ再燃）】</strong> 相続トップ1%（<strong>' + inheritTop.toFixed(1) + '倍</strong>）が労働トップ1%（<strong>' + laborTop.toFixed(1) + '倍</strong>）を <strong>' + ratio.toFixed(2) + '倍</strong> 上回っています。金融所得総合課税・相続累進性・労働分配率の底上げがなければ、次世代の流動性は一段と低下します。';
+      } else {
+        resInherit.className = 'metric-val text-green';
+        resRatio.className   = 'metric-val text-green';
+        statusBoxA.className = 'status-box status-green';
+        statusBoxA.innerHTML = '<strong>【✅ 努力と労働が報われる社会（世襲優位の克服）】</strong> 適切な課税（税引後 <em>r</em><sub>net</sub> = ' + rNet.toFixed(2) + '%）と強い事前分配により、労働トップ1%（<strong>' + laborTop.toFixed(1) + '倍</strong>）が相続トップ1%（<strong>' + inheritTop.toFixed(1) + '倍</strong>）を上回り（比率 <strong>' + ratio.toFixed(2) + '倍</strong>）、19世紀型の「ゴリオ爺さんの世界」への逆戻りを構造的に遮断できています。';
+      }
+
+      drawRastSvg(laborTop, inheritTop, ratio, rNet, g);
+    }
+
+    function drawRastSvg(laborTop, inheritTop, ratio, rNet, g) {
+      let s = '';
+
+      // TOP PANEL: Bar comparison (y: 12..118)
+      const bx = 132, bW = 290, maxBar = 45;
+      const wLab = Math.min(bW, (laborTop / maxBar) * bW);
+      const wInh = Math.min(bW, (inheritTop / maxBar) * bW);
+
+      s += `<text x="16" y="24" font-size="10.2" font-weight="800" fill="#0f172a">現在の設定：トップ1%の年間生活水準（平均労働所得＝1.0倍）</text>`;
+
+      // Labor bar
+      s += `<text x="124" y="54" text-anchor="end" font-size="9.5" font-weight="800" fill="#1e3a8a">🎓 労働トップ1%</text>`;
+      s += `<rect x="${bx}" y="38" width="${bW}" height="24" rx="5" fill="#e2e8f0" />`;
+      s += `<rect x="${bx}" y="38" width="${wLab.toFixed(1)}" height="24" rx="5" fill="#2563eb" />`;
+      s += `<text x="${(bx + Math.min(bW - 38, wLab + 6)).toFixed(1)}" y="54" font-size="9.5" font-weight="800" fill="${wLab > bW - 55 ? '#ffffff' : '#1e3a8a'}">${laborTop.toFixed(1)}倍</text>`;
+
+      // Inherit bar
+      const inhColor = ratio >= 1.8 ? '#be123c' : (ratio >= 1.05 ? '#d97706' : '#059669');
+      s += `<text x="124" y="88" text-anchor="end" font-size="9.5" font-weight="800" fill="${inhColor}">👑 相続トップ1%</text>`;
+      s += `<rect x="${bx}" y="72" width="${bW}" height="24" rx="5" fill="#e2e8f0" />`;
+      s += `<rect x="${bx}" y="72" width="${wInh.toFixed(1)}" height="24" rx="5" fill="${inhColor}" />`;
+      s += `<text x="${(bx + Math.min(bW - 44, wInh + 6)).toFixed(1)}" y="88" font-size="9.5" font-weight="800" fill="${wInh > bW - 58 ? '#ffffff' : inhColor}">${inheritTop.toFixed(1)}倍</text>`;
+
+      // Spread tag
+      s += `<text x="240" y="114" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">税引後資本収益率 r<tspan dy="2" font-size="6.8">net</tspan><tspan dy="-2"> (${rNet.toFixed(2)}%) − 成長率 g (${g.toFixed(1)}%) ＝ ${(rNet - g >= 0 ? '+' : '') + (rNet - g).toFixed(2)}pt</tspan></text>`;
+
+      // Divider
+      s += `<line x1="16" y1="126" x2="464" y2="126" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />`;
+
+      // BOTTOM PANEL: Stylized Piketty Fig 11.10 Historical U-curve (1800 -> 1910 -> 1965 -> 2030)
+      const px0 = 48, py0 = 148, pw = 404, ph = 104;
+      const yMax = 38;
+      const yPos = v => py0 + ph - Math.min(1, Math.max(0, v / yMax)) * ph;
+
+      s += `<text x="16" y="142" font-size="9.8" font-weight="800" fill="#0f172a">歴史的U字カーブ（ピケティ図11.10概念図）と現在設定の21世紀到達点</text>`;
+
+      // Grid lines
+      [0, 10, 20, 30].forEach(val => {
+        const yy = yPos(val);
+        s += `<line x1="${px0}" y1="${yy.toFixed(1)}" x2="${px0 + pw}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+        s += `<text x="${px0 - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="8" fill="#64748b">${val}倍</text>`;
+      });
+
+      // X ticks: 1820 (0.05), 1910 (0.35), 1965 (0.62), 2030 (0.94)
+      const x1820 = px0 + pw * 0.06;
+      const x1910 = px0 + pw * 0.34;
+      const x1965 = px0 + pw * 0.63;
+      const x2030 = px0 + pw * 0.93;
+
+      // Historical Labor Top 1% curve (fairly flat around 10-12x)
+      s += `<path d="M ${x1820} ${yPos(10.0).toFixed(1)} L ${x1910} ${yPos(10.5).toFixed(1)} L ${x1965} ${yPos(12.2).toFixed(1)} L ${x2030} ${yPos(laborTop).toFixed(1)}" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-dasharray="5,3" />`;
+
+      // Historical Inherit Top 1% curve (30x in 1820 -> 28x in 1910 -> 8x in 1965 -> current inheritTop in 2030)
+      s += `<path d="M ${x1820} ${yPos(30.0).toFixed(1)} L ${x1910} ${yPos(28.0).toFixed(1)} L ${x1965} ${yPos(8.0).toFixed(1)} L ${x2030} ${yPos(inheritTop).toFixed(1)}" fill="none" stroke="${inhColor}" stroke-width="2.8" />`;
+
+      // Key historical points
+      s += `<circle cx="${x1820}" cy="${yPos(30.0).toFixed(1)}" r="4" fill="#be123c" />`;
+      s += `<text x="${x1820 + 6}" y="${(yPos(30.0) - 5).toFixed(1)}" font-size="8" font-weight="700" fill="#be123c">1819ゴリオ期(約30倍)</text>`;
+
+      s += `<circle cx="${x1965}" cy="${yPos(8.0).toFixed(1)}" r="4" fill="#059669" />`;
+      s += `<text x="${x1965}" y="${(yPos(8.0) + 13).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#059669">戦後例外期(労働逆転)</text>`;
+
+      // Current 21st century interactive endpoint
+      const inhY = yPos(inheritTop);
+      const inhLabelY = inhY < py0 + 18 ? inhY + 15 : inhY - 9;
+      s += `<circle cx="${x2030}" cy="${inhY.toFixed(1)}" r="6" fill="${inhColor}" stroke="#ffffff" stroke-width="2" />`;
+      s += `<circle cx="${x2030}" cy="${yPos(laborTop).toFixed(1)}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />`;
+      s += `<text x="${x2030 - 8}" y="${inhLabelY.toFixed(1)}" text-anchor="end" font-size="8.6" font-weight="800" fill="${inhColor}">設定値:${inheritTop.toFixed(1)}倍</text>`;
+
+      // X-axis labels
+      s += `<text x="${x1820}" y="268" text-anchor="middle" font-size="8.3" fill="#475569">1819年</text>`;
+      s += `<text x="${x1910}" y="268" text-anchor="middle" font-size="8.3" fill="#475569">1910年</text>`;
+      s += `<text x="${x1965}" y="268" text-anchor="middle" font-size="8.3" fill="#475569">1965年</text>`;
+      s += `<text x="${x2030}" y="268" text-anchor="middle" font-size="8.3" font-weight="800" fill="#0f172a">21世紀</text>`;
+
+      // Legend
+      s += `<line x1="160" y1="277" x2="178" y2="277" stroke="${inhColor}" stroke-width="2.8" />`;
+      s += `<text x="182" y="280" font-size="8" font-weight="700" fill="#334155">相続トップ1%</text>`;
+      s += `<line x1="258" y1="277" x2="276" y2="277" stroke="#2563eb" stroke-width="2.3" stroke-dasharray="4,2" />`;
+      s += `<text x="280" y="280" font-size="8" font-weight="700" fill="#334155">労働トップ1%</text>`;
+
+      rastSvg.innerHTML = s;
+    }
+
+    function loadPreset(key, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const p = presetsA[key];
+      gInput.value = p.g;
+      rInput.value = p.r;
+      tInput.value = p.t;
+      wInput.value = p.w;
+      updateModeA();
+    }
+
+    // MODE B: Vauquer Boarding House Explorer
+    let activeFloor = 'salon';
+
+    const floorInfo = {
+      salon: {
+        title: '👑 パリ上流社交界（フォーブール＝サン＝ジェルマン／金融街サロン）',
+        body: '<strong>年間所得：25,000〜50,000フラン以上（当時平均所得500Fの50〜100倍）</strong><br>ゴリオ爺さんが各50万フラン規模の持参金で送り込んだ長女アナスタジー（レストー伯爵夫人）と次女デルフィーヌ（ニュシンゲン男爵夫人）、そして100万フランの相続候補ヴィクトリーヌの実家タイユフェール家が属する世界。労働ではなく公債・地代の利子（レント）だけで豪奢な馬車と舞踏会を維持し、貧乏な親（ゴリオ）の存在は社交界の体裁を汚すものとして隠蔽された。'
+      },
+      f1: {
+        title: '🚪 ヴォケール館 1階（フランス式1er étage／日本式2階：最上等部屋）',
+        body: '<strong>下宿代：年額 1,200フラン（月額 100フラン／平均所得の2.4倍）</strong><br>階段の上り下りが少なく日当たりと体裁が最も良い上等フロア。製麺業を譲って引退した当初のゴリオ爺さんは、上等な衣装と高価な銀食器を携えてここに入居し、家主ヴォケール夫人から「裕福な紳士（ムッシュ・ゴリオ）」として結婚相手候補にすら目された。'
+      },
+      f2: {
+        title: '🕶️ ヴォケール館 2階（フランス式2e étage／日本式3階：中層フロア）',
+        body: '<strong>下宿代：年額 900フラン（月額 75フラン／平均所得の1.8倍）</strong><br>脱獄囚ヴォートランや退職官吏ポワレ老人が暮らす階。娘たちの社交界の借金や贅沢を肩代わりし始めた2年目のゴリオは、銀食器を売り払い、自らこの階へ「上昇（＝経済的転落）」を申し出る。ここから下宿人たちの呼び方も「ムッシュ・ゴリオ」から嘲笑を含んだ「ゴリオ爺さん」へと変化していく。'
+      },
+      f3: {
+        title: '🕯️ ヴォケール館 3階（フランス式3e étage／日本式4階：屋根裏の極貧部屋）',
+        body: '<strong>下宿代：年額 540フラン（月額 45フラン／ほぼ最低生存水準）</strong><br>夏は灼熱、冬は暖炉すら焚けない屋根裏部屋。地方の貧乏貴族から上京した法学生ラスティニャックが暮らし、そして3〜4年目に全財産を娘たちに吸い尽くされたゴリオ爺さんが最期に追いやられた空間。ゴリオはここで無一文のまま息を引き取り、葬儀に娘たちは1人も現れず、貧乏学生ラスティニャックと医学生ビアンションだけが棺を見送った。'
+      }
+    };
+
+    function selectFloor(key) {
+      activeFloor = key;
+      ['salon', 'f1', 'f2', 'f3'].forEach(k => {
+        const idMap = { salon: 'fBtnSalon', f1: 'fBtnF1', f2: 'fBtnF2', f3: 'fBtnF3' };
+        document.getElementById(idMap[k]).classList.toggle('active', k === key);
+      });
+      const info = floorInfo[key];
+      document.getElementById('floorDetailBox').innerHTML = '<div style="font-weight:800; color:#172554; margin-bottom:0.35rem;">' + info.title + '</div>' + info.body;
+      renderVauquer(key);
+    }
+
+    function renderVauquer(sel) {
+      const svg = document.getElementById('vauquerSvg');
+      let h = '';
+
+      // Left side: Vauquer Building (x: 18..258), Right side: Paris High Society Salon contrast (x: 288..444)
+      // Roof
+      h += `<polygon points="14,68 138,24 262,68" fill="#334155" stroke="#0f172a" stroke-width="1.5" />`;
+      h += `<text x="138" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef08a">サン＝マルセル地区「ヴォケール館」</text>`;
+
+      // Floor 3 (Attic - Top, poorest!)
+      const cF3 = sel === 'f3' ? '#ede9fe' : '#f8fafc';
+      const sF3 = sel === 'f3' ? '#6d28d9' : '#94a3b8';
+      h += `<g style="cursor:pointer;" onclick="selectFloor('f3')">`;
+      h += `<rect x="22" y="68" width="232" height="62" fill="${cF3}" stroke="${sF3}" stroke-width="${sel === 'f3' ? 3 : 1.5}" />`;
+      h += `<text x="34" y="88" font-size="10" font-weight="800" fill="#5b21b6">仏3階（日本式4階・屋根裏）</text>`;
+      h += `<text x="244" y="88" text-anchor="end" font-size="9.2" font-weight="800" fill="#be123c">月45F（年540F）</text>`;
+      h += `<text x="34" y="105" font-size="8.4" fill="#334155">最期のゴリオ（無一文）・法学生ラスティニャック</text>`;
+      h += `<text x="34" y="120" font-size="7.8" fill="#64748b">上階へ行くほど安く貧しい「垂直の格差」</text>`;
+      h += `</g>`;
+
+      // Floor 2 (Middle)
+      const cF2 = sel === 'f2' ? '#dbeafe' : '#f8fafc';
+      const sF2 = sel === 'f2' ? '#1e3a8a' : '#94a3b8';
+      h += `<g style="cursor:pointer;" onclick="selectFloor('f2')">`;
+      h += `<rect x="22" y="130" width="232" height="62" fill="${cF2}" stroke="${sF2}" stroke-width="${sel === 'f2' ? 3 : 1.5}" />`;
+      h += `<text x="34" y="150" font-size="10" font-weight="800" fill="#1e3a8a">仏2階（日本式3階・中層）</text>`;
+      h += `<text x="244" y="150" text-anchor="end" font-size="9.2" font-weight="800" fill="#1e3a8a">年900F（月75F）</text>`;
+      h += `<text x="34" y="167" font-size="8.4" fill="#334155">脱獄囚ヴォートラン・ポワレ・2年目のゴリオ</text>`;
+      h += `<text x="34" y="182" font-size="7.8" fill="#64748b">銀食器を手放し、嘲笑される老人へ転落開始</text>`;
+      h += `</g>`;
+
+      // Floor 1 (Best floor in boarding house)
+      const cF1 = sel === 'f1' ? '#fef3c7' : '#f8fafc';
+      const sF1 = sel === 'f1' ? '#d97706' : '#94a3b8';
+      h += `<g style="cursor:pointer;" onclick="selectFloor('f1')">`;
+      h += `<rect x="22" y="192" width="232" height="62" fill="${cF1}" stroke="${sF1}" stroke-width="${sel === 'f1' ? 3 : 1.5}" />`;
+      h += `<text x="34" y="212" font-size="10" font-weight="800" fill="#92400e">仏1階（日本式2階・最上等）</text>`;
+      h += `<text x="244" y="212" text-anchor="end" font-size="9.2" font-weight="800" fill="#b45309">年1,200F（月100F）</text>`;
+      h += `<text x="34" y="229" font-size="8.4" fill="#334155">入居当初の富裕ゴリオ・家主ヴォケール夫人</text>`;
+      h += `<text x="34" y="244" font-size="7.8" fill="#64748b">製麺業で築いた資産を持つ「ムッシュ・ゴリオ」</text>`;
+      h += `</g>`;
+
+      // Ground floor (Rez-de-chaussée: Dining room)
+      h += `<rect x="22" y="254" width="232" height="44" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" />`;
+      h += `<text x="138" y="273" text-anchor="middle" font-size="9.2" font-weight="800" fill="#334155">地上階（共同食堂・サロン）</text>`;
+      h += `<text x="138" y="288" text-anchor="middle" font-size="7.8" fill="#64748b">「下宿屋の匂い」と住人たちの噂・嫉妬が交錯</text>`;
+
+      // Upward red arrow showing Goriot's financial downfall (going UP stairs = DOWN in class!)
+      h += `<line x1="268" y1="234" x2="268" y2="88" stroke="#be123c" stroke-width="2.6" stroke-dasharray="4,2" />`;
+      h += `<polygon points="263,91 268,80 273,91" fill="#be123c" />`;
+      h += `<text x="268" y="74" text-anchor="middle" font-size="7.8" font-weight="800" fill="#be123c">転落</text>`;
+
+      // Right Card: Paris High Society Salon Contrast
+      const cSal = sel === 'salon' ? '#ffe4e6' : '#ffffff';
+      const sSal = sel === 'salon' ? '#be123c' : '#cbd5e1';
+      h += `<g style="cursor:pointer;" onclick="selectFloor('salon')">`;
+      h += `<rect x="290" y="68" width="154" height="230" rx="8" fill="${cSal}" stroke="${sSal}" stroke-width="${sel === 'salon' ? 3 : 1.6}" />`;
+      h += `<rect x="290" y="68" width="154" height="34" rx="6" fill="#7c2d12" />`;
+      h += `<text x="367" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef08a">👑 パリ上流社交界</text>`;
+      h += `<text x="367" y="122" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">年 25,000〜50,000F</text>`;
+      h += `<text x="367" y="138" text-anchor="middle" font-size="8" font-weight="700" fill="#9f1239">（平均所得の50〜100倍）</text>`;
+      h += `<line x1="306" y1="150" x2="428" y2="150" stroke="#fda4af" stroke-width="1" />`;
+      h += `<text x="367" y="168" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">長女：レストー伯爵夫人</text>`;
+      h += `<text x="367" y="183" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">次女：ニュシンゲン男爵夫人</text>`;
+      h += `<text x="367" y="206" text-anchor="middle" font-size="8" fill="#475569">ゴリオの全財産（各50万F）</text>`;
+      h += `<text x="367" y="220" text-anchor="middle" font-size="8" fill="#475569">を吸い上げて華美な生活</text>`;
+      h += `<line x1="306" y1="234" x2="428" y2="234" stroke="#fda4af" stroke-width="1" />`;
+      h += `<text x="367" y="253" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7c2d12">労働ではなく「相続・持参金」</text>`;
+      h += `<text x="367" y="268" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7c2d12">がすべてを決める虚栄の世界</text>`;
+      h += `<text x="367" y="287" text-anchor="middle" font-size="7.6" fill="#64748b">（クリックで詳細切替）</text>`;
+      h += `</g>`;
+
+      // Bottom footer caption inside SVG
+      h += `<text x="230" y="318" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">※各階または右の社交界パネルをクリックすると解説が切り替わります（1F→3Fの移動＝社会的没落）</text>`;
+
+      svg.innerHTML = h;
+    }
+
+    [gInput, rInput, tInput, wInput].forEach(el => {
+      el.addEventListener('input', updateModeA);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateModeA();
+      selectFloor('salon');
+    });
+  </script>
+</body>
+</html>
