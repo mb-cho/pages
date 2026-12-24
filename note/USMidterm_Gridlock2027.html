@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論⑦：2026年米中間選挙「ねじれ議会」と2027年米国債大量借り換え——歴史アノマリーと高金利の現実</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: var(--emerald); }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link">④ ユーロダラーとドルの渇き</a>
+        <a href="TermPremium_Domar.html" class="nav-link">⑤ タームプレミアムとドーマー条件</a>
+        <a href="JGB_BuyersVacuum.html" class="nav-link">⑥ 日本国債の買い手の空白</a>
+        <a href="USMidterm_Gridlock2027.html" class="nav-link active">⑦ 米中間選挙と2027年国債借り換え</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <header>
+      <div class="badge-row">
+        <span class="badge">米国政治・債券市場 補論⑦</span>
+        <span class="badge badge-sub">第120議会「完全ねじれ」× 巨額利払い・借り換え</span>
+      </div>
+      <h1>2026年米中間選挙「ねじれ議会」と2027年国債借り換え：<br>歴史的な株高アノマリーは今回も通用するのか</h1>
+      <p class="lead">
+        <strong>2026年11月3日の米中間選挙</strong>で民主党が上下両院の過半数を奪還し、2027年1月の第120議会からトランプ政権は「完全なねじれ議会」に直面します。従来の「ねじれ議会＝極端な政策が通らず株高になりやすい」という経験則と、<strong>年間1兆ドル超の利払い費・高金利・巨額国債借り換え</strong>という2027年固有の現実を比較整理します。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>🗳️ 2026年11月 米中間選挙の結果と2027年の3つの構造要因</h2>
+      <div class="grid-3">
+        <div class="factor-card card-purple">
+          <div class="factor-title">① 上下両院での民主党過半数奪還</div>
+          <p class="factor-desc">
+            上院は民主党54議席＋民主党系無所属2議席（<strong>会派計56対44</strong>）、下院も<strong>260対173</strong>で過半数を確保（AP・NPR集計）。共和党のトランプ大統領と民主党支配の議会という完全なねじれ構図となります。<a href="#ref-1" class="cite-tag">[1]</a><a href="#ref-2" class="cite-tag">[2]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-amber">
+          <div class="factor-title">② 年間1兆ドル超の利払いと大量借り換え</div>
+          <p class="factor-desc">
+            米議会予算局（CBO）ベースラインでは、純利払い費は<strong>FY2026で1.04兆ドル、FY2027で1.11兆ドル</strong>に達し国防裁量支出（0.89〜0.90兆ドル）を上回ります。2027年も数兆ドル規模の国債借り換えが四半期ごとに続きます。<a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-emerald">
+          <div class="factor-title">③ FRBの高金利姿勢と景気の板挟み</div>
+          <p class="factor-desc">
+            FRBは2026年12月FOMCでFF金利を<strong>4.00〜4.25%</strong>へ引き上げ、SEPの2027年末中央値も<strong>4.6%</strong>（ドット中間値4.625%）へ上方修正。<a href="#ref-4" class="cite-tag">[4]</a>インフレ警戒と景気減速懸念の綱引きが2027年市場の焦点です。
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald" style="margin-top: 1.5rem;">
+        <div class="callout-title">⚖️ 市場の見方が真っ二つに分かれる理由（中立的な整理）</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          <strong>強気・冷静派の見方</strong>：ねじれ議会では急激な増税や極端な歳出法案が通りにくくなり、政策の予見性が高まるため、歴史的に大統領任期3年目（中間選挙翌年）は米国株が上昇しやすいアノマリーがあります。<br>
+          <strong>警戒派の見方</strong>：今回は①債務上限や予算を巡る激しい対立（政府機関閉鎖リスク）、②大統領令・関税など議会を通さない通商摩擦、③4%超の高金利と巨額国債借り換えが同時に重なっており、過去の低金利時代のアノマリーがそのまま当てはまらない恐れを指摘しています。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧭 2027年・米国市場のシナリオ分岐シミュレーター</h2>
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">📊 ねじれ議会 × FRB × 米国債需給の4シナリオ比較</div>
+            <div class="sim-subtitle">シナリオごとの米国株・米長期金利・ドル円の典型的な反応方向を整理</div>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setPhase(0)">
+            <span class="phase-year">Scenario A｜アノマリー再現</span>
+            政治膠着×インフレ鎮静（軟着陸）
+          </button>
+          <button class="phase-btn active" onclick="setPhase(1)">
+            <span class="phase-year">Scenario B｜高金利長期化</span>
+            財政対立×インフレ粘着（金利高止まり）
+          </button>
+          <button class="phase-btn" onclick="setPhase(2)">
+            <span class="phase-year">Scenario C｜景気後退・転換</span>
+            業績悪化×FRB利下げ転換（株安＋円高）
+          </button>
+          <button class="phase-btn" onclick="setPhase(3)">
+            <span class="phase-year">参考比較｜2018年末</span>
+            前回トランプ1期目・中間選挙後
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">米国株（S&amp;P500・AI関連）の環境</div>
+            <div class="metric-value" id="m-eq">選別相場（高PER株に金利の重し）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-eq" style="width: 50%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">米長期金利（10年債利回り）の圧力</div>
+            <div class="metric-value" id="m-rate">高止まり（4.5〜5%超レンジ警戒）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-rate" style="width: 82%; background-color: #f43f5e;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">ドル円の方向性リスク</div>
+            <div class="metric-value" id="m-fx">金利差で円安基調／介入警戒が継続</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-fx" style="width: 75%; background-color: #a855f7;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔍 2018年中間選挙後 vs 2026年中間選挙後（比較表）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">比較項目</th>
+              <th style="width: 38%;">2018年中間選挙後（トランプ1期目）</th>
+              <th style="width: 38%;">2026年中間選挙後（トランプ2期目）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>選挙後の議会構成</strong></td>
+              <td>下院は民主党奪還、上院は共和党維持（一部ねじれ）。</td>
+              <td><strong>上下両院とも民主党が過半数奪還</strong>（完全なねじれ議会）。<a href="#ref-1" class="cite-tag">[1]</a></td>
+            </tr>
+            <tr>
+              <td><strong>12月時点のFRB政策金利</strong></td>
+              <td>2.25〜2.50%（2018年12月利上げ後にクリスマスショック発生）。</td>
+              <td><strong>4.00〜4.25%</strong>（2026年12月利上げ、2027年末見通し4.625%）。<a href="#ref-4" class="cite-tag">[4]</a></td>
+            </tr>
+            <tr>
+              <td><strong>米国の財政・利払い環境</strong></td>
+              <td>低金利水準で年間利払い費の負担は現在より小さかった。</td>
+              <td><strong>純利払い費が年間1兆ドル超</strong>、2027年も巨額借り換えが続く。<a href="#ref-3" class="cite-tag">[3]</a></td>
+            </tr>
+            <tr>
+              <td><strong>日本の金利環境（日銀）</strong></td>
+              <td>マイナス金利（−0.1%）継続中。</td>
+              <td><strong>政策金利1.50%（31年ぶり高水準）</strong>・長期金利も大幅上昇。<a href="#ref-5" class="cite-tag">[5]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://ballotpedia.org/" target="_blank" rel="noopener noreferrer" class="ref-link">Ballotpedia：2026 United States Congressional Elections Results</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://apnews.com/" target="_blank" rel="noopener noreferrer" class="ref-link">AP News / NPR：2026 Midterm Elections House &amp; Senate Coverage</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.cbo.gov/" target="_blank" rel="noopener noreferrer" class="ref-link">米議会予算局（CBO）：The Budget and Economic Outlook（財政赤字・純利払い費見通し）</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer" class="ref-link">FRB公式：2026年12月FOMC声明・Summary of Economic Projections</a>
+        </li>
+        <li class="ref-item" id="ref-5">
+          <span class="ref-num">[5]</span>
+          <a href="https://www.boj.or.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">日本銀行：2026年12月金融政策決定会合（政策金利1.50%）公表資料</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ⑦ ｜ 2026年米中間選挙「ねじれ議会」と2027年国債借り換え</p>
+    </footer>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        eq: '堅調（過度な政策不安の後退＋業績相場）', eqW: '85%', eqC: '#10b981',
+        rate: '緩やかに低下・安定（4%台前半へ）', rateW: '40%', rateC: '#10b981',
+        fx: '穏やかなレンジ推移', fxW: '50%', fxC: '#38bdf8',
+        desc: '<strong>【Scenario A：ソフトランディング（歴史アノマリー再現）】</strong><br>ねじれ議会で極端な財政拡大や増税が止まり、インフレも落ち着いてFRBが無理な追加利上げを見送れるシナリオです。AI投資が実体企業の生産性向上と利益に結びつけば、従来の「中間選挙翌年の株高」に近い展開になり得ます。'
+      },
+      {
+        eq: '選別相場（高PER株・借入過多企業に逆風）', eqW: '50%', eqC: '#f59e0b',
+        rate: '高止まり（4.5〜5%超レンジを警戒）', rateW: '82%', rateC: '#f43f5e',
+        fx: '日米金利差で円安圧力が残存／介入警戒', fxW: '75%', fxC: '#a855f7',
+        desc: '<strong>【Scenario B：高金利長期化×政治摩擦（ボラティリティ相場）】</strong><br>関税政策や債務上限交渉を巡って大統領と民主党議会の対立が長期化し、インフレ粘着と巨額の国債発行が米長期金利を押し上げ続けるシナリオです。株価指数全体の上値は重くなり、財務体質の強い企業と借入依存の企業の二極化が進みます。'
+      },
+      {
+        eq: '下落圧力（業績下方修正・レバレッジ解消）', eqW: '22%', eqC: '#f43f5e',
+        rate: '景気悪化で急低下（FRB利下げ転換）', rateW: '30%', rateC: '#38bdf8',
+        fx: '急激な円高（株安＋円高のダブルパンチ）', fxW: '20%', fxC: '#f43f5e',
+        desc: '<strong>【Scenario C：景気後退×FRB利下げ転換（日本投資家最大の注意点）】</strong><br>高金利の累積効果で米雇用や住宅市場・AI信用市場が崩れ、FRBが利下げへ追い込まれるシナリオです。日銀が1.50%の金利水準を維持するなかで米金利が急低下すると、円キャリー逆回転を伴う「米国株安＋急激な円高」が同時に起きやすく、日本のNISA保有者は円建て評価額の急減に備える必要があります。'
+      },
+      {
+        eq: '2018年12月急落→2019年はFRB転換で反発', eqW: '65%', eqC: '#38bdf8',
+        rate: '2018年末にピークアウト→2019年低下', rateW: '45%', rateC: '#38bdf8',
+        fx: '2019年1月3日に薄商い5円急落（フラッシュクラッシュ）', fxW: '35%', fxC: '#f59e0b',
+        desc: '<strong>【参考比較：2018年中間選挙後の教訓】</strong><br>トランプ1期目の2018年中間選挙後、FRBの利上げ継続と米中摩擦への懸念から12月に米国株が急落（クリスマスショック）し、2019年1月3日の薄商いでドル円も急落しました。その後FRBが2019年に利下げへ転じて株価は大きく回復しましたが、2027年は当時より米国の利払い費・金利水準・日本の金利がいずれもはるかに高い点が大きな違いです。'
+      }
+    ];
+
+    function setPhase(idx) {
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = phases[idx];
+      document.getElementById('m-eq').textContent = p.eq;
+      document.getElementById('b-eq').style.width = p.eqW;
+      document.getElementById('b-eq').style.backgroundColor = p.eqC;
+      document.getElementById('m-rate').textContent = p.rate;
+      document.getElementById('b-rate').style.width = p.rateW;
+      document.getElementById('b-rate').style.backgroundColor = p.rateC;
+      document.getElementById('m-fx').textContent = p.fx;
+      document.getElementById('b-fx').style.width = p.fxW;
+      document.getElementById('b-fx').style.backgroundColor = p.fxC;
+      document.getElementById('sim-desc').innerHTML = p.desc;
+    }
+    setPhase(1);
+  </script>
+</body>
+</html>

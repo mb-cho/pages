@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論⑥：日本国債の「買い手の空白」とトリプル安——日銀・生保・海外投資家の需給構造</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.25rem; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+    .step-num {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 0.5rem;
+    }
+    .step-emerald .step-num { background: var(--emerald-light); color: var(--emerald); }
+    .step-warn .step-num { background: var(--accent-light); color: var(--accent-dark); }
+    .step-purple .step-num { background: var(--purple-light); color: var(--purple); }
+    .flow-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .flow-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link">④ ユーロダラーとドルの渇き</a>
+        <a href="TermPremium_Domar.html" class="nav-link">⑤ タームプレミアムとドーマー条件</a>
+        <a href="JGB_BuyersVacuum.html" class="nav-link active">⑥ 日本国債の買い手の空白</a>
+        <a href="USMidterm_Gridlock2027.html" class="nav-link">⑦ 米中間選挙と2027年国債借り換え</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <header>
+      <div class="badge-row">
+        <span class="badge">日本国債・需給構造 補論⑥</span>
+        <span class="badge badge-sub">日銀退場・生包含み損・海外勢依存</span>
+      </div>
+      <h1>日本国債の「買い手の空白」とトリプル安：<br>なぜ日銀が引いた後に超長期金利が跳ねやすいのか</h1>
+      <p class="lead">
+        かつて「日本国債は国内で消化されるから暴落しない」と言われていました。しかし日銀の国債買入縮小と金利上昇が進むなかで、国内金融機関の買い余力が細り、日々の値動きが<strong>海外投資家</strong>に左右されやすくなる<strong>「買い手の空白」</strong>が議論の焦点になっています。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>🏛️ 「買い手の空白」を生む3つの構造変化</h2>
+      <div class="grid-3">
+        <div class="factor-card card-purple">
+          <div class="factor-title">① 日銀という最大買い手の退場</div>
+          <p class="factor-desc">
+            異次元緩和期には日銀が国債発行残高の過半を買い支えていましたが、金融正常化（買入減額・利上げ）により、<strong>民間市場が自力で国債を消化しなければならない局面</strong>へ戻りました。<a href="#ref-1" class="cite-tag">[1]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-amber">
+          <div class="factor-title">② 生保・銀行の「含み損と規制の壁」</div>
+          <p class="factor-desc">
+            超長期債の従来の大口買い手だった大手生保4社は、金利上昇に伴い国内債券含み損が<strong>2026年9月中間期で約16.4兆円規模</strong>へ拡大。満期保有中心で直ちに経営危機ではないものの、新資本規制（ESR）等から追加購入には慎重になりやすい一方、三井住友FGのように2027年に国債保有を増やす銀行も出ています。<a href="#ref-2" class="cite-tag">[2]</a><a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-emerald">
+          <div class="factor-title">③ 海外投資家の「売買シェア」集中</div>
+          <p class="factor-desc">
+            日本国債の<strong>保有残高</strong>自体は日銀・国内勢が大半（海外勢は1割前後）ですが、日々の<strong>売買シェア</strong>では海外勢が国債先物の約7割〜75％超を占めるなど存在感が大きく、財政ニュースや米金利で価格が揺れやすい構造です。<a href="#ref-2" class="cite-tag">[2]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 1.5rem;">
+        <div class="callout-title">⚠️ 「日本売り（トリプル安）」とは何か？</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          通常、日本の金利が上がれば「円高」になりやすいのが教科書どおりの動きです。しかし、財政信認への不安が引き金になると、<strong>①国債売り（金利急騰）＋ ②円安（通貨の信認低下）＋ ③株安（金利高と景気悪化懸念）</strong>の3つが同時に進行する「トリプル安（悪い金利上昇）」が警戒されます。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>📊 国債市場の需給シフト・シミュレーター</h2>
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">🧭 日本国債の買い手構造と市場ボラティリティの変化</div>
+            <div class="sim-subtitle">フェーズを切り替えて、誰が国債を買い、どの指標が揺れやすいかを確認</div>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setPhase(0)">
+            <span class="phase-year">Phase 1｜〜2023年</span>
+            異次元緩和（YCC・日銀大量買入）
+          </button>
+          <button class="phase-btn active" onclick="setPhase(1)">
+            <span class="phase-year">Phase 2｜2026年末</span>
+            日銀縮小×積極財政（買い手の空白）
+          </button>
+          <button class="phase-btn" onclick="setPhase(2)">
+            <span class="phase-year">Phase 3｜警戒シナリオ</span>
+            トリプル安（悪い金利上昇）
+          </button>
+          <button class="phase-btn" onclick="setPhase(3)">
+            <span class="phase-year">Phase 4｜対策・安定化</span>
+            超長期減額・年限調整と国内勢回帰
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">国内勢（日銀・銀行・生保）の吸収力</div>
+            <div class="metric-value" id="m-dom">低下（日銀縮小＋生包含み損）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-dom" style="width: 35%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">海外投資家・短期勢の価格影響力</div>
+            <div class="metric-value" id="m-for">高い（現物売買の約65%規模）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-for" style="width: 82%; background-color: #a855f7;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">超長期金利（20〜30年債）の変動リスク</div>
+            <div class="metric-value" id="m-vol">高い（予算・発言で急変動）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-vol" style="width: 80%; background-color: #f43f5e;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+
+      <h3>🔧 政府・財務省が打っている「需給コントロール」の4手</h3>
+      <div class="flow-grid">
+        <div class="flow-step step-emerald">
+          <span class="step-num">対策 1</span>
+          <div class="flow-title">超長期国債の発行減額</div>
+          <p class="flow-desc">買い手が細い20年・30年・40年債の発行を減らし、超長期ゾーンの金利急騰を直接抑える。</p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">対策 2</span>
+          <div class="flow-title">2年・5年債への年限シフト</div>
+          <p class="flow-desc">銀行等の需要が厚い中短期債へ発行を寄せて市場消化を安定させる（ただし将来の借り換え頻度は増える）。</p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">対策 3</span>
+          <div class="flow-title">新規国債発行枠の明示</div>
+          <p class="flow-desc">予算編成で「新規国債40兆円未満」などの防衛ラインを示し、市場の過度な財政拡大懸念を牽制する。</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">対策 4</span>
+          <div class="flow-title">財務相の市場対話・日銀容認</div>
+          <p class="flow-desc">インフレ抑制のための日銀利上げを容認する姿勢と市場との対話で、円安と金利急騰の悪循環を防ぐ。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔍 日本国債 4大プレイヤーの行動原理（比較表）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">プレイヤー</th>
+              <th style="width: 30%;">主な保有・取引目的</th>
+              <th style="width: 25%;">金利上昇時の反応</th>
+              <th style="width: 25%;">2026年末の立ち位置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>日本銀行</strong></td>
+              <td>金融政策の遂行・市場安定</td>
+              <td>買入減額と利上げを慎重に進めつつ、極端な急騰時のみ緊急対応を検討。</td>
+              <td>最大の買い手から「段階的な退場」フェーズ。<a href="#ref-1" class="cite-tag">[1]</a></td>
+            </tr>
+            <tr>
+              <td><strong>国内大手銀行</strong></td>
+              <td>預金の運用・金利収益確保</td>
+              <td>金利上昇は利ざや改善に追い風だが、急騰時は保有債券の評価損に警戒。</td>
+              <td>中短期債の受け皿だが、超長期債には慎重。</td>
+            </tr>
+            <tr>
+              <td><strong>国内生命保険</strong></td>
+              <td>将来の保険金支払いに向けた超長期負債マッチング</td>
+              <td>長期金利上昇自体は新規投資に有利だが、既存債券の巨額含み損が心理・財務的重荷。<a href="#ref-3" class="cite-tag">[3]</a></td>
+              <td>規制対応が一巡しつつあり、かつてほど機械的には買わない。</td>
+            </tr>
+            <tr>
+              <td><strong>海外投資家・ファンド</strong></td>
+              <td>グローバル金利差・為替スワップ・マクロ戦略</td>
+              <td>財政悪化やインフレ懸念を嗅ぎ取ると、素早く先物・現物を売り浴びせる。</td>
+              <td>日々の価格形成への影響力が極めて大きい主役。<a href="#ref-2" class="cite-tag">[2]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://www.boj.or.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">日本銀行：国債買入れの減額計画および債券市場サーベイ</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://www.jsda.or.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">日本証券業協会（JSDA）：公社債店頭売買高（投資家別取引動向）</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.mof.go.jp/jgbs/" target="_blank" rel="noopener noreferrer" class="ref-link">財務省：国債発行計画・年限別発行額の調整資料</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://www.nikkoam.com/" target="_blank" rel="noopener noreferrer" class="ref-link">日興アセットマネジメント・三井住友DSアセットマネジメント：日本国債市場レポート</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ⑥ ｜ 日本国債の「買い手の空白」とトリプル安の構造</p>
+    </footer>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        dom: '極めて高い（日銀が事実上の無制限買入）', domW: '95%', domC: '#10b981',
+        forText: '限定的（日銀YCCが上限を固定）', forW: '25%', forC: '#38bdf8',
+        vol: '極めて低い（金利は0%近辺に固定）', volW: '12%', volC: '#10b981',
+        desc: '<strong>【Phase 1：異次元緩和・YCC期（〜2023年）】</strong><br>日銀がイールドカーブ・コントロール（YCC）で10年債利回りの上限を固定し、大量の国債を買い入れていた時期です。財政支出が増えても長期金利がほとんど反応しない、歴史的にも特殊な時代でした。'
+      },
+      {
+        dom: '低下（日銀縮小＋生保の含み損警戒）', domW: '35%', domC: '#f59e0b',
+        forText: '高い（現物売買の約65%規模を海外勢）', forW: '82%', forC: '#a855f7',
+        vol: '高い（予算案や発言で超長期債が急変）', volW: '80%', volC: '#f43f5e',
+        desc: '<strong>【Phase 2：2026年末の転換期 ― 「買い手の空白」が意識される市場】</strong><br>日銀が1.50%利上げと買入縮小を進める一方、大手生保は既発債の含み損を抱えて超長期債の買い増しに慎重です。結果として国債市場の価格形成が海外投資家に左右されやすくなり、積極財政のニュースが出るたびに超長期金利が大きく振れる地合いとなっています。'
+      },
+      {
+        dom: '一時的に買い控えが連鎖', domW: '15%', domC: '#f43f5e',
+        forText: '極大（海外勢の売り仕掛けが主導）', forW: '95%', forC: '#e11d48',
+        vol: '極大（国債売り＋円安＋株安の同時進行）', volW: '98%', volC: '#e11d48',
+        desc: '<strong>【Phase 3：警戒シナリオ ― 日本売り（トリプル安）】</strong><br>財政規律への信認が明確に揺らいだ場合、海外勢を中心に「国債売り（金利急騰）」と「円売り（円安）」が同時に走り、高金利を嫌気して日本株も売られるトリプル安が発生するリスクがあります。住宅ローン固定金利や企業の社債調達コストへも直撃します。'
+      },
+      {
+        dom: '回復（高水準の利回りで国内勢が再参入）', domW: '70%', domC: '#38bdf8',
+        forText: '中程度（国内長期勢とバランス回復）', forW: '50%', forC: '#38bdf8',
+        vol: '低下（年限調整と財政の透明性向上）', volW: '40%', volC: '#10b981',
+        desc: '<strong>【Phase 4：安定化シナリオ ― 年限調整と「利回り水準」による均衡】</strong><br>超長期債の発行減額・中短期債シフトで需給を和らげつつ、財政計画の透明性が高まれば、「十分に魅力的な利回りになった」と判断した国内の銀行・生保・年金・個人（個人向け国債）の買いが戻り、市場は新しい金利水準で落ち着きを取り戻します。'
+      }
+    ];
+
+    function setPhase(idx) {
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = phases[idx];
+      document.getElementById('m-dom').textContent = p.dom;
+      document.getElementById('b-dom').style.width = p.domW;
+      document.getElementById('b-dom').style.backgroundColor = p.domC;
+      document.getElementById('m-for').textContent = p.forText;
+      document.getElementById('b-for').style.width = p.forW;
+      document.getElementById('b-for').style.backgroundColor = p.forC;
+      document.getElementById('m-vol').textContent = p.vol;
+      document.getElementById('b-vol').style.width = p.volW;
+      document.getElementById('b-vol').style.backgroundColor = p.volC;
+      document.getElementById('sim-desc').innerHTML = p.desc;
+    }
+    setPhase(1);
+  </script>
+</body>
+</html>

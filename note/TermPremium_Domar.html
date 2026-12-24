@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論⑤：タームプレミアム・PB目標・ドーマー条件——積極財政と国債利回り上昇の仕組み</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.25rem; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+    .step-num {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 0.5rem;
+    }
+    .step-emerald .step-num { background: var(--emerald-light); color: var(--emerald); }
+    .step-warn .step-num { background: var(--accent-light); color: var(--accent-dark); }
+    .step-purple .step-num { background: var(--purple-light); color: var(--purple); }
+    .flow-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .flow-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: var(--emerald); }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link">④ ユーロダラーとドルの渇き</a>
+        <a href="TermPremium_Domar.html" class="nav-link active">⑤ タームプレミアムとドーマー条件</a>
+        <a href="JGB_BuyersVacuum.html" class="nav-link">⑥ 日本国債の買い手の空白</a>
+        <a href="USMidterm_Gridlock2027.html" class="nav-link">⑦ 米中間選挙と2027年国債借り換え</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <header>
+      <div class="badge-row">
+        <span class="badge">財政・金利メカニズム 補論⑤</span>
+        <span class="badge badge-sub">「責任ある積極財政」vs 債券市場の審判</span>
+      </div>
+      <h1>タームプレミアム・PB目標・ドーマー条件：<br>積極財政の議論でなぜ国債利回りが跳ね上がるのか</h1>
+      <p class="lead">
+        財政政策と債券市場が衝突するニュースで必ず登場するのが、<strong>タームプレミアム（期間上乗せ金利）</strong>、<strong>PB（基礎的財政収支）目標</strong>、そして<strong>ドーマー条件（名目成長率＞金利）</strong>の3つです。政府側の論理と市場側の警戒がどこですれ違うのかを構造的に整理します。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>📐 3つのキーワードを1分で理解する</h2>
+      <div class="grid-3">
+        <div class="factor-card card-amber">
+          <div class="factor-title">① タームプレミアム（期間リスク料）</div>
+          <p class="factor-desc">
+            10年・30年といった長期国債を持つ投資家が、「将来のインフレや財政悪化で価値が下がるかもしれない」という不確実性に対して要求する<strong>上乗せ金利（安心料）</strong>です。財政への不安が強まるほど急上昇します。<a href="#ref-1" class="cite-tag">[1]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-purple">
+          <div class="factor-title">② PB（基礎的財政収支）目標</div>
+          <p class="factor-desc">
+            税収などの歳入から、国債の元利払いを除いた政策的経費を差し引いた収支（プライマリーバランス）。単年度PB黒字化は「借金に頼らずその年の政策経費を賄う」という従来の規律指標です。<a href="#ref-2" class="cite-tag">[2]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-emerald">
+          <div class="factor-title">③ ドーマー条件（成長率 ＞ 金利）</div>
+          <p class="factor-desc">
+            経済学者ドーマーが示した財政持続性の条件。<strong>名目GDP成長率（g）が国債金利（r）を上回り続ければ</strong>、一定の財政赤字があっても債務残高の対GDP比は発散せず低下しやすくなるという理論です。<a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald" style="margin-top: 1.5rem;">
+        <div class="callout-title">💡 なぜ「国債が売られる＝利回りが上がる」のか？</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          国債はあらかじめ受け取る利息（クーポン）が決まっています。市場で国債を欲しがる人が減り、額面100円の国債が95円まで値下がりすると、95円で買って満期に100円＋利息を受け取れることになるため、<strong>投資家から見た実質的な利回りは上昇</strong>します。つまり「国債売り＝長期金利の急騰」は表裏一体の現象です。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧮 ドーマー条件＆タームプレミアム連動シミュレーター</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        同じ「積極財政」であっても、<strong>名目成長率（g）</strong>と<strong>長期金利（r）</strong>の力関係、そして<strong>市場の信認</strong>次第で結末は正反対に分かれます。4つのシナリオを切り替えて確認してみてください。
+      </p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">📊 財政・金利・成長率の4シナリオ比較パネル</div>
+            <div class="sim-subtitle">成長投資が成功するケースと、タームプレミアム急騰で逆回転するケースを対比</div>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setPhase(0)">
+            <span class="phase-year">Scenario 1｜成長先行</span>
+            名目成長 3.5% ＞ 金利 2.0%
+          </button>
+          <button class="phase-btn active" onclick="setPhase(1)">
+            <span class="phase-year">Scenario 2｜綱引き局面</span>
+            名目成長 2.5% ≒ 金利 2.8%
+          </button>
+          <button class="phase-btn" onclick="setPhase(2)">
+            <span class="phase-year">Scenario 3｜信認動揺</span>
+            名目成長 2.0% ＜ 金利 3.8%
+          </button>
+          <button class="phase-btn" onclick="setPhase(3)">
+            <span class="phase-year">Scenario 4｜歳出改革併用</span>
+            年限調整＋成長投資の明確化
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">ドーマー条件（名目成長率 vs 金利）</div>
+            <div class="metric-value" id="m-domar">均衡〜やや逆転（警戒ゾーン）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-domar" style="width: 55%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">タームプレミアム（上乗せ金利圧力）</div>
+            <div class="metric-value" id="m-tp">中〜高（超長期債が揺れやすい）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-tp" style="width: 68%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">債務対GDP比と利払い負担の見通し</div>
+            <div class="metric-value" id="m-debt">利払い増が予算を圧迫し始める</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-debt" style="width: 65%; background-color: #a855f7;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+
+      <h3>🔄 政府側の論理と市場側の警戒が衝突する4ステップ</h3>
+      <div class="flow-grid">
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 1：政府の狙い</span>
+          <div class="flow-title">戦略投資で名目GDPを拡大</div>
+          <p class="flow-desc">AI・半導体・防衛・エネルギー投資や手取り増で成長率を高め、税収増と債務対GDP比の低下を目指す。</p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">STEP 2：市場の疑問</span>
+          <div class="flow-title">財源と恒久歳出を厳しく精査</div>
+          <p class="flow-desc">単年度PB黒字化の見直しや減税の恒久化が意識されると、「赤字国債が増え続けるのでは」との疑念が生じる。<a href="#ref-4" class="cite-tag">[4]</a></p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">STEP 3：金利の反応</span>
+          <div class="flow-title">タームプレミアムが上昇</div>
+          <p class="flow-desc">投資家が超長期国債（20〜30年債）の保有リスクに高い上乗せ金利を要求し、国債売り・利回り上昇が起きる。</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">STEP 4：逆転の罠</span>
+          <div class="flow-title">金利＞成長率で前提が揺らぐ</div>
+          <p class="flow-desc">金利上昇で国債の利払い費自体が膨らむと、ドーマー条件（r &lt; g）が崩れやすくなり、さらに財政警戒が高まる。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔍 財政規律の2つの考え方（比較表）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">比較項目</th>
+              <th style="width: 38%;">単年度PB黒字化目標（従来型）</th>
+              <th style="width: 38%;">複数年管理・債務対GDP比目標（成長重視型）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>重視する指標</strong></td>
+              <td>毎年度の税収と政策的経費のバランス（PB）。</td>
+              <td>数年スパンの財政管理と、債務残高（または純債務）の対GDP比の安定低下。<a href="#ref-2" class="cite-tag">[2]</a></td>
+            </tr>
+            <tr>
+              <td><strong>メリット（支持側の主張）</strong></td>
+              <td>毎年の歳出膨張に歯止めがかかりやすく、債券市場に規律を示しやすい。</td>
+              <td>景気悪化時や戦略分野に機動的な投資ができ、名目成長を通じた税収増を狙いやすい。</td>
+            </tr>
+            <tr>
+              <td><strong>弱点・リスク（批判側の指摘）</strong></td>
+              <td>必要な成長投資や災害・物価対策まで先送りされ、経済縮小を招く恐れがある。</td>
+              <td>「何を削り、どう回収するか」の具体策が曖昧だと、市場から放漫財政とみなされタームプレミアムが跳ね上がる。<a href="#ref-4" class="cite-tag">[4]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://www.boj.or.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">日本銀行：長期金利の決定要因とタームプレミアムの分析</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://www.mof.go.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">財務省：日本の財政関係資料・基礎的財政収支（PB）と債務対GDP比</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.rieti.go.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">経済産業研究所（RIETI）：ドーマー条件と日本の財政持続性</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://www.smd-am.co.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">三井住友DSアセットマネジメント・日興アセットマネジメント：財政政策と金利動向レポート</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ⑤ ｜ タームプレミアム・PB目標・ドーマー条件の仕組み</p>
+    </footer>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        domar: '良好（成長率が金利を明確に上回る）', domarW: '90%', domarC: '#10b981',
+        tp: '低位安定（市場が成長ストーリーを信任）', tpW: '22%', tpC: '#10b981',
+        debt: '税収増により債務対GDP比が緩やかに低下', debtW: '25%', debtC: '#10b981',
+        desc: '<strong>【Scenario 1：成長先行（積極財政の理想形）】</strong><br>政府の戦略投資が民間の設備投資や賃上げを呼び込み、名目GDP成長率が長期金利を上回り続ける状態です。税収の自然増が利払い費の増加を上回るため、市場のタームプレミアムも安定し、株高と穏やかな金利上昇が両立します。'
+      },
+      {
+        domar: '均衡〜やや逆転（2026年末の綱引きゾーン）', domarW: '55%', domarC: '#f59e0b',
+        tp: '中〜高（超長期債がニュースで揺れやすい）', tpW: '68%', tpC: '#f59e0b',
+        debt: '利払い費増と予算規模拡大が意識される', debtW: '65%', debtC: '#a855f7',
+        desc: '<strong>【Scenario 2：綱引き局面（2026年末の現在地）】</strong><br>一般会計の膨張や減税議論が意識される一方、政府は新規国債発行枠の抑制や超長期債の減額（短期債シフト）で市場との対話を図っています。市場は「本当に成長で回収できるのか、それとも歳出膨張が止まらなくなるのか」を予算案や骨太の方針ごとに厳しく見極めている状態です。'
+      },
+      {
+        domar: '逆転（金利が成長率を大きく上回る）', domarW: '18%', domarC: '#f43f5e',
+        tp: '急騰（財政懸念が国債売りを誘発）', tpW: '95%', tpC: '#f43f5e',
+        debt: '利払い費が雪だるま式に膨張する懸念', debtW: '92%', debtC: '#e11d48',
+        desc: '<strong>【Scenario 3：信認動揺（英国トラス・ショック型警戒）】</strong><br>財源の裏付けが薄い大型減税や歳出拡大が市場の警戒ラインを越えると、タームプレミアムが一気に跳ね上がります。国債利回りの急騰が景気を冷やし成長率を下押しする一方、利払い費は急増するため、ドーマー条件が崩れて「国債売り・円安・株安」の連鎖リスクが高まります。'
+      },
+      {
+        domar: '改善傾向（過度な金利急騰を抑制）', domarW: '75%', domarC: '#38bdf8',
+        tp: '落ち着き（発行年限調整と歳出改革が奏功）', tpW: '38%', tpC: '#38bdf8',
+        debt: '市場の信認を保ちつつ緩やかに調整', debtW: '42%', debtC: '#38bdf8',
+        desc: '<strong>【Scenario 4：歳出改革・市場対話の併用】</strong><br>超長期国債の発行抑制による需給調整に加え、「どの既存歳出を削り、どの成長分野に集中投資するか（ワイズスペンディング）」の工程表が具体化されると、市場の過度な財政懸念が和らぎ、タームプレミアムの上昇が抑えられやすくなります。'
+      }
+    ];
+
+    function setPhase(idx) {
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = phases[idx];
+      document.getElementById('m-domar').textContent = p.domar;
+      document.getElementById('b-domar').style.width = p.domarW;
+      document.getElementById('b-domar').style.backgroundColor = p.domarC;
+      document.getElementById('m-tp').textContent = p.tp;
+      document.getElementById('b-tp').style.width = p.tpW;
+      document.getElementById('b-tp').style.backgroundColor = p.tpC;
+      document.getElementById('m-debt').textContent = p.debt;
+      document.getElementById('b-debt').style.width = p.debtW;
+      document.getElementById('b-debt').style.backgroundColor = p.debtC;
+      document.getElementById('sim-desc').innerHTML = p.desc;
+    }
+    setPhase(1);
+  </script>
+</body>
+</html>
