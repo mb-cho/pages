@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論③：スプレッド（Bid・Askの差）の仕組みと「手数料無料」でも生じる見えないコスト</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.25rem; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+    .step-num {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 0.5rem;
+    }
+    .step-emerald .step-num { background: var(--emerald-light); color: var(--emerald); }
+    .step-warn .step-num { background: var(--accent-light); color: var(--accent-dark); }
+    .step-purple .step-num { background: var(--purple-light); color: var(--purple); }
+    .flow-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .flow-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .amt-toggle { display: inline-flex; gap: 0.35rem; background: rgba(255,255,255,0.08); padding: 0.25rem; border-radius: 0.55rem; }
+    .amt-btn {
+      border: 0; background: transparent; color: #cbd5e1; font-size: 0.78rem; font-weight: 700;
+      padding: 0.35rem 0.65rem; border-radius: 0.4rem; cursor: pointer; transition: all 0.2s;
+    }
+    .amt-btn.active { background: #f59e0b; color: #0f172a; }
+
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.22rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: var(--emerald); }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link active">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link">④ ユーロダラーとドルの渇き</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <!-- Hero Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">米国株・取引コスト 補論③</span>
+        <span class="badge badge-sub">Bid・Askと流動性が生む見えないコスト</span>
+      </div>
+      <h1>スプレッド（Bid-Ask Spread）の仕組み：<br>「手数料無料」でも時間外取引で損をしやすい理由</h1>
+      <p class="lead">
+        <strong>スプレッド</strong>とは、市場で提示されている<strong>「買値（Ask：いま買える一番安い価格）」と「売値（Bid：いま売れる一番高い価格）」の差額</strong>のことです。売買手数料が無料であっても、スプレッドが広い時間帯に売買すると、買った瞬間に実質的なコストを負担することになります。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <!-- Section 1: Basic Concepts -->
+    <section>
+      <h2>⚖️ スプレッドを理解するための3つのキーワード</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        外貨両替所や古本屋の「買取価格」と「販売価格」の差と同じ構造が、株式・ETF・FXすべての市場に存在します。
+      </p>
+
+      <div class="grid-3">
+        <div class="factor-card card-emerald">
+          <div class="factor-title"><span>① Ask（買値）と Bid（売値）</span></div>
+          <p class="factor-desc">
+            投資家が<strong>すぐ買える価格がAsk</strong>（売り手の希望価格）、<strong>すぐ売れる価格がBid</strong>（買い手の希望価格）です。常に「Ask &gt; Bid」となり、その隙間がスプレッドです。<a href="#ref-1" class="cite-tag">[1]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-amber">
+          <div class="factor-title"><span>② なぜ時間外は広がるのか</span></div>
+          <p class="factor-desc">
+            参加者が少ない夜間や日本の昼間は<strong>流動性（注文の厚み）が低下</strong>します。値付け業者（マーケットメイカー）も急変リスクに備えて安全マージンを上乗せするため、スプレッドが拡大します。<a href="#ref-2" class="cite-tag">[2]</a><a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-purple">
+          <div class="factor-title"><span>③ 米国株は「為替スプレッド」も二重に</span></div>
+          <p class="factor-desc">
+            日本の投資家が円貨決済で米国株を売買する場合、<strong>「株価のスプレッド」＋「円とドルの為替スプレッド」</strong>の2つが重なります。日銀会合や為替介入の直後は両方同時に広がりやすくなります。<a href="#ref-4" class="cite-tag">[4]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald" style="margin-top: 1.5rem;">
+        <div class="callout-title">📊 実測データ（J.P. Morgan Asset Management・2026年12月レポート）</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          2026年12月の正規取引所23/5開始前（2026年第2四半期）の夜間取引データ（20:00〜翌4:00 ET）では、夜間取引の売買代金は米国株全体の<strong>約0.8％</strong>（2021年は約0.1％）にとどまり、通常取引時間と比較したスプレッドは<strong>S&amp;P500構成株で約3.1倍、その他の株式で約2.6倍、ETFで約2.5倍</strong>と報告されています。<a href="#ref-2" class="cite-tag">[2]</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Cost Simulator -->
+    <section>
+      <h2>🧮 スプレッド「見えないコスト」仮定シミュレーター</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        以下は市場全体の平均値ではなく、<strong>スプレッドの広さが手取り金額にどれだけ影響するかを体感するための仮定計算</strong>です（売買手数料・為替手数料・株価自体の変動は除外しています）。投資金額とシナリオを切り替えて比べてみてください。
+      </p>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">💴 投資金額 × スプレッド コスト試算ツール</div>
+            <div class="sim-subtitle">仮定のスプレッド率で「1回往復（買ってすぐ売る差額）」と「年5回入れ替え」を比較</div>
+          </div>
+          <div class="amt-toggle" role="group" aria-label="投資金額切替">
+            <button class="amt-btn" id="amt-30" onclick="setAmount(300000)">30万円</button>
+            <button class="amt-btn active" id="amt-100" onclick="setAmount(1000000)">100万円</button>
+            <button class="amt-btn" id="amt-300" onclick="setAmount(3000000)">300万円</button>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setScenario(0)">
+            <span class="phase-year">仮定 0.02%</span>
+            通常時間・主力大型株
+          </button>
+          <button class="phase-btn" onclick="setScenario(1)">
+            <span class="phase-year">仮定 0.06%（約3倍）</span>
+            時間外・比較的厚い大型株
+          </button>
+          <button class="phase-btn" onclick="setScenario(2)">
+            <span class="phase-year">仮定 0.50%</span>
+            時間外・板が薄い時間帯
+          </button>
+          <button class="phase-btn active" onclick="setScenario(3)">
+            <span class="phase-year">仮定 0.80%</span>
+            時間外・急変時／中小型株
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">1回の売買差額（Ask−Bid負担）</div>
+            <div class="metric-value" id="m-once">約 8,000円</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-once" style="width: 80%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">年5回 銘柄入れ替えした場合の累計</div>
+            <div class="metric-value" id="m-five">約 40,000円</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-five" style="width: 85%; background-color: #f43f5e;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">通常時間（0.02%）との年5回コスト差</div>
+            <div class="metric-value" id="m-diff">＋39,000円 割高</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-diff" style="width: 85%; background-color: #a855f7;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+
+      <h3>🛡️ 発注前に10秒でできる「スプレッド確認」4ステップ</h3>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">STEP 1</span>
+          <div class="flow-title">BidとAskを両方見る</div>
+          <p class="flow-desc">チャート上の「現在値」だけでなく、注文画面で必ず<strong>買値（Ask）と売値（Bid）</strong>の2つを確認します。</p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">STEP 2</span>
+          <div class="flow-title">開き幅（%）を暗算する</div>
+          <p class="flow-desc"><strong>（Ask − Bid）÷ 株価</strong> が0.2%以内なら良好、0.5%以上開いていれば「板が薄い警戒状態」と判断します。</p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">STEP 3</span>
+          <div class="flow-title">原則「指値注文」で置く</div>
+          <p class="flow-desc">時間外で高いAskに飛びつかず、自分が納得できる価格に<strong>指値</strong>を置いて待ちます（成行は原則回避）。</p>
+        </div>
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 4</span>
+          <div class="flow-title">急ぎでなければ本場を待つ</div>
+          <p class="flow-desc">刺さらなければ「ご縁がなかった」と割り切り、流動性が最も厚い<strong>通常取引（23:30〜翌6:00）</strong>で発注します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparison Table -->
+    <section>
+      <h2>🔍 時間帯別・スプレッドの傾向と対処法（比較表）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">時間帯・条件</th>
+              <th style="width: 24%;">スプレッドの傾向</th>
+              <th style="width: 26%;">主な理由</th>
+              <th style="width: 26%;">個人投資家の基本対策</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>通常取引（レギュラー）</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">※寄り付き直後15分を除く</span></td>
+              <td><strong>最も狭い</strong></td>
+              <td>世界中の機関投資家・個人・マーケットメイカーが集中し、注文板が極めて厚い。</td>
+              <td>中長期の買い増し・リバランスの基本時間帯にする。</td>
+            </tr>
+            <tr>
+              <td><strong>プレ／アフターマーケット</strong></td>
+              <td><strong>中〜広い</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">（決算・指標直後は急拡大）</span></td>
+              <td>通常時間より参加者が減るうえ、決算やCPI発表の瞬間は価格不確実性が高まる。</td>
+              <td>発表直後の30分は様子見。必ず指値注文を使う。</td>
+            </tr>
+            <tr>
+              <td><strong>オーバーナイト（日本の昼間）</strong></td>
+              <td><strong>広くなりやすい</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">（開始前実測で2.5〜3.1倍）<a href="#ref-2" class="cite-tag">[2]</a></span></td>
+              <td>欧米の本場が閉まっており出来高が少ない（全体売買代金の約0.8%規模）。</td>
+              <td>緊急回避か「安くなったら拾う低めの指値待ち」に限定する。</td>
+            </tr>
+            <tr>
+              <td><strong>円貨決済×為替急変時</strong></td>
+              <td><strong>株＋為替の二重拡大</strong></td>
+              <td>日銀会合や為替介入時は、株価スプレッドと同時に為替レートも荒れやすい。</td>
+              <td>落ち着いた日に外貨（ドル）を用意しておくか、急変直後は触らない。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://www.nomura.co.jp/terms/" target="_blank" rel="noopener noreferrer" class="ref-link">野村證券 証券用語解説集：スプレッド・ビッド／アスク</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://am.jpmorgan.com/us/en/asset-management/institutional/insights/etf-insights/23-5-trading-what-investors-should-know/" target="_blank" rel="noopener noreferrer" class="ref-link">J.P. Morgan Asset Management：23/5 Trading: What Investors Should Know（2026年12月）</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.sec.gov/investor/pubs/afterhours.htm" target="_blank" rel="noopener noreferrer" class="ref-link">米国証券取引委員会（SEC）：After-Hours Trading: Understanding the Risks</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://www.sbisec.co.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">SBI証券・マネックス証券：米国株為替スプレッド・外貨決済ガイド</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ③ ｜ スプレッド（Bid・Askの差）の仕組みと見えない取引コスト</p>
+    </footer>
+  </div>
+
+  <script>
+    let amount = 1000000;
+    let scenarioIdx = 3;
+
+    const scenarios = [
+      {
+        rate: 0.0002, bar: '8%', color: '#10b981',
+        desc: '<strong>【通常時間・主力大型株（スプレッド 0.02% 仮定）】</strong><br>S&amp;P500の超大型株や主要ETF（SPY・VOO・QQQ等）を通常のレギュラーマーケットで売買するイメージです。100万円あたり1往復200円程度と極めて小さく、長期投資のパフォーマンスをほとんど圧迫しません。'
+      },
+      {
+        rate: 0.0006, bar: '22%', color: '#38bdf8',
+        desc: '<strong>【時間外・比較的厚い大型株（スプレッド 0.06% 仮定：通常時間の約3倍）】</strong><br>J.P. Morganの分析（S&amp;P500構成株で通常時間の約3.1倍）を踏まえた、比較的流動性が保たれている主力株の夜間取引イメージです。1回ごとの負担は小さく見えても、短期売買を繰り返すと確実にボディブローのように効いてきます。'
+      },
+      {
+        rate: 0.005, bar: '58%', color: '#f59e0b',
+        desc: '<strong>【時間外・板が薄い時間帯（スプレッド 0.50% 仮定）】</strong><br>日本の昼間（オーバーナイト）で参加者が少ない銘柄や、やや相場が落ち着かない時間帯のイメージです。100万円で買った瞬間に約5,000円の差額を背負うことになり、手数料無料のメリットを完全に打ち消してしまいます。'
+      },
+      {
+        rate: 0.008, bar: '88%', color: '#f43f5e',
+        desc: '<strong>【時間外・急変時／中小型株（スプレッド 0.80% 仮定）】</strong><br>ニュース直後や板がスカスカな中小型株・テーマ型ETFに飛びついた場合のイメージです。100万円あたり1回約8,000円、年5回の入れ替えで約4万円の目減りとなり、年利4%の期待リターンを丸ごと失う計算になります。こうした場面は必ず指値で待つか、通常時間まで見送るのが鉄則です。'
+      }
+    ];
+
+    function fmt(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+
+    function render() {
+      const s = scenarios[scenarioIdx];
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === scenarioIdx));
+      document.getElementById('amt-30').classList.toggle('active', amount === 300000);
+      document.getElementById('amt-100').classList.toggle('active', amount === 1000000);
+      document.getElementById('amt-300').classList.toggle('active', amount === 3000000);
+
+      const once = amount * s.rate;
+      const five = once * 5;
+      const baseFive = amount * 0.0002 * 5;
+      const diff = five - baseFive;
+
+      document.getElementById('m-once').textContent = '約 ' + fmt(once);
+      document.getElementById('b-once').style.width = s.bar;
+      document.getElementById('b-once').style.backgroundColor = s.color;
+
+      document.getElementById('m-five').textContent = '約 ' + fmt(five);
+      document.getElementById('b-five').style.width = s.bar;
+      document.getElementById('b-five').style.backgroundColor = s.color;
+
+      document.getElementById('m-diff').textContent = diff <= 0 ? '基準（最小コスト）' : '＋' + fmt(diff) + ' 割高';
+      document.getElementById('b-diff').style.width = diff <= 0 ? '8%' : s.bar;
+      document.getElementById('b-diff').style.backgroundColor = diff <= 0 ? '#10b981' : '#a855f7';
+
+      document.getElementById('sim-desc').innerHTML = s.desc;
+    }
+
+    function setAmount(a) { amount = a; render(); }
+    function setScenario(idx) { scenarioIdx = idx; render(); }
+    render();
+  </script>
+</body>
+</html>

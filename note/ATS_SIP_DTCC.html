@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論②：ATS・SIP・DTCCとは？——米国株23時間取引を支える裏インフラの仕組み</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.25rem; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+    .step-num {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 0.5rem;
+    }
+    .step-emerald .step-num { background: var(--emerald-light); color: var(--emerald); }
+    .step-warn .step-num { background: var(--accent-light); color: var(--accent-dark); }
+    .step-purple .step-num { background: var(--purple-light); color: var(--purple); }
+    .flow-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .flow-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: var(--emerald); }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link active">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link">④ ユーロダラーとドルの渇き</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <!-- Hero Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">米国株マーケット構造 補論②</span>
+        <span class="badge badge-sub">売買・価格配信・清算決済の3大インフラ</span>
+      </div>
+      <h1>ATS・SIP・DTCC とは何か？：<br>従来の「24時間取引」と2026年「23/5解禁」の決定的な違い</h1>
+      <p class="lead">
+        株式取引は「注文を出す場」だけでは成立しません。<strong>ATS（私設取引システム）</strong>、<strong>SIP（公的な統合相場データ配信網）</strong>、<strong>DTCC（清算決済機構）</strong>の3つの役割を知ることで、2026年12月の米国株23時間取引解禁がなぜ「歴史的節目」と呼ばれるのかが一目で理解できます。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <!-- Section 1: 3 Key Terms -->
+    <section>
+      <h2>🏗️ 3つの専門用語を30秒で理解する</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        スーパーマーケットにたとえると、ATSは「民間の専門店」、SIPは「全国の標準価格ボード」、DTCCは「確実に品物とお金を受け渡す物流・会計センター」です。
+      </p>
+
+      <div class="grid-3">
+        <div class="factor-card card-purple">
+          <div class="factor-title"><span>① ATS（私設取引システム）</span></div>
+          <p class="factor-desc">
+            Alternative Trading Systemの略。NYSEやNasdaqのような登録取引所ではなく、<strong>証券会社・ブローカーがFINRA規制下で運営する民間の売買の場</strong>です。日本のPTSにあたります。従来の米国株夜間取引は主に<strong>Blue Ocean ATS</strong>などが担ってきました。<a href="#ref-3" class="cite-tag">[3]</a><a href="#ref-4" class="cite-tag">[4]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-amber">
+          <div class="factor-title"><span>② SIP（統合相場データ配信網）</span></div>
+          <p class="factor-desc">
+            Securities Information Processorの略。全米の正規取引所から集まる最良気配値（NBBO）や約定価格を一本化し、<strong>「今の米国株の公式な市場価格」を全市場へ配信する公的インフラ</strong>です。2026年12月にオーバーナイト配信へ拡張稼働しました。<a href="#ref-1" class="cite-tag">[1]</a><a href="#ref-5" class="cite-tag">[5]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-emerald">
+          <div class="factor-title"><span>③ DTCC / NSCC（清算決済機構）</span></div>
+          <p class="factor-desc">
+            Depository Trust &amp; Clearing Corporationの略。米国株取引の大部分の<strong>照合・清算・証券と資金の受渡し（T+1）を保証する中核インフラ</strong>です。子会社NSCCが24x5清算スケジュールへ拡張したことで、夜間取引の安全性が飛躍的に高まりました。<a href="#ref-2" class="cite-tag">[2]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 1.5rem;">
+        <div class="callout-title">⚠️ よくある誤解：Blue Ocean ATS は「無規制」ではない</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          Blue Ocean ATSもFINRAに登録されたブローカー・ディーラーが運営する正規のATSであり、清算会社を通じた決済機能や独自データ配信を持っています。ただし<strong>従来の夜間帯はSIPによる公的な統合配信の対象外</strong>であり、単一プラットフォームに夜間流動性が集中していたため、2024年8月5日の暴落時に処理能力超過（システム障害）から大規模な約定キャンセルが発生したという構造的課題がありました。<a href="#ref-3" class="cite-tag">[3]</a><a href="#ref-4" class="cite-tag">[4]</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: 4-Step Pipeline & Interactive Simulator -->
+    <section>
+      <h2>🔄 注文から決済までの4ステップとインフラ進化シミュレーター</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        私たちがスマホで「買い」ボタンを押してから株が手元に届くまで、裏側では次の4段階が高速で動いています。
+      </p>
+
+      <div class="flow-grid">
+        <div class="flow-step step-purple">
+          <span class="step-num">STEP 1：発注</span>
+          <div class="flow-title">証券会社（OMS）へ注文</div>
+          <p class="flow-desc">
+            個人投資家の注文はまず国内証券会社の注文管理システム（OMS）に入り、提携先の米国ブローカー経由で取引所またはATSへ送られます。
+          </p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">STEP 2：約定</span>
+          <div class="flow-title">取引所 / ATSでマッチング</div>
+          <p class="flow-desc">
+            売り注文と買い注文が突き合わされて売買が成立（約定）します。2026年12月からNasdaq・NYSE Arca本体が夜間も稼働しました。<a href="#ref-1" class="cite-tag">[1]</a>
+          </p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">STEP 3：価格配信</span>
+          <div class="flow-title">SIPが公式価格を配信</div>
+          <p class="flow-desc">
+            成立した価格や気配値、静的プライスバンド（±20%）がSIPを通じて全市場・証券会社へ統一データとして配信されます。<a href="#ref-5" class="cite-tag">[5]</a>
+          </p>
+        </div>
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 4：清算・決済</span>
+          <div class="flow-title">DTCC / NSCCでT+1決済</div>
+          <p class="flow-desc">
+            DTCC（NSCC）が買い手・売り手の間に立って決済履行を保証（セントラル・カウンターパーティー）し、翌営業日（T+1）に株と資金を受渡します。<a href="#ref-2" class="cite-tag">[2]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">📊 米国株・夜間取引インフラの進化フェーズ比較</div>
+            <div class="sim-subtitle">フェーズを切り替えて、透明性・システム耐性・決済保証の違いを確認できます</div>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setPhase(0)">
+            <span class="phase-year">Phase 1｜〜2023年</span>
+            通常時間＋プレ／アフターのみ
+          </button>
+          <button class="phase-btn" onclick="setPhase(1)">
+            <span class="phase-year">Phase 2｜2024年8月</span>
+            Blue Ocean ATS障害と教訓
+          </button>
+          <button class="phase-btn active" onclick="setPhase(2)">
+            <span class="phase-year">Phase 3｜2026年12月〜</span>
+            正規取引所＋SIP＋DTCC 23/5稼働
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">価格の透明性（SIP統合配信）</div>
+            <div class="metric-value" id="m-sip">高（UTP SIP等の夜間稼働）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-sip" style="width: 90%; background-color: #10b981;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">システム耐性・分散性</div>
+            <div class="metric-value" id="m-res">高（Nasdaq・NYSE Arca複数稼働）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-res" style="width: 88%; background-color: #38bdf8;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">清算保証（DTCC / NSCC）</div>
+            <div class="metric-value" id="m-dtcc">24x5 清算スケジュールと同期</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-dtcc" style="width: 95%; background-color: #a855f7;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparison Table -->
+    <section>
+      <h2>🔍 従来の夜間取引（ATS中心）vs 新しい23/5取引（正規取引所）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">比較項目</th>
+              <th style="width: 39%;">従来の夜間取引（ATS中心）</th>
+              <th style="width: 39%;">2026年12月〜の 23/5 取引（正規取引所）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>売買の場</strong></td>
+              <td>Blue Ocean ATSなどの私設取引システム（FINRA規制下）。<a href="#ref-3" class="cite-tag">[3]</a></td>
+              <td>Nasdaq・NYSE Arca等のSEC登録正規取引所。<a href="#ref-1" class="cite-tag">[1]</a></td>
+            </tr>
+            <tr>
+              <td><strong>価格データ配信</strong></td>
+              <td>従来の夜間帯はSIP非稼働。ATS独自の直接配信に依存。<a href="#ref-4" class="cite-tag">[4]</a></td>
+              <td>SIPが夜間帯へ稼働拡張し、公的な統合気配・約定・価格バンドを配信。<a href="#ref-5" class="cite-tag">[5]</a></td>
+            </tr>
+            <tr>
+              <td><strong>清算・決済の仕組み</strong></td>
+              <td>清算会社を通じて決済処理を実施。</td>
+              <td>DTCC / NSCCが日曜20:00 ET〜金曜20:00 ETの24x5清算でリアルタイム保証。<a href="#ref-2" class="cite-tag">[2]</a></td>
+            </tr>
+            <tr>
+              <td><strong>異常価格・急変対策</strong></td>
+              <td>2024年8月の暴落時は処理能力超過で早期停止・大量約定キャンセルが発生。<a href="#ref-4" class="cite-tag">[4]</a></td>
+              <td>複数取引所の並列稼働＋上下±20%の静的価格制限＋重要CA前夜の停止措置。<a href="#ref-1" class="cite-tag">[1]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers" target="_blank" rel="noopener noreferrer" class="ref-link">Nasdaq公式：Global Trading Hours (23/5) FAQ</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://www.dtcc.com/" target="_blank" rel="noopener noreferrer" class="ref-link">DTCC公式：NSCC 24x5 Clearing Schedule 関連資料</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.finra.org/" target="_blank" rel="noopener noreferrer" class="ref-link">FINRA公式：Alternative Trading System (ATS) 概要・データ</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://blueocean-tech.io/" target="_blank" rel="noopener noreferrer" class="ref-link">Blue Ocean Technologies公式：2024年8月障害説明およびMEMX移行発表</a>
+        </li>
+        <li class="ref-item" id="ref-5">
+          <span class="ref-num">[5]</span>
+          <a href="https://www.sec.gov/" target="_blank" rel="noopener noreferrer" class="ref-link">SEC公式：SIP稼働時間延長および23/5取引承認資料</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ② ｜ ATS・SIP・DTCC——米国株23時間取引を支える裏インフラの仕組み</p>
+    </footer>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        sip: '日中〜夕方のみ稼働（夜間は空白）', sipW: '45%', sipC: '#94a3b8',
+        res: '通常時間は堅牢だが夜間市場なし', resW: '50%', resC: '#94a3b8',
+        dtcc: '通常営業時間中心の清算処理', dtccW: '50%', dtccC: '#94a3b8',
+        desc: '<strong>【Phase 1：従来型（〜2023年）― 日本の昼間は米国株が動かない時代】</strong><br>プレマーケット（4:00 ET）〜アフターマーケット（20:00 ET）の計16時間が正規取引所の対応範囲でした。日本の昼間（11:00〜18:00頃）は米国株市場が完全に閉まっており、日本の個人投資家は深夜に起きるか指値予約を置くしかありませんでした。'
+      },
+      {
+        sip: '夜間はSIP対象外（ATS独自配信）', sipW: '30%', sipC: '#f59e0b',
+        res: '単一ATS集中の脆さ（2024年8月障害）', resW: '25%', resC: '#f43f5e',
+        dtcc: '清算会社経由だがリアルタイム制約あり', dtccW: '45%', dtccC: '#f59e0b',
+        desc: '<strong>【Phase 2：ATS先行期と2024年8月5日の教訓】</strong><br>アジア圏の需要に応えてBlue Ocean ATSなどが夜間取引を先行提供しましたが、2024年8月5日の世界同時株安で注文が殺到し、深刻な処理能力超過（キャパシティ障害）が発生。早期停止と数万件規模の約定キャンセルが起き、「正規取引所・SIP・DTCC一体でのインフラ整備」の必要性が一気に高まりました。（その後Blue Ocean自体もMEMXエンジンへ移行し能力を大幅に増強しました。）'
+      },
+      {
+        sip: '高（UTP SIP等の夜間ライブ稼働）', sipW: '90%', sipC: '#10b981',
+        res: '高（Nasdaq・NYSE Arca複数稼働）', resW: '88%', resC: '#38bdf8',
+        dtcc: '24x5 清算スケジュールと同期', dtccW: '95%', dtccC: '#a855f7',
+        desc: '<strong>【Phase 3：2026年12月〜 ― 正規取引所×SIP×DTCCが揃った「23/5」時代】</strong><br>NasdaqとNYSE Arcaが2026年12月6日ETに正規のオーバーナイトセッションを開始し、UTP SIPの夜間ライブ配信とDTCC/NSCCの24x5清算が同期稼働しました。価格の透明性・システム耐性・決済保証の3点が大きく底上げされた一方、「流動性（参加者の多さ）」自体はこれから時間をかけて育っていく段階です。'
+      }
+    ];
+
+    function setPhase(idx) {
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = phases[idx];
+      document.getElementById('m-sip').textContent = p.sip;
+      document.getElementById('b-sip').style.width = p.sipW;
+      document.getElementById('b-sip').style.backgroundColor = p.sipC;
+      document.getElementById('m-res').textContent = p.res;
+      document.getElementById('b-res').style.width = p.resW;
+      document.getElementById('b-res').style.backgroundColor = p.resC;
+      document.getElementById('m-dtcc').textContent = p.dtcc;
+      document.getElementById('b-dtcc').style.width = p.dtccW;
+      document.getElementById('b-dtcc').style.backgroundColor = p.dtccC;
+      document.getElementById('sim-desc').innerHTML = p.desc;
+    }
+    setPhase(2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補論④：ユーロダラーと「ドルの渇き（Dash for Cash）」——危機初期にドル独歩高と全資産安が起きる構造</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --accent-dark: #b45309;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .nav-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem;
+      padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .nav-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-link {
+      color: var(--primary); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 0.35rem; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--primary); color: #ffffff; }
+    .nav-link.active { background: var(--primary-dark); color: #ffffff; border-color: var(--primary-dark); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+      color: #ffffff; padding: 2.5rem 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: ""; position: absolute; top: -30%; right: -10%; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      color: #fef08a; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.05em;
+    }
+    .badge-sub { background: rgba(20, 184, 166, 0.35); color: #ccfbf1; }
+    h1 { font-size: 1.95rem; font-weight: 800; line-height: 1.35; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: #f8fafc; font-weight: 400; max-width: 860px; }
+
+    section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin: 1.25rem 0 0.75rem; }
+
+    .cite-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.25rem;
+      padding: 0.05rem 0.35rem; margin-left: 0.2rem; vertical-align: middle; text-decoration: none;
+    }
+    .cite-tag:hover { background: var(--primary); color: #ffffff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .flow-step {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.25rem; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .flow-step.step-emerald { border-top-color: var(--emerald); }
+    .flow-step.step-warn { border-top-color: var(--accent); }
+    .flow-step.step-purple { border-top-color: var(--purple); }
+    .step-num {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem;
+      border-radius: 9999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 0.5rem;
+    }
+    .step-emerald .step-num { background: var(--emerald-light); color: var(--emerald); }
+    .step-warn .step-num { background: var(--accent-light); color: var(--accent-dark); }
+    .step-purple .step-num { background: var(--purple-light); color: var(--purple); }
+    .flow-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .flow-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .factor-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 1.35rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .factor-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .factor-card.card-emerald { border-left-color: var(--emerald); }
+    .factor-card.card-amber { border-left-color: var(--accent); }
+    .factor-card.card-purple { border-left-color: var(--purple); }
+    .factor-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .factor-desc { font-size: 0.94rem; color: var(--text-muted); line-height: 1.68; }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-radius: 1rem; padding: 1.75rem; margin: 1.5rem 0; box-shadow: var(--shadow-lg);
+    }
+    .sim-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 1rem;
+    }
+    .sim-title { font-size: 1.2rem; font-weight: 800; color: #fef08a; }
+    .sim-subtitle { font-size: 0.88rem; color: #cbd5e1; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .phase-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .phase-btn.active { background: #0d9488; color: #ffffff; border-color: #5eead4; box-shadow: 0 0 12px rgba(20, 184, 166, 0.45); }
+    .phase-year { display: block; font-size: 0.74rem; color: #fde047; margin-bottom: 0.15rem; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .metric-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1rem; }
+    .metric-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.35rem; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease, background-color 0.4s ease; }
+    .sim-desc-box {
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid #fbbf24;
+      border-radius: 0.5rem; padding: 1.15rem; font-size: 0.93rem; color: #f1f5f9; line-height: 1.65;
+    }
+
+    .callout {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+    }
+    .callout-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: var(--emerald); }
+    .callout-title { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+    .callout-emerald .callout-title { color: #065f46; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
+    .ref-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ref-num { font-weight: 800; color: var(--primary); background: #dbeafe; padding: 0.1rem 0.45rem; border-radius: 0.25rem; font-size: 0.78rem; }
+    .ref-link { color: var(--text-main); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .ref-link:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
+      section { padding: 1.35rem; }
+      header { padding: 1.75rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ここの nav は非表示
+    <nav class="nav-box" aria-label="補論シリーズナビゲーション">
+      <div class="nav-title">📚 米国株・国際金融 補論シリーズ</div>
+      <div class="nav-links">
+        <a href="USStock23x5.html" class="nav-link">① 23/5取引の仕組み</a>
+        <a href="ATS_SIP_DTCC.html" class="nav-link">② ATS・SIP・DTCC</a>
+        <a href="Spread.html" class="nav-link">③ スプレッドの仕組み</a>
+        <a href="Eurodollar_DashForCash.html" class="nav-link active">④ ユーロダラーとドルの渇き</a>
+      </div>
+    </nav>
+    ここの nav は非表示 -->
+
+    <!-- Hero Header -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">国際金融・マクロ構造 補論④</span>
+        <span class="badge badge-sub">約15兆ドルの米国外債務と信用収縮</span>
+      </div>
+      <h1>ユーロダラーと「ドルの渇き（Dash for Cash）」：<br>信用不安の初期にドル独歩高と全資産同時安が起きる理由</h1>
+      <p class="lead">
+        <strong>ユーロダラー</strong>とは米国外で取引・創造される米ドル資金のこと。国際決済銀行（BIS）の統計では、米国外の企業・ファンド・政府が抱えるドル建て債務は<strong>約15兆ドル（2,000兆円超）</strong>に達しています。信用不安が起きると貸し手が借り換えを渋り、世界中の借り手が返済用のドル現金をかき集める<strong>「ドルの渇き（Dash for Cash）」</strong>が発生します。<a href="#ref-1" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[1]</a><a href="#ref-2" class="cite-tag" style="background: rgba(255,255,255,0.2); color: #fef08a; border-color: rgba(255,255,255,0.35);">[2]</a>
+      </p>
+    </header>
+
+    <!-- Section 1: Core Structure -->
+    <section>
+      <h2>🌍 なぜ「借金」がドル急騰と株・金同時下落を生むのか</h2>
+      <p style="margin-bottom: 1.25rem; color: var(--text-muted);">
+        「不安なときに、なぜ借金している側がドル現金を集めるのか？」——カギは<strong>お金を「貸している側（銀行・市場）」の行動変化</strong>にあります。
+      </p>
+
+      <div class="grid-3">
+        <div class="factor-card card-emerald">
+          <div class="factor-title"><span>① 米国外に約15兆ドルの債務</span></div>
+          <p class="factor-desc">
+            BISのグローバル流動性指標（2026年第2四半期末）によると、米国以外の非銀行部門が抱えるドル建て信用（融資＋債券）は<strong>約15.13兆ドル</strong>。これらは通常、満期ごとに借り換えて回されています。<a href="#ref-1" class="cite-tag">[1]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-amber">
+          <div class="factor-title"><span>② 貸し手が財布の紐を締める</span></div>
+          <p class="factor-desc">
+            高金利や信用リスク不安が出ると、まず<strong>貸し手側（銀行・市場）が「返ってこないかも」と警戒して借り換え・新規融資を渋り始めます</strong>。ファンドには追加担保（追証）のドル入金が求められます。<a href="#ref-2" class="cite-tag">[2]</a><a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+
+        <div class="factor-card card-purple">
+          <div class="factor-title"><span>③ 売りやすい資産から換金売り</span></div>
+          <p class="factor-desc">
+            借り換えを断られる恐れに直面した借り手は、返済期限に間に合わせるため<strong>「最も早く現金化できる資産（ゴールド・米国債・大型株・暗号資産）」</strong>を一斉に売ってドル現金を作ります。<a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 1.5rem;">
+        <div class="callout-title">💡 身近なたとえ話で理解する「ドルの渇き」</div>
+        <p style="font-size: 0.92rem; color: var(--text-main);">
+          普段は銀行からの借り換えで資金繰りを回している会社が、ある日銀行から<strong>「来月は新規の貸し出しを止めます」</strong>と告げられた場面を想像してください。その瞬間、会社は「手持ちの在庫や大事な資産を安値で売ってでも、返済期限までに現金をかき集める」しかなくなります。この現象が世界規模で「米ドル」に対して同時に起きるのが、<strong>ドルの渇き（Dash for Cash）</strong>です。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: 4-Step Flow & Interactive Simulator -->
+    <section>
+      <h2>🔄 危機の連鎖：信用拡大から「ドルの渇き」・反転までの4段階</h2>
+
+      <div class="flow-grid">
+        <div class="flow-step step-emerald">
+          <span class="step-num">STEP 1：平常時</span>
+          <div class="flow-title">借り換えが円滑に回る</div>
+          <p class="flow-desc">
+            ユーロダラー市場でドルが潤沢に供給され、企業・ファンド・新興国は満期ごとにドルを借り換えて運用を拡大する。
+          </p>
+        </div>
+        <div class="flow-step step-warn">
+          <span class="step-num">STEP 2：異変発生</span>
+          <div class="flow-title">貸し手が融資を引き締める</div>
+          <p class="flow-desc">
+            高金利の長期化や一部企業の信用不安を機に、銀行や市場が「借り換え・新規融資」に慎重化し、担保条件を引き上げる。
+          </p>
+        </div>
+        <div class="flow-step step-purple">
+          <span class="step-num">STEP 3：危機初期</span>
+          <div class="flow-title">ドルの渇き＆全資産安</div>
+          <p class="flow-desc">
+            返済・追証用のドル現金を自力で確保するため、株・債券・金・BTCが一斉に換金売りされ、<strong>一時的にドルだけが独歩高</strong>になる。<a href="#ref-2" class="cite-tag">[2]</a><a href="#ref-3" class="cite-tag">[3]</a>
+          </p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">STEP 4：転換点</span>
+          <div class="flow-title">FRBのドル供給と反転</div>
+          <p class="flow-desc">
+            金融危機が深刻化すると、FRBが利下げや中央銀行間の<strong>米ドル資金供給スワップ</strong>でドルを大量供給し、ドル高が反転に向かう。<a href="#ref-4" class="cite-tag">[4]</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">📊 信用サイクル別：ドル・株式・ゴールド・円の連動シミュレーター</div>
+            <div class="sim-subtitle">フェーズを切り替えて、なぜ「危機の初期」と「中盤以降」でドル円や金の動きが逆転するかを確認できます</div>
+          </div>
+        </div>
+
+        <div class="phase-tabs">
+          <button class="phase-btn" onclick="setPhase(0)">
+            <span class="phase-year">Phase 1｜平常・リスクオン</span>
+            借り換え順調・レバレッジ拡大
+          </button>
+          <button class="phase-btn active" onclick="setPhase(1)">
+            <span class="phase-year">Phase 2｜危機初期（現在警戒）</span>
+            ドルの渇き（Dash for Cash）
+          </button>
+          <button class="phase-btn" onclick="setPhase(2)">
+            <span class="phase-year">Phase 3｜政策転換・巻き戻し</span>
+            FRB利下げ・円キャリー逆回転
+          </button>
+          <button class="phase-btn" onclick="setPhase(3)">
+            <span class="phase-year">Phase 4｜流動性回復後</span>
+            ドル供給過多・インフレ／金反発
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-card">
+            <div class="metric-label">米ドルの強さ（ドル指数・対主要通貨）</div>
+            <div class="metric-value" id="m-usd">極めて強い（ドルの独歩高）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-usd" style="width: 92%; background-color: #f59e0b;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">株式・ゴールド・暗号資産の値動き</div>
+            <div class="metric-value" id="m-asset">同時下落（換金売りが波及）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-asset" style="width: 20%; background-color: #f43f5e;"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">市場のドル資金調達ストレス</div>
+            <div class="metric-value" id="m-stress">極大（貸し手の借り換え渋り）</div>
+            <div class="bar-bg"><div class="bar-fill" id="b-stress" style="width: 90%; background-color: #a855f7;"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-desc-box" id="sim-desc"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparison Table -->
+    <section>
+      <h2>🔍 個人投資家が見落としやすい「3つの局面」の比較</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">局面</th>
+              <th style="width: 26%;">ドル円の動き</th>
+              <th style="width: 26%;">ゴールド・債券の動き</th>
+              <th style="width: 26%;">個人投資家の注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 危機初期<br>（ドルの渇き）</strong></td>
+              <td>金利差＋ドル現金需要で<strong>ドル高・円安</strong>が続きやすい。</td>
+              <td>ファンドの追証・換金売りで、安全資産の金や国債も<strong>一時的に同時下落</strong>しやすい。<a href="#ref-3" class="cite-tag">[3]</a></td>
+              <td>借金のない個人は「待てる強み」を活かし、換金売りに巻き込まれて狼狽売りしない。</td>
+            </tr>
+            <tr>
+              <td><strong>② 危機中盤<br>（FRB転換×円キャリー逆回転）</strong></td>
+              <td>米利下げ観測と円借り戻しで<strong>急激な円高</strong>へ反転しやすい。</td>
+              <td>米国株が下がるなか、円建て資産は<strong>「株安＋円高」のダブルパンチ</strong>を受けやすい。</td>
+              <td>近い将来使う資金（3〜5年以内）は、株100%・為替無防備になっていないか事前点検。</td>
+            </tr>
+            <tr>
+              <td><strong>③ 危機対応後<br>（大規模ドル供給）</strong></td>
+              <td>米金利低下とドル供給でドル安圧力が強まりやすい。</td>
+              <td>金利低下と通貨価値希薄化への意識から、<strong>ゴールドや優良資産が反発</strong>しやすい。<a href="#ref-4" class="cite-tag">[4]</a></td>
+              <td>全額を円預金に固める「金融抑圧リスク」にも目を向け、分散の役割分担を維持する。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section>
+      <h2>📚 出典・参考文献リンク</h2>
+      <ul class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <a href="https://www.bis.org/statistics/gli.htm" target="_blank" rel="noopener noreferrer" class="ref-link">国際決済銀行（BIS）：Global Liquidity Indicators（米国外非銀行向けドル建て信用統計）</a>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <a href="https://www.fsb.org/" target="_blank" rel="noopener noreferrer" class="ref-link">金融安定理事会（FSB）：2020年3月「Dash for Cash（市場の混乱）」レビュー報告</a>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <a href="https://www.boj.or.jp/" target="_blank" rel="noopener noreferrer" class="ref-link">日本銀行：国際金融市場におけるドル資金調達・レバレッジ調整に関する分析</a>
+        </li>
+        <li class="ref-item" id="ref-4">
+          <span class="ref-num">[4]</span>
+          <a href="https://www.federalreserve.gov/monetarypolicy/bst_liquidityswaps.htm" target="_blank" rel="noopener noreferrer" class="ref-link">FRB公式：Central Bank Liquidity Swaps（中央銀行間米ドルスワップ協定）</a>
+        </li>
+        <li class="ref-item" id="ref-5">
+          <span class="ref-num">[5]</span>
+          <a href="https://www.nomura.co.jp/terms/japan/yu/euromkt.html" target="_blank" rel="noopener noreferrer" class="ref-link">野村證券：ユーロ市場・ユーロダラー用語解説</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>米国株・国際金融 補論シリーズ ④ ｜ ユーロダラーと「ドルの渇き（Dash for Cash）」の構造</p>
+    </footer>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        usd: '緩やか（金利差や景気次第）', usdW: '50%', usdC: '#38bdf8',
+        asset: '上昇基調（リスク選好）', assetW: '85%', assetC: '#10b981',
+        stress: '低い（借り換えが円滑）', stressW: '15%', stressC: '#10b981',
+        desc: '<strong>【Phase 1：平常・リスクオン期 ― 借り換えがスムーズに回る状態】</strong><br>銀行や投資家が喜んでドルを貸し出すため、ユーロダラー市場の資金繰りに詰まりはありません。低金利の円を借りて海外資産に投じる円キャリートレードも膨らみやすく、株も金も堅調になりやすい環境です。'
+      },
+      {
+        usd: '極めて強い（ドルの独歩高）', usdW: '92%', usdC: '#f59e0b',
+        asset: '同時下落（換金売りが波及）', assetW: '20%', assetC: '#f43f5e',
+        stress: '極大（貸し手の借り換え渋り）', stressW: '90%', stressC: '#a855f7',
+        desc: '<strong>【Phase 2：危機初期 ― 「ドルの渇き（Dash for Cash）」】</strong><br>2008年リーマンショック初期や2020年3月のコロナショック初期に起きた現象です。信用不安で貸し手が融資・借り換えを渋ると、借り手は返済や追証のために最も換金しやすい資産（ゴールド、米国債、大型株、暗号資産）から一斉に売却してドル現金を集めます。結果として「株安なのにドル高（円安）」かつ「金まで一緒に下がる」という一見不思議な現象が起きます。'
+      },
+      {
+        usd: 'ピークアウト〜急反転（ドル安・円高）', usdW: '35%', usdC: '#38bdf8',
+        asset: '株は弱含み／為替の逆回転が加速', assetW: '35%', assetC: '#f59e0b',
+        stress: '高止まり（政策対応待ち）', stressW: '70%', stressC: '#f59e0b',
+        desc: '<strong>【Phase 3：政策転換点 ― FRB利下げ観測と円キャリー逆回転】</strong><br>景気後退や信用不安が実体経済へ広がり、「FRBはこれ以上利上げできない、利下げへ転じる」と市場が確信した瞬間、ドル独歩高の前提が崩れます。日本の利上げ姿勢と重なると、円を借りて海外資産を持っていた資金が一斉に巻き戻り（円キャリー逆回転）、日本の投資家は「株安＋円高」のダブルパンチに直面しやすくなります。'
+      },
+      {
+        usd: '軟化（ドル供給増・金利低下）', usdW: '30%', usdC: '#10b981',
+        asset: 'ゴールド・優良資産から回復開始', assetW: '80%', assetC: '#10b981',
+        stress: '低下（スワップ・緩和で鎮静化）', stressW: '25%', stressC: '#10b981',
+        desc: '<strong>【Phase 4：流動性回復後 ― FRBのドル供給と市場の落ち着き】</strong><br>FRBが利下げや各国中央銀行とのドル資金供給スワップを実施して市場の「ドルの渇き」を潤すと、強制的な換金売り（追証売り）が一巡します。借金を持たず四半期決算の縛りもない個人投資家は、Phase 2の換金売りに巻き込まれず冷静に持ちこたえることで、この回復局面を迎えられる立場にあります。'
+      }
+    ];
+
+    function setPhase(idx) {
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = phases[idx];
+      document.getElementById('m-usd').textContent = p.usd;
+      document.getElementById('b-usd').style.width = p.usdW;
+      document.getElementById('b-usd').style.backgroundColor = p.usdC;
+      document.getElementById('m-asset').textContent = p.asset;
+      document.getElementById('b-asset').style.width = p.assetW;
+      document.getElementById('b-asset').style.backgroundColor = p.assetC;
+      document.getElementById('m-stress').textContent = p.stress;
+      document.getElementById('b-stress').style.width = p.stressW;
+      document.getElementById('b-stress').style.backgroundColor = p.stressC;
+      document.getElementById('sim-desc').innerHTML = p.desc;
+    }
+    setPhase(1);
+  </script>
+</body>
+</html>
